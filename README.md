@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Pasanaku con reglas aceptadas, historial de puntualidad y comprobante de cada aporte.
+
+**Para:** Organizadores y grupos de comerciantes · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Grupos con monto de aporte, frecuencia y fecha de inicio.

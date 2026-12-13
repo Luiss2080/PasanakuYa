@@ -1,312 +1,206 @@
-# Especificación del MVP — PasanakuYa
+# Especificación — PasanakuYa
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que el organizador sepa en 10 segundos quién pagó, quién debe y a quién le toca cobrar.
+**Propuesta de valor:** Pasanaku con reglas aceptadas, historial de puntualidad y comprobante de cada aporte.
 
-**Problema:** El organizador lleva el pasanaku en un cuaderno o en el chat de WhatsApp: se pierden aportes, hay discusiones sobre quién pagó y cobrar a los atrasados es incómodo.
+**Cliente objetivo:** Organizadores y grupos de comerciantes. **Usuario principal:** organizador.
 
-**Cómo se resuelve hoy:** Cuaderno, notas del celular y mensajes sueltos.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Que nadie diga que no sabía.
+- Saber a quién le toca y cuándo.
+- Dejar respaldo de cada pago.
+- Decidir a quién aceptar en otra ronda.
+- Dar transparencia sin dejar editar.
 
-**Usuario objetivo:** Organizador/a de un pasanaku de 5 a 20 personas (familia, trabajo, barrio) que cobra por semana, quincena o mes y quiere transparencia con el grupo.
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Registrar el aporte de una persona en 3 toques o menos.
-- Ver en una sola pantalla quién debe en la ronda actual.
-- Compartir el resumen del grupo por WhatsApp en menos de 10 segundos.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Reglas del grupo y aceptación.
+- Calendario de turnos.
+- Comprobante por aporte.
+- Historial de puntualidad.
+- Vista para cada miembro (requiere servidor).
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Grupos con monto de aporte, frecuencia y fecha de inicio.
-- Participantes con turno asignado o sorteado al azar.
-- Registro de aportes por ronda: quién pagó y quién debe.
-- Beneficiario de cada ronda y cierre de ronda.
-- Recordatorios de cobro por WhatsApp y notificación local.
-- Resumen del grupo en PDF para compartir.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** Cada participante aporta el monto fijo del grupo en cada ronda, incluido el beneficiario.
-- **RN-02** Hay tantas rondas como participantes; la ronda N le paga al participante con turno N.
-- **RN-03** No puede haber dos participantes con el mismo turno dentro de un grupo.
-- **RN-04** El sorteo de turnos solo se permite antes de que empiece la primera ronda.
-- **RN-05** El pozo de una ronda es monto_aporte × cantidad de participantes.
-- **RN-06** La fecha de cada ronda se calcula desde fecha_inicio: semanal +7 días, quincenal +14, mensual +1 mes calendario.
-- **RN-07** Una ronda se cierra cuando todos aportaron, o cuando el organizador confirma cerrarla con deudas (quedan marcadas como pendientes).
+### De la propuesta
+- **RP-01** Si cambian las reglas se vuelve a pedir aceptación.
+- **RP-02** Nadie recibe dos veces con un solo cupo.
+- **RP-03** No se registra dos veces el mismo aporte.
+- **RP-04** Un aporte del día límite cuenta a tiempo.
+- **RP-05** El enlace no muestra teléfonos ajenos.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Crear un grupo
+### HU-01 — Reglas del grupo y aceptación
 
-**Como** organizador **quiero** crear un grupo con monto, frecuencia y fecha de inicio **para** armar mi pasanaku en un minuto.
+**Como** organizador **quiero** reglas del grupo y aceptación **para** que nadie diga que no sabía.
 
-**Fase:** 2 — Grupos y participantes
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando cada participante acepta las reglas, entonces queda la fecha de aceptación.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Si cambian las reglas se vuelve a pedir aceptación».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** no tengo grupos. **Cuando:** abro la app. **Entonces:** veo un estado vacío con el botón «Crear grupo».
-2. **Dado:** el formulario de grupo está abierto. **Cuando:** dejo el monto vacío o en 0. **Entonces:** no se guarda y aparece «El monto debe ser mayor a 0».
+### HU-02 — Calendario de turnos
 
-Criterios comunes a toda historia:
+**Como** organizador **quiero** calendario de turnos **para** saber a quién le toca y cuándo.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Agregar participantes y asignar turnos
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero el calendario, entonces cada ronda tiene fecha y un beneficiario.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Nadie recibe dos veces con un solo cupo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** organizador **quiero** agregar participantes y asignarles turno a mano o por sorteo **para** que todos sepan cuándo cobran.
+### HU-03 — Comprobante por aporte
 
-**Fase:** 3 — Turnos y rondas
+**Como** organizador **quiero** comprobante por aporte **para** dejar respaldo de cada pago.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-1. **Dado:** un grupo con 6 participantes sin turno. **Cuando:** toco «Sortear turnos». **Entonces:** cada uno recibe un turno distinto del 1 al 6.
-2. **Dado:** la ronda 1 ya empezó. **Cuando:** intento sortear de nuevo. **Entonces:** la app lo bloquea y explica el motivo.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro un aporte, entonces se genera un comprobante para compartir.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «No se registra dos veces el mismo aporte».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Historial de puntualidad
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** organizador **quiero** historial de puntualidad **para** decidir a quién aceptar en otra ronda.
 
-### HU-03 — Generar rondas y beneficiarios
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Como** organizador **quiero** que la app genere las rondas con su beneficiario y fecha **para** no calcular fechas a mano.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro a un participante, entonces veo aportes a tiempo y atrasados.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Un aporte del día límite cuenta a tiempo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 3 — Turnos y rondas
+### HU-05 — Vista para cada miembro
 
-**Criterios de aceptación:**
+**Como** organizador **quiero** vista para cada miembro **para** dar transparencia sin dejar editar.
 
-1. **Dado:** un grupo con turnos asignados. **Cuando:** toco «Iniciar pasanaku». **Entonces:** se crean N rondas con beneficiario según turno y fechas según la frecuencia.
-2. **Dado:** falta un aporte en la ronda. **Cuando:** intento cerrarla. **Entonces:** la app pide confirmación y deja la deuda marcada.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-04 — Registrar aportes y ver quién debe
-
-**Como** organizador **quiero** marcar quién pagó en cada ronda **para** saber al instante quién debe.
-
-**Fase:** 4 — Aportes y deudores
-
-**Criterios de aceptación:**
-
-1. **Dado:** un aporte pendiente. **Cuando:** lo toco y confirmo. **Entonces:** queda pagado con la fecha de hoy y el contador «pagaron X de Y» se actualiza.
-2. **Dado:** un aporte marcado por error. **Cuando:** lo desmarco. **Entonces:** vuelve a pendiente y la fecha se borra.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Cobrar por WhatsApp y recibir recordatorios
-
-**Como** organizador **quiero** enviar un cobro prellenado por WhatsApp y recibir un aviso antes de cada ronda **para** cobrar sin incomodar y sin olvidarme.
-
-**Fase:** 5 — Recordatorios y PDF
-
-**Criterios de aceptación:**
-
-1. **Dado:** un deudor con teléfono. **Cuando:** toco «Cobrar por WhatsApp». **Entonces:** se abre WhatsApp con su nombre, la ronda y el monto.
-2. **Dado:** un deudor sin teléfono. **Cuando:** veo su fila. **Entonces:** el botón está deshabilitado y sugiere cargar el teléfono.
-3. **Dado:** falta 1 día para una ronda. **Cuando:** el recordatorio está activo. **Entonces:** llega una notificación local con los datos de la ronda.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-06 — Compartir el resumen en PDF
-
-**Como** organizador **quiero** generar un PDF del grupo **para** mostrar transparencia a todos los participantes.
-
-**Fase:** 5 — Recordatorios y PDF
-
-**Criterios de aceptación:**
-
-1. **Dado:** un grupo con rondas. **Cuando:** toco «Compartir resumen». **Entonces:** se genera un PDF con participantes, turnos, rondas y estado de aportes y se abre el menú de compartir.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando un miembro abre su enlace, entonces ve su estado y el calendario en solo lectura.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «El enlace no muestra teléfonos ajenos».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Reglas del grupo y estado de aceptación.
+- HU-02: Calendario con intercambio de turnos.
+- HU-03: Aportes de la ronda y compartir comprobante.
+- HU-04: Ficha del participante.
+- HU-05: Página de consulta del miembro.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Lista de grupos con la ronda actual (X de N), el pozo y la cantidad de deudores | Crear grupo, abrir grupo |
-| Formulario de grupo | Nombre, monto de aporte, frecuencia, fecha de inicio | Guardar, cancelar |
-| Detalle de grupo | Pestañas Participantes, Rondas y Resumen | Agregar participante, sortear turnos, iniciar pasanaku, compartir PDF |
-| Formulario de participante | Nombre, teléfono (con +591 por defecto), turno | Guardar, eliminar |
-| Detalle de ronda | Beneficiario, pozo, fecha y lista de aportes con interruptor de pagado | Marcar aporte, cobrar por WhatsApp, cerrar ronda |
-| Ajustes | Texto del mensaje de cobro editable y activar recordatorios | Guardar plantilla |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `grupos`
-
-Cada pasanaku: monto fijo, frecuencia y fecha de inicio.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `monto_aporte` | REAL | Obligatorio |
-| `frecuencia` | TEXT | Obligatorio; Por defecto “semanal” |
-| `fecha_inicio` | TEXT | Obligatorio |
-
-### `participantes`
-
-Integrantes del grupo con su turno de cobro.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `grupo_id` | INTEGER | Obligatorio; Referencia a grupos (se borra en cascada) |
-| `nombre` | TEXT | Obligatorio |
-| `telefono` | TEXT | Opcional |
-| `turno` | INTEGER | Opcional |
-
-### `rondas`
-
-Una ronda por turno; guarda el beneficiario y la fecha.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `grupo_id` | INTEGER | Obligatorio; Referencia a grupos (se borra en cascada) |
-| `numero` | INTEGER | Obligatorio |
-| `beneficiario_id` | INTEGER | Referencia a participantes |
-| `fecha` | TEXT | Obligatorio |
-
-### `aportes`
-
-Lo que cada participante debe aportar en cada ronda.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `ronda_id` | INTEGER | Obligatorio; Referencia a rondas (se borra en cascada) |
-| `participante_id` | INTEGER | Obligatorio; Referencia a participantes (se borra en cascada) |
-| `monto` | REAL | Obligatorio |
-| `fecha` | TEXT | Opcional |
-| `pagado` | INTEGER | Obligatorio; Por defecto 0 |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `grupos`, `participantes`, `rondas`, `aportes`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Se elimina un participante a mitad de pasanaku: pedir confirmación, conservar sus aportes ya pagados y reasignar el turno.
-- Se cambia el monto con rondas ya cobradas: el cambio solo aplica a rondas futuras.
-- Teléfono guardado sin código de país: anteponer +591 al armar el enlace de WhatsApp.
-- Dos grupos con participantes repetidos: son registros independientes por grupo.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- Si cambian las reglas se vuelve a pedir aceptación.
+- Nadie recibe dos veces con un solo cupo.
+- No se registra dos veces el mismo aporte.
+- Un aporte del día límite cuenta a tiempo.
+- El enlace no muestra teléfonos ajenos.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-notifications` | Recordatorios locales (programados en el teléfono, sin servidor) | Notificaciones |
-| `expo-print` | Generar PDF desde HTML | — |
-| `expo-sharing` | Compartir PDF, CSV o respaldos con otras apps | — |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-sharing | Compartir archivos |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| El organizador pierde el celular | Respaldo exportable en v1.1; mientras tanto, PDF del resumen compartido con el grupo. |
-| Disputas por «yo sí pagué» | Cada aporte guarda fecha; el PDF funciona como constancia. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
+| Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en PasanakuYa |
-|---|---|
-| `grupos` | Cada pasanaku: monto fijo, frecuencia y fecha de inicio. |
-| `participantes` | Integrantes del grupo con su turno de cobro. |
-| `rondas` | Una ronda por turno; guarda el beneficiario y la fecha. |
-| `aportes` | Lo que cada participante debe aportar en cada ronda. |
-| `grupos.frecuencia` | Valores: semanal, quincenal, mensual |
+- **grupos**: tabla con nombre, monto aporte, frecuencia, fecha inicio.
+- **participantes**: tabla con grupo id, nombre, telefono, turno.
+- **rondas**: tabla con grupo id, numero, beneficiario id, fecha.
+- **aportes**: tabla con ronda id, participante id, monto, fecha, pagado.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | Si cambian las reglas se vuelve a pedir aceptación. |
+| RP-02 | Nadie recibe dos veces con un solo cupo. |
+| RP-03 | No se registra dos veces el mismo aporte. |
+| RP-04 | Un aporte del día límite cuenta a tiempo. |
+| RP-05 | El enlace no muestra teléfonos ajenos. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Crear un grupo | 2 | CP-01-1, CP-01-2 |
-| HU-02 Agregar participantes y asignar turnos | 3 | CP-02-1, CP-02-2 |
-| HU-03 Generar rondas y beneficiarios | 3 | CP-03-1, CP-03-2 |
-| HU-04 Registrar aportes y ver quién debe | 4 | CP-04-1, CP-04-2 |
-| HU-05 Cobrar por WhatsApp y recibir recordatorios | 5 | CP-05-1, CP-05-2, CP-05-3 |
-| HU-06 Compartir el resumen en PDF | 5 | CP-06-1 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Reglas del grupo y estado de aceptación | reglas(grupo_id, texto, version), aceptaciones(miembro_id, fecha) |
+| HU-02 | RP-02 | Calendario con intercambio de turnos | turnos(grupo_id, ronda, miembro_id, fecha) |
+| HU-03 | RP-03 | Aportes de la ronda y compartir comprobante | aportes(turno_id, miembro_id, monto, fecha) |
+| HU-04 | RP-04 | Ficha del participante | consulta sobre aportes y turnos |
+| HU-05 | RP-05 | Página de consulta del miembro | miembros(token) |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)

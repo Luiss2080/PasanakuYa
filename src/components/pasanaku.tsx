@@ -81,7 +81,7 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
       : r.actual
         ? `Ronda ${r.actual.numero} de ${r.rondas} · ${cuando(r.actual.fecha, hoy)}`
         : `Terminado · ${r.rondas} rondas`;
-  return (
+  const tarjeta = (
     <Pulsa onPress={onPress} accessibilityLabel={`${nombre}, ${estado.texto}, ${detalleRonda}`} style={estilos.tarjeta}>
       <View style={estilos.tarjetaFila}>
         <ImagenCategoria valor={cat} />
@@ -94,11 +94,7 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
           </Text>
         </View>
         <Insignia texto={estado.texto} tono={estado.tono} />
-        {onFavorito ? (
-          <Pulsa onPress={onFavorito} hitSlop={10} accessibilityLabel={favorito ? `Quitar ${nombre} de favoritos` : `Marcar ${nombre} como favorito`} accessibilityState={{ selected: !!favorito }}>
-            <Ionicons name={favorito ? 'star' : 'star-outline'} size={22} color={favorito ? colores.dorado : neutros.gris} />
-          </Pulsa>
-        ) : null}
+        {onFavorito ? <View style={{ width: 26 }} /> : null}
       </View>
       <View style={estilos.tarjetaPozo}>
         <View style={{ flex: 1 }}>
@@ -115,6 +111,16 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
         </Text>
       </View>
     </Pulsa>
+  );
+  if (!onFavorito) return tarjeta;
+  // La estrella va encima de la tarjeta, no dentro: un botón no puede contener otro.
+  return (
+    <View>
+      {tarjeta}
+      <Pulsa onPress={onFavorito} hitSlop={10} accessibilityLabel={favorito ? `Quitar ${nombre} de favoritos` : `Marcar ${nombre} como favorito`} accessibilityState={{ selected: !!favorito }} style={estilos.estrella}>
+        <Ionicons name={favorito ? 'star' : 'star-outline'} size={22} color={favorito ? colores.dorado : neutros.gris} />
+      </Pulsa>
+    </View>
   );
 }
 
@@ -171,6 +177,7 @@ export function DatoChip({ icono, etiqueta, valor, tono }: { icono: keyof typeof
 }
 
 const estilos = StyleSheet.create({
+  estrella: { position: 'absolute', top: 31, right: 16 },
   pista: { backgroundColor: neutros.fondoClaro, overflow: 'hidden' },
   avatarResaltado: { borderWidth: 3, borderColor: colores.dorado },
   tarjeta: { backgroundColor: neutros.blanco, borderRadius: radios.tarjeta, padding: espacios.l, gap: espacios.m, ...sombra },

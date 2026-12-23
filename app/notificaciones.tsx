@@ -236,14 +236,15 @@ export default function Notificaciones() {
                         {!a.leido_en ? (
                           <View style={estilos.punto} accessibilityElementsHidden />
                         ) : null}
-                        <Pulsa
-                          onPress={() => menu(a)}
-                          accessibilityLabel={`Opciones de ${a.titulo}`}
-                          hitSlop={10}
-                          style={estilos.mas}
-                        >
-                          <Ionicons name="ellipsis-vertical" size={18} color={neutros.gris} />
-                        </Pulsa>
+                      </Pulsa>
+                      {/* Fuera de la fila: un botón no puede contener otro. */}
+                      <Pulsa
+                        onPress={() => menu(a)}
+                        accessibilityLabel={`Opciones de ${a.titulo}`}
+                        hitSlop={10}
+                        style={estilos.mas}
+                      >
+                        <Ionicons name="ellipsis-vertical" size={18} color={neutros.gris} />
                       </Pulsa>
                     </DeslizarFila>
                   </Aparece>
@@ -274,6 +275,7 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: espacios.m,
+    paddingRight: 36,
     backgroundColor: neutros.blanco,
     borderRadius: radios.tarjeta,
     padding: espacios.l,
@@ -297,6 +299,6 @@ const estilos = StyleSheet.create({
     backgroundColor: colores.primario,
     marginTop: 6,
   },
-  mas: { padding: 2 },
+  mas: { position: 'absolute', top: 14, right: 10, padding: 4 },
   ayuda: { textAlign: 'center', fontSize: 12.5, color: neutros.gris },
 });

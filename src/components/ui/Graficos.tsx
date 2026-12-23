@@ -3,7 +3,7 @@ import Svg, { Circle, Defs, G, LinearGradient, Rect, Stop } from 'react-native-s
 
 import { arcos, maximo, type Barra, type Porcion } from '../../lib/estadisticas';
 import { colores } from '../../theme';
-import { espacios, fuentes } from '../../ui/tokens';
+import { fuentes } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { useProgreso } from './useProgreso';
 
@@ -87,7 +87,7 @@ export function GraficoDona({ porciones, tamano = 150, grosor = 18, centro, subC
           {subCentro ? <Text className="text-[12px] text-gris font-negrita">{subCentro}</Text> : null}
         </View>
       </View>
-      <View style={{ flex: 1, gap: espacios.s }}>
+      <View className="flex-1 gap-[8px]">
         {porciones.map((x) => (
           <View key={x.clave} className="flex-row items-center gap-[8px]">
             <View className="w-[12px] h-[12px] rounded-[6px]" style={{ backgroundColor: x.color }} />

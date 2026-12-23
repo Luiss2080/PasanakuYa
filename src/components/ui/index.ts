@@ -30,6 +30,7 @@ export { Insignia } from './Insignia';
 export { Interruptor } from './Interruptor';
 export { Pantalla } from './Pantalla';
 export { Pulsa } from './Pulsa';
+export { ANCHO_MAXIMO, ANCHO_TABLET, Rejilla, usePantalla } from './responsive';
 export { TituloSeccion } from './TituloSeccion';
 export { useReducirMovimiento } from './movimiento';
 export { useProgreso } from './useProgreso';

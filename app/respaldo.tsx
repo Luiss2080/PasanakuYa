@@ -27,7 +27,7 @@ export default function Respaldo() {
       const r = await crearRespaldo(db, usuario.id, usuario.nombre);
       await compartirTexto(`pasanakuya-respaldo-${hoyISO()}.json`, JSON.stringify(r), 'application/json');
       const n = resumenRespaldo(r);
-      void avisar({ titulo: 'Respaldo listo', mensaje: `${n.grupos} pasanakus, ${n.participantes} participantes y ${n.aportes} aportes. Guárdalo en tu correo o en la nube.`, tipo: 'exito' });
+      void avisar({ titulo: 'Respaldo listo', mensaje: `${n.grupos} pasanakus, ${n.participantes} participantes, ${n.aportes} aportes y ${n.reclamos} reclamos. Guárdalo en tu correo o en la nube.`, tipo: 'exito' });
     } catch (e) {
       void avisar({ titulo: 'No se pudo crear el respaldo', mensaje: e instanceof Error ? e.message : undefined, tipo: 'error' });
     } finally {
@@ -45,7 +45,7 @@ export default function Respaldo() {
       const n = resumenRespaldo(r);
       const ok = await confirmar({
         titulo: 'Restaurar el respaldo',
-        mensaje: `Del ${fechaCorta(r.creado.slice(0, 10))}: ${n.grupos} pasanakus, ${n.participantes} participantes, ${n.rondas} rondas y ${n.aportes} aportes. Reemplaza tus pasanakus actuales y no se puede deshacer. Los accesos de participantes y los enlaces se vuelven a crear después.`,
+        mensaje: `Del ${fechaCorta(r.creado.slice(0, 10))}: ${n.grupos} pasanakus, ${n.participantes} participantes, ${n.rondas} rondas, ${n.aportes} aportes, ${n.reclamos} reclamos y ${n.avisos} avisos. Reemplaza tus pasanakus actuales y no se puede deshacer. Los accesos de participantes y los enlaces se vuelven a crear después.`,
         icono: 'cloud-upload-outline',
         textoAceptar: 'Restaurar',
         peligro: true,
@@ -79,6 +79,8 @@ export default function Respaldo() {
           <FilaDato etiqueta="Calendario y entregas" valor="Sí" />
           <FilaDato etiqueta="Aportes y comprobantes" valor="Sí" />
           <FilaDato etiqueta="Aceptación de reglas" valor="Sí" />
+          <FilaDato etiqueta="Reclamos y respuestas" valor="Sí" />
+          <FilaDato etiqueta="Favoritos y avisos (leídos y archivados)" valor="Sí" />
           <FilaDato etiqueta="Accesos y enlaces de participantes" valor="No (se recrean)" separador={false} />
         </Hoja>
       </Aparece>

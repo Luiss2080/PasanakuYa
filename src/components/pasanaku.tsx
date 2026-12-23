@@ -7,7 +7,7 @@ import { formatearMonto, hoyISO } from '../lib/format';
 import { ESTADOS_GRUPO, textoFrecuencia, type Resumen } from '../lib/pasanaku';
 import { colores } from '../theme';
 import { categoria } from '../ui/imagenes';
-import { degradados, fuentes, neutros, radios } from '../ui/tokens';
+import { degradados, neutros } from '../ui/tokens';
 import { Text } from './Texto';
 import { Campo, Chips, FondoDegradado, Insignia, Pulsa, useProgreso } from './ui';
 
@@ -23,7 +23,7 @@ export function Progreso({ valor, alto = 10, claro }: { valor: number; alto?: nu
       accessibilityValue={{ min: 0, max: 100, now: Math.round(pct * 100) }}
     >
       {pct > 0 ? (
-        <View style={{ width: `${Math.max(4, pct * 100) * crece}%`, height: alto, borderRadius: alto / 2, overflow: 'hidden' }}>
+        <View className="overflow-hidden" style={{ width: `${Math.max(4, pct * 100) * crece}%`, height: alto, borderRadius: alto / 2 }}>
           <FondoDegradado colores={claro ? degradados.dorado : degradados.icono} direccion="horizontal" />
         </View>
       ) : null}
@@ -44,7 +44,7 @@ export function Avatar({ nombre, tamano = 44, resaltado }: { nombre: string; tam
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
-      <Text style={{ color: colores.blanco, fontFamily: fuentes.extra, fontSize: Math.round(tamano * 0.38) }}>{iniciales}</Text>
+      <Text className="text-white font-extra" style={{ fontSize: Math.round(tamano * 0.38) }}>{iniciales}</Text>
     </View>
   );
 }
@@ -52,7 +52,7 @@ export function Avatar({ nombre, tamano = 44, resaltado }: { nombre: string; tam
 /** Imagen de la categoría en un círculo lila. */
 export function ImagenCategoria({ valor, tamano = 52 }: { valor: string; tamano?: number }) {
   return (
-    <View style={{ width: tamano, height: tamano, borderRadius: radios.icono, backgroundColor: colores.crema, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+    <View className="rounded-icono bg-crema items-center justify-center overflow-hidden" style={{ width: tamano, height: tamano }}>
       <Image source={categoria(valor).imagen} style={{ width: tamano - 6, height: tamano - 6 }} accessibilityIgnoresInvertColors />
     </View>
   );

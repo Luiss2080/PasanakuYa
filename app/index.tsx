@@ -18,7 +18,7 @@ import { formatearMonto, hoyISO } from '../src/lib/format';
 import { ESTADOS_APORTE, necesitaAceptar, redondear } from '../src/lib/pasanaku';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, sombra } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 export default function Inicio() {
   const { usuario, salir, nombreRol } = useSesion();

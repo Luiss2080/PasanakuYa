@@ -57,7 +57,7 @@ export default function Bienvenida() {
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        style={{ width: ancho, flexGrow: 0 }}
+        className="grow-0" style={{ width: ancho }}
         scrollEventThrottle={16}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { x } } }], { useNativeDriver: false })}
         onMomentumScrollEnd={(e) => setPagina(Math.round(e.nativeEvent.contentOffset.x / ancho))}

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Animated, Pressable, StyleSheet } from 'react-native';
+import { Animated, Pressable } from 'react-native';
 
 import { colores } from '../../theme';
 import { neutros } from '../../ui/tokens';
@@ -15,14 +15,9 @@ export function Interruptor({ valor, onCambiar, etiqueta }: { valor: boolean; on
   }, [valor, x, reducir]);
   return (
     <Pressable accessibilityRole="switch" accessibilityLabel={etiqueta} accessibilityState={{ checked: valor }} onPress={() => onCambiar(!valor)} hitSlop={8}>
-      <Animated.View style={[estilos.pista, { backgroundColor: x.interpolate({ inputRange: [0, 1], outputRange: [neutros.linea, colores.secundario] }) }]}>
-        <Animated.View style={[estilos.perilla, { transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }] }]} />
+      <Animated.View className="w-[50px] h-[30px] rounded-[15px] p-[3px]" style={{ backgroundColor: x.interpolate({ inputRange: [0, 1], outputRange: [neutros.linea, colores.secundario] }) }}>
+        <Animated.View className="shadow-[0_1px_3px_rgba(0,0,0,0.2)] w-[24px] h-[24px] rounded-[12px] bg-white" style={{ transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, 20] }) }] }} />
       </Animated.View>
     </Pressable>
   );
 }
-
-const estilos = StyleSheet.create({
-  pista: { width: 50, height: 30, borderRadius: 15, padding: 3 },
-  perilla: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#fff', shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
-});

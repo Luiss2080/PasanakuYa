@@ -100,12 +100,14 @@ export default function DetallePasanaku() {
               <View style={estilos.fila}>
                 <ImagenCategoria valor={g.categoria} tamano={56} />
                 <View style={{ flex: 1 }}>
-                  <Text style={estilos.etiqueta}>Pozo por ronda</Text>
+                  <View style={estilos.etiquetaFila}>
+                    <Text style={estilos.etiqueta}>Pozo por ronda</Text>
+                    <Insignia texto={ESTADOS_GRUPO[r.estado].texto} tono={ESTADOS_GRUPO[r.estado].tono} />
+                  </View>
                   <Text style={estilos.pozo} adjustsFontSizeToFit numberOfLines={1}>
                     {formatearMonto(r.pozo)}
                   </Text>
                 </View>
-                <Insignia texto={ESTADOS_GRUPO[r.estado].texto} tono={ESTADOS_GRUPO[r.estado].tono} />
               </View>
               {g.descripcion ? <Text style={estilos.descripcion}>{g.descripcion}</Text> : null}
               <Progreso valor={r.progreso} />
@@ -231,6 +233,7 @@ const estilos = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
   filaEntre: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: espacios.s },
   etiqueta: { fontSize: 13, color: neutros.gris },
+  etiquetaFila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: espacios.s },
   pozo: { fontSize: 34, fontFamily: fuentes.extra, color: colores.secundario, letterSpacing: -0.5 },
   descripcion: { fontSize: 14, color: neutros.tinta, lineHeight: 20 },
   chips: { flexDirection: 'row', gap: espacios.s },

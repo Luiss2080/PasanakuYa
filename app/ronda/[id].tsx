@@ -11,9 +11,8 @@ import { cargarGrupo, entregarPozo, registrarAporte, resumenDe, type Participant
 import { cuando, fechaMedia } from '../../src/lib/fechas';
 import { formatearMonto, hoyISO } from '../../src/lib/format';
 import { cuotaDe, ESTADOS_APORTE, estadoAporte, METODOS, MENSAJES, pozoRonda, totalCupos, validarAporte, type Metodo } from '../../src/lib/pasanaku';
-import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 type Form = { participante: Participante; fecha: string; metodo: Metodo; nota: string };
 
@@ -104,31 +103,31 @@ export default function RondaDetalle() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-              <View style={estilos.fila}>
+            <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+              <View className="flex-row items-center gap-[12px]">
                 <Avatar nombre={benef?.nombre ?? '?'} tamano={56} resaltado />
-                <View style={{ flex: 1 }}>
-                  <Text style={estilos.etiqueta}>{ronda.entregada_en ? 'Recibió el pozo' : 'Recibe el pozo'}</Text>
-                  <Text style={estilos.beneficiario} numberOfLines={1}>
+                <View className="flex-1">
+                  <Text className="text-[13px] text-gris">{ronda.entregada_en ? 'Recibió el pozo' : 'Recibe el pozo'}</Text>
+                  <Text className="text-[20px] font-extra text-tinta" numberOfLines={1}>
                     {benef?.nombre ?? 'Sin asignar'}
                   </Text>
                 </View>
                 <Image source={imagenes.ilustraciones.pozo} style={estilos.pozoImagen} resizeMode="contain" accessibilityIgnoresInvertColors />
               </View>
-              <View style={estilos.filaEntre}>
-                <Text style={estilos.monto}>{formatearMonto(recaudado)}</Text>
-                <Text style={estilos.etiqueta}>de {formatearMonto(pozo)}</Text>
+              <View className="flex-row items-baseline gap-[8px]">
+                <Text className="text-[30px] font-extra text-marca">{formatearMonto(recaudado)}</Text>
+                <Text className="text-[13px] text-gris">de {formatearMonto(pozo)}</Text>
               </View>
               <Progreso valor={pozo ? recaudado / pozo : 0} />
-              <View style={estilos.chips}>
+              <View className="flex-row gap-[8px]">
                 <DatoChip icono="calendar" etiqueta="Fecha límite" valor={`${fechaMedia(ronda.fecha)}`} />
                 <DatoChip icono={ronda.entregada_en ? 'checkmark-done' : 'time'} etiqueta={ronda.entregada_en ? 'Entregada' : 'Estado'} valor={ronda.entregada_en ? fechaMedia(ronda.entregada_en) : esActual ? `En curso · ${cuando(ronda.fecha, hoy)}` : 'Pendiente'} tono={ronda.entregada_en ? 'exito' : undefined} />
               </View>
-              <Text style={estilos.nota}>{MENSAJES.RP04}</Text>
+              <Text className="text-[12.5px] text-gris">{MENSAJES.RP04}</Text>
             </Hoja>
           </Aparece>
 
-          <Aparece indice={1} style={{ gap: espacios.m }}>
+          <Aparece indice={1} className="gap-[12px]">
             <TituloSeccion titulo={`Aportes · ${aportes.length} de ${datos.participantes.length}`} subtitulo={faltan.length ? 'Toca a quien falta para registrar su aporte' : 'Todos aportaron en esta ronda'} />
             {aportes.length === 0 && faltan.length === 0 ? (
               <Aviso titulo="Sin participantes" imagen={imagenes.vacios.aportes} />
@@ -143,19 +142,19 @@ export default function RondaDetalle() {
                       <Pulsa
                         onPress={() => (a ? router.push(`/comprobante/${a.id}`) : abrirRegistro(p))}
                         accessibilityLabel={a ? `${p.nombre}, pagó, ver comprobante` : `${p.nombre}, registrar aporte`}
-                        style={estilos.persona}
+                        className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]"
                       >
                         <Avatar nombre={p.nombre} tamano={40} />
-                        <View style={{ flex: 1 }}>
-                          <Text style={estilos.nombre} numberOfLines={1}>
+                        <View className="flex-1">
+                          <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
                             {p.nombre}
                             {p.id === benef?.id ? ' · cobra' : ''}
                           </Text>
-                          <Text style={estilos.detalle} numberOfLines={1}>
+                          <Text className="text-[12.5px] text-gris" numberOfLines={1}>
                             {a ? `${fechaMedia(a.fecha)} · ${METODOS.find((m) => m.valor === a.metodo)?.texto ?? a.metodo} · ${a.comprobante ?? ''}` : `Cuota ${formatearMonto(cuotaDe(datos.grupo.monto_aporte, p.cupos))}`}
                           </Text>
                         </View>
-                        {a ? <Insignia texto={e.texto} tono={e.tono} /> : <View style={estilos.registrar}><Text style={estilos.registrarTexto}>Registrar</Text></View>}
+                        {a ? <Insignia texto={e.texto} tono={e.tono} /> : <View className="bg-marca rounded-pildora px-[14px] py-[8px]"><Text className="text-white font-extra text-[13px]">Registrar</Text></View>}
                       </Pulsa>
                     </View>
                   );
@@ -168,20 +167,20 @@ export default function RondaDetalle() {
 
       <HojaApp visible={!!form} titulo="Registrar aporte" subtitulo={form ? `${form.participante.nombre} · ronda ${ronda?.numero}` : undefined} onCerrar={() => setForm(null)}>
         {form && datos ? (
-          <View style={{ gap: espacios.l, paddingTop: espacios.l }}>
-            <View style={estilos.cuota}>
-              <Text style={estilos.etiqueta}>Monto del aporte</Text>
-              <Text style={estilos.monto}>{formatearMonto(cuotaDe(datos.grupo.monto_aporte, form.participante.cupos))}</Text>
-              <Text style={estilos.nota}>{form.participante.cupos > 1 ? `${form.participante.cupos} cupos × ${formatearMonto(datos.grupo.monto_aporte)}` : 'Un cupo'}</Text>
+          <View className="gap-[16px] pt-[16px]">
+            <View className="bg-crema rounded-boton p-[16px] items-center">
+              <Text className="text-[13px] text-gris">Monto del aporte</Text>
+              <Text className="text-[30px] font-extra text-marca">{formatearMonto(cuotaDe(datos.grupo.monto_aporte, form.participante.cupos))}</Text>
+              <Text className="text-[12.5px] text-gris">{form.participante.cupos > 1 ? `${form.participante.cupos} cupos × ${formatearMonto(datos.grupo.monto_aporte)}` : 'Un cupo'}</Text>
             </View>
             <CampoFecha etiqueta="Fecha del pago" valor={form.fecha} onCambiar={(f) => setForm({ ...form, fecha: f })} />
-            {ronda && form.fecha > ronda.fecha ? <Text style={estilos.tarde}>Fuera de fecha: la ronda vencía el {fechaMedia(ronda.fecha)}.</Text> : null}
-            <View style={{ gap: espacios.s }}>
-              <Text style={estilos.etiquetaCampo}>Cómo pagó</Text>
+            {ronda && form.fecha > ronda.fecha ? <Text className="text-[13px] text-aviso font-negrita">Fuera de fecha: la ronda vencía el {fechaMedia(ronda.fecha)}.</Text> : null}
+            <View className="gap-[8px]">
+              <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Cómo pagó</Text>
               <Chips<Metodo> etiqueta="Método de pago" valor={form.metodo} onCambiar={(m) => setForm({ ...form, metodo: m })} opciones={METODOS.map((m) => ({ valor: m.valor, texto: m.texto, icono: m.icono }))} />
             </View>
             <Campo etiqueta="Nota (opcional)" icono="create" placeholder="Por ejemplo, pagó su hija" value={form.nota} onChangeText={(t) => setForm({ ...form, nota: t })} maxLength={120} />
-            {errorForm ? <Text style={estilos.error}>{errorForm}</Text> : null}
+            {errorForm ? <Text className="text-[13.5px] text-peligro font-negrita text-center">{errorForm}</Text> : null}
             <BotonDegradado texto="Guardar y generar comprobante" icono="receipt-outline" onPress={guardarAporte} cargando={guardando} />
           </View>
         ) : null}
@@ -191,21 +190,5 @@ export default function RondaDetalle() {
 }
 
 const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  filaEntre: { flexDirection: 'row', alignItems: 'baseline', gap: espacios.s },
-  etiqueta: { fontSize: 13, color: neutros.gris },
-  etiquetaCampo: { fontSize: 13, fontFamily: fuentes.negrita, color: neutros.tinta, marginLeft: 4 },
-  beneficiario: { fontSize: 20, fontFamily: fuentes.extra, color: neutros.tinta },
   pozoImagen: { width: 84, height: 56 },
-  monto: { fontSize: 30, fontFamily: fuentes.extra, color: colores.secundario },
-  chips: { flexDirection: 'row', gap: espacios.s },
-  nota: { fontSize: 12.5, color: neutros.gris },
-  persona: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, minHeight: 58 },
-  nombre: { fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
-  detalle: { fontSize: 12.5, color: neutros.gris },
-  registrar: { backgroundColor: colores.secundario, borderRadius: radios.pildora, paddingHorizontal: 14, paddingVertical: 8 },
-  registrarTexto: { color: colores.blanco, fontFamily: fuentes.extra, fontSize: 13 },
-  cuota: { backgroundColor: colores.crema, borderRadius: radios.boton, padding: espacios.l, alignItems: 'center' },
-  tarde: { fontSize: 13, color: colores.aviso, fontFamily: fuentes.negrita },
-  error: { fontSize: 13.5, color: colores.peligro, fontFamily: fuentes.negrita, textAlign: 'center' },
 });

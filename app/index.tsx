@@ -7,7 +7,7 @@ import { Image, RefreshControl, StyleSheet, View } from 'react-native';
 import { useSesion } from '../src/auth';
 import { Avatar, DatoChip, ImagenCategoria, Progreso, TarjetaPasanaku } from '../src/components/pasanaku';
 import { Text } from '../src/components/Texto';
-import { AccesoRapido, Aparece, Aviso, BotonRedondo, Cargando, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
+import { AccesoRapido, Aparece, Aviso, BotonDegradado, BotonRedondo, Cargando, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
 import { useCarga } from '../src/components/useCarga';
 import { listarCobros, listarGrupos, misPasanakus, resumenDe } from '../src/db/consultas';
 import { cuando, fechaMedia, saludo } from '../src/lib/fechas';
@@ -80,15 +80,13 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
       ) : datos.grupos.length === 0 ? (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+            <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
               <Image source={imagenes.ilustraciones.bienvenida} style={estilos.bienvenida} resizeMode="contain" accessibilityIgnoresInvertColors />
               <Text style={estilos.bienvenidaTitulo}>¡Te damos la bienvenida!</Text>
               <Text style={estilos.bienvenidaTexto}>Organizá tu pasanaku sin cuaderno: quién pone, a quién le toca y quién debe, ronda tras ronda.</Text>
               <Pasos />
+              <BotonDegradado texto="Crear mi primer pasanaku" icono="add-circle-outline" onPress={() => router.push('/pasanaku-form')} />
             </Hoja>
-          </Aparece>
-          <Aparece indice={1}>
-            <Aviso titulo="Todavía no tenés pasanakus" mensaje="Creá el primero con el monto, la frecuencia y la fecha de inicio." imagen={imagenes.vacios.pasanakus} accion="Crear pasanaku" iconoAccion="add-circle-outline" onAccion={() => router.push('/pasanaku-form')} />
           </Aparece>
         </>
       ) : (
@@ -202,6 +200,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
   const { datos, error, recargar, refrescar, refrescando } = useCarga(() => misPasanakus(db, usuarioId));
   const hoy = hoyISO();
   const debo = redondear((datos ?? []).reduce((s, m) => s + m.vista.debo, 0));
+  const conDeuda = (datos ?? []).filter((m) => m.vista.debo > 0).length;
   const proximo = (datos ?? [])
     .flatMap((m) => m.vista.calendario.filter((c) => c.esYo && !c.entregada))
     .sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
@@ -224,7 +223,9 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                 <View style={{ flex: 1 }}>
                   <Text style={estilos.marca}>{debo > 0 ? 'Tenés aportes vencidos' : 'Estás al día'}</Text>
                   <Text style={estilos.marcaSub}>
-                    En {datos.length} {datos.length === 1 ? 'pasanaku' : 'pasanakus'}
+                    {debo > 0
+                      ? `En ${conDeuda} de tus ${datos.length} ${datos.length === 1 ? 'pasanaku' : 'pasanakus'}`
+                      : `En ${datos.length === 1 ? 'tu pasanaku' : `tus ${datos.length} pasanakus`}`}
                   </Text>
                 </View>
               </View>

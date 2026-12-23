@@ -3,10 +3,10 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { generarSal, hashClave } from '../lib/hash';
 import { esRol, type Rol } from '../lib/roles';
 
-export type Usuario = { id: number; usuario: string; nombre: string; telefono: string | null; rol: Rol; activo: number };
+export type Usuario = { id: number; usuario: string; nombre: string; telefono: string | null; rol: Rol; activo: number; avatar: string | null };
 type FilaUsuario = Usuario & { sal: string; clave_hash: string };
 
-const COLUMNAS = 'id, usuario, nombre, telefono, rol, activo';
+const COLUMNAS = 'id, usuario, nombre, telefono, rol, activo, avatar';
 
 export const MENSAJE_USUARIO_EXISTE = 'Ese usuario ya existe. Elegí otro';
 
@@ -51,6 +51,10 @@ export async function cambiarClaveUsuario(db: SQLiteDatabase, id: number, nueva:
 
 export async function actualizarPerfil(db: SQLiteDatabase, id: number, nombre: string, telefono: string | null): Promise<void> {
   await db.runAsync('UPDATE usuarios SET nombre = ?, telefono = ? WHERE id = ?', nombre.trim(), telefono?.trim() || null, id);
+}
+
+export async function guardarAvatar(db: SQLiteDatabase, id: number, avatar: string | null): Promise<void> {
+  await db.runAsync('UPDATE usuarios SET avatar = ? WHERE id = ?', avatar, id);
 }
 
 export async function leerSesion(db: SQLiteDatabase): Promise<number | null> {

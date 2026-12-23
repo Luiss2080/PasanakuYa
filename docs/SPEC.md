@@ -68,10 +68,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando cada participante acepta las reglas, entonces queda la fecha de aceptación.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Si cambian las reglas se vuelve a pedir aceptación».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando cada participante acepta las reglas, entonces queda la fecha de aceptación.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Si cambian las reglas se vuelve a pedir aceptación».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-02 — Calendario de turnos
 
@@ -79,10 +79,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero el calendario, entonces cada ronda tiene fecha y un beneficiario.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Nadie recibe dos veces con un solo cupo».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero el calendario, entonces cada ronda tiene fecha y un beneficiario.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Nadie recibe dos veces con un solo cupo».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-03 — Comprobante por aporte
 
@@ -90,10 +90,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro un aporte, entonces se genera un comprobante para compartir.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «No se registra dos veces el mismo aporte».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro un aporte, entonces se genera un comprobante para compartir.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «No se registra dos veces el mismo aporte».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-04 — Historial de puntualidad
 
@@ -101,10 +101,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro a un participante, entonces veo aportes a tiempo y atrasados.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Un aporte del día límite cuenta a tiempo».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro a un participante, entonces veo aportes a tiempo y atrasados.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Un aporte del día límite cuenta a tiempo».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ### HU-05 — Vista para cada miembro
 
@@ -112,10 +112,10 @@ Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pas
 
 **Fase:** ver [PLANNING.md](PLANNING.md). **Requiere servidor.**
 
-- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando un miembro abre su enlace, entonces ve su estado y el calendario en solo lectura.
-- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «El enlace no muestra teléfonos ajenos».
-- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
-- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
+- [x] **Flujo principal:** Dado que la app tiene datos cargados, cuando un miembro abre su enlace, entonces ve su estado y el calendario en solo lectura.
+- [x] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «El enlace no muestra teléfonos ajenos».
+- [x] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [x] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
 - `app/index.tsx` — Lista principal.
@@ -167,10 +167,10 @@ Tablas actuales: `grupos`, `participantes`, `rondas`, `aportes`. Cambios previst
 | Costo y caídas del servidor | La app sigue registrando sin conexión y reintenta |
 
 ## 10. Criterios para lanzar la 1.0.0
-- [ ] Todas las historias aceptadas.
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Todas las historias aceptadas (verificadas en el navegador; falta el teléfono).
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
 - [ ] APK probado en un teléfono limpio y en modo avión.
-- [ ] Respaldo y restauración probados.
+- [x] Respaldo y restauración probados (con pruebas automáticas).
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
@@ -183,10 +183,10 @@ Tablas actuales: `grupos`, `participantes`, `rondas`, `aportes`. Cambios previst
 | Situación | Mensaje |
 |---|---|
 | Guardado | Guardado correctamente. |
-| Error al guardar | No se pudo guardar. Intentá de nuevo. |
-| Campo vacío | Completá este campo. |
+| Error al guardar | No se pudo guardar. Intenta de nuevo. |
+| Campo vacío | Completa este campo. |
 | Lista vacía | Todavía no hay registros. |
-| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| Confirmar borrado | ¿Seguro que quieres borrarlo? Esta acción no se puede deshacer. |
 | RP-01 | Si cambian las reglas se vuelve a pedir aceptación. |
 | RP-02 | Nadie recibe dos veces con un solo cupo. |
 | RP-03 | No se registra dos veces el mismo aporte. |

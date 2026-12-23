@@ -24,17 +24,30 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 ### Lista principal — `app/index.tsx`
 - **Objetivo:** Ver registros y abrir uno.
 - **Estado vacío:** «Todavía no hay registros».
-- **Pendiente:** editar, borrar y buscar.
+- **Hecho:** editar, borrar y buscar (con filtros por chips).
 
 ### Alta — `app/nuevo.tsx`
 - **Objetivo:** Cargar un registro nuevo con validación.
 - **Estado vacío:** «Todavía no hay registros».
-- **Pendiente:** editar, borrar y buscar.
+- **Hecho:** editar, borrar y buscar (con filtros por chips).
 
 ### Detalle — `app/detalle/[id].tsx`
 - **Objetivo:** Ver el registro, sus movimientos y el total.
 - **Estado vacío:** «Todavía no hay registros».
-- **Pendiente:** editar, borrar y buscar.
+- **Hecho:** editar, borrar y buscar (con filtros por chips).
+
+## Pantallas nuevas (segunda vuelta)
+
+| Ruta | Pantalla | Rol |
+|---|---|---|
+| `app/bienvenida.tsx` | Bienvenida guiada de 3 pasos con «Saltar» (la primera vez) | Todos |
+| `app/notificaciones.tsx` | Avisos: sin leer, filtros, marcar todos, deslizar para archivar con «Deshacer» | Ambos |
+| `app/estadisticas.tsx` | Estadísticas con gráficos animados (dona de puntualidad, barras por ronda y por mes, ahorro) | Ambos |
+| `app/historial.tsx` | Historial con buscador, chips, orden, filtro por pasanaku, agrupado por fecha y compartir | Ambos |
+| `app/ayuda.tsx` | Preguntas frecuentes en acordeón, reclamos, términos y redes | Ambos |
+| `app/reclamos.tsx` | Reclamos al organizador con seguimiento (enviado, en revisión, resuelto) | Ambos |
+| `app/preferencias.tsx` | Recordatorios, días de anticipación, tamaño de letra, reducir animaciones | Ambos |
+| `app/legal.tsx` | Términos, privacidad y acerca de con la versión | Ambos |
 
 ## Pantallas de la propuesta
 
@@ -63,7 +76,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Si cambian las reglas se vuelve a pedir aceptación.» |
 
 ### HU-02 Calendario de turnos — `app/calendario-turnos.tsx`
@@ -91,7 +104,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Nadie recibe dos veces con un solo cupo.» |
 
 ### HU-03 Comprobante por aporte — `app/comprobante-aporte.tsx`
@@ -119,7 +132,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «No se registra dos veces el mismo aporte.» |
 
 ### HU-04 Historial de puntualidad — `app/historial-puntualidad.tsx`
@@ -147,7 +160,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Un aporte del día límite cuenta a tiempo.» |
 
 ### HU-05 Vista para cada miembro — `app/vista-miembro.tsx`
@@ -175,7 +188,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «El enlace no muestra teléfonos ajenos.» |
 | Sin conexión | «Sin conexión. Se enviará cuando vuelva internet.» |
 

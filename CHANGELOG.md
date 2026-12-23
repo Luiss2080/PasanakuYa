@@ -5,6 +5,12 @@ Todos los cambios notables de este proyecto se documentan aquí. El formato sigu
 ## [Sin publicar]
 
 ### Agregado
+- Segunda vuelta estilo CrucePass: avisos con notificaciones locales, estadísticas con gráficos, historial con filtros, favoritos, centro de ayuda, reclamos con seguimiento, preferencias, avatar, términos y bienvenida guiada de 3 pasos.
+- Animaciones: contadores, esqueletos con brillo, hoja inferior con resorte, toast con «Deshacer», acordeón, filas deslizables y fundido entre pestañas.
+- Diseño responsive para tablet; enlace de consulta que vence a los 90 días; migraciones a prueba de corrida doble.
+
+### Cambiado
+- Textos en tú (sin voseo) y sin emojis en textos y mensajes.
 - Interfaz completa con la fórmula CrucePass: 19 pantallas, imágenes generadas con Codex, ícono y splash propios.
 - Cuentas de organizador y participante con contraseña cifrada, acceso rápido de prueba y fila «Síguenos en redes» en el login.
 - Reglas con versión y aceptación, calendario por lista o sorteo, intercambio de turnos, aportes con comprobante (WhatsApp y PDF), entrega del pozo y cobros.

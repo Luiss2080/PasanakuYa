@@ -8,6 +8,7 @@ import { SesionProvider, useSesion } from '../src/auth';
 import { DialogosProvider } from '../src/components/ui';
 import { DB_NAME } from '../src/db';
 import { prepararBase } from '../src/db/preparar';
+import { PreferenciasProvider } from '../src/preferencias';
 import { colores } from '../src/theme';
 import { neutros } from '../src/ui/tokens';
 
@@ -69,12 +70,14 @@ export default function RootLayout() {
 
   return (
     <SQLiteProvider databaseName={DB_NAME} onInit={prepararBase}>
-      <DialogosProvider>
-        <SesionProvider>
-          <StatusBar style="light" />
-          <Raiz />
-        </SesionProvider>
-      </DialogosProvider>
+      <SesionProvider>
+        <PreferenciasProvider>
+          <DialogosProvider>
+            <StatusBar style="light" />
+            <Raiz />
+          </DialogosProvider>
+        </PreferenciasProvider>
+      </SesionProvider>
     </SQLiteProvider>
   );
 }

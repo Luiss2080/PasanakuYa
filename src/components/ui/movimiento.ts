@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-/** Devuelve true si el usuario pidió reducir el movimiento en el sistema. */
+import { useVista } from '../vista';
+
+/** Devuelve true si el usuario pidió reducir el movimiento en el sistema o en Preferencias de la app. */
 export function useReducirMovimiento() {
+  const { reducirMovimiento } = useVista();
   const [reducir, setReducir] = useState(false);
   useEffect(() => {
     let activo = true;
@@ -15,5 +18,5 @@ export function useReducirMovimiento() {
       sub.remove();
     };
   }, []);
-  return reducir;
+  return reducir || reducirMovimiento;
 }

@@ -76,10 +76,10 @@ export default function Login() {
           <ImagenAncha source={imagenes.cabeceraLogin} proporcion={proporciones.cabeceraLogin} />
           <View className="absolute left-[20px] gap-[2px]" style={{ top: top + espacios.xl }}>
             <Image source={imagenes.logo} style={estilos.logo} accessibilityLabel="Logo de PasanakuYa" />
-            <Text className="text-[32px] font-extra text-oscuro -tracking-[0.5px] mt-[8px]" style={estilos.nombre} accessibilityRole="header">
+            <Text className="text-[32px] font-extra text-oscuro -tracking-[0.5px] mt-[8px]" style={halo} accessibilityRole="header">
               Pasanaku<Text className="text-marca">Ya</Text>
             </Text>
-            <Text className="text-oscuro text-[13.5px] font-negrita max-w-[210px]" style={estilos.eslogan}>{ESLOGAN}</Text>
+            <Text className="text-oscuro text-[13.5px] font-negrita max-w-[210px]" style={halo}>{ESLOGAN}</Text>
           </View>
         </View>
 
@@ -163,10 +163,9 @@ export default function Login() {
   );
 }
 
+/** Halo blanco detrás del nombre sobre la foto (NativeWind no tiene text-shadow en el teléfono). */
 const halo = { textShadowColor: 'rgba(255,255,255,0.9)', textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } } as const;
 
 const estilos = StyleSheet.create({
   logo: { width: 68, height: 68, borderRadius: 18, borderWidth: 3, borderColor: colores.blanco },
-  nombre: { ...halo },
-  eslogan: { ...halo },
 });

@@ -1,15 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Image, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
+import { AvatarUsuario } from '../src/components/AvatarUsuario';
 import { Avatar, DatoChip, ImagenCategoria, Progreso, TarjetaPasanaku } from '../src/components/pasanaku';
 import { Text } from '../src/components/Texto';
-import { AccesoRapido, Aparece, Aviso, BotonDegradado, BotonRedondo, Cargando, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
+import { AccesoRapido, Aparece, Aviso, BotonDegradado, BotonRedondo, Cargando, Chips, Contador, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
+import { useAvisos, useRecordatorios } from '../src/components/useAvisos';
 import { useCarga } from '../src/components/useCarga';
 import { listarCobros, listarGrupos, misPasanakus, resumenDe } from '../src/db/consultas';
+import { alternarFavorito, listarFavoritos } from '../src/db/extras';
 import { cuando, fechaMedia, saludo } from '../src/lib/fechas';
 import { formatearMonto, hoyISO } from '../src/lib/format';
 import { ESTADOS_APORTE, necesitaAceptar, redondear } from '../src/lib/pasanaku';
@@ -20,26 +23,28 @@ import { espacios, fuentes, neutros, radios, sombra } from '../src/ui/tokens';
 export default function Inicio() {
   const { usuario, salir, nombreRol } = useSesion();
   const { confirmar } = useDialogos();
+  const { sinLeer } = useAvisos();
+  useRecordatorios();
   if (!usuario) return null;
 
   async function confirmarSalida() {
     if (await confirmar({ titulo: 'Cerrar sesión', mensaje: '¿Querés salir de PasanakuYa? Tus datos quedan guardados en el teléfono.', icono: 'log-out-outline', textoAceptar: 'Salir' })) void salir();
   }
 
-  const encabezado = (contador?: number) => (
+  const encabezado = () => (
     <EncabezadoApp
       titulo={usuario.nombre.split(' ')[0]}
       subtitulo={`${saludo()} · ${nombreRol}`}
       solape={36}
       altoMinimo={150}
       izquierda={
-        <View style={estilos.avatar} accessibilityLabel={`Usuario ${usuario.nombre}`}>
-          <Text style={estilos.avatarTexto}>{usuario.nombre.trim().charAt(0).toUpperCase() || '?'}</Text>
-        </View>
+        <Pulsa onPress={() => router.push('/ajustes')} accessibilityLabel="Mi perfil">
+          <AvatarUsuario nombre={usuario.nombre} avatar={usuario.avatar} />
+        </Pulsa>
       }
       acciones={
         <>
-          {usuario.rol === 'organizador' ? <BotonRedondo icono="notifications-outline" etiqueta="Por cobrar" contador={contador} onPress={() => router.push('/cobros')} /> : null}
+          <BotonRedondo icono="notifications-outline" etiqueta={sinLeer ? `Avisos, ${sinLeer} sin leer` : 'Avisos'} contador={sinLeer || undefined} onPress={() => router.push('/notificaciones')} />
           <BotonRedondo icono="log-out-outline" etiqueta="Cerrar sesión" onPress={confirmarSalida} />
         </>
       }
@@ -49,7 +54,7 @@ export default function Inicio() {
   return usuario.rol === 'organizador' ? <InicioOrganizador usuarioId={usuario.id} encabezado={encabezado} /> : <InicioParticipante usuarioId={usuario.id} encabezado={encabezado} />;
 }
 
-type PropsInicio = { usuarioId: number; encabezado: (contador?: number) => ReactNode };
+type PropsInicio = { usuarioId: number; encabezado: () => ReactNode };
 
 /** Inicio del organizador: lo que falta cobrar, accesos, próximas entregas y sus pasanakus. */
 function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
@@ -57,8 +62,10 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
   const { datos, error, recargar, refrescar, refrescando } = useCarga(async () => {
     const grupos = await listarGrupos(db, usuarioId);
     const cobros = await listarCobros(db, usuarioId);
-    return { grupos: grupos.map((g) => ({ ...g, resumen: resumenDe(g) })), cobros };
+    return { grupos: grupos.map((g) => ({ ...g, resumen: resumenDe(g) })), cobros, favoritos: await listarFavoritos(db, usuarioId) };
   });
+  const { toast } = useDialogos();
+  const [vista, setVista] = useState<'favoritos' | 'recientes'>('favoritos');
 
   const hoy = hoyISO();
   const enCurso = datos?.grupos.filter((g) => g.resumen.estado === 'en_curso') ?? [];
@@ -68,7 +75,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
 
   return (
     <Pantalla
-      encabezado={encabezado(pendientes || undefined)}
+      encabezado={encabezado()}
       solape={36}
       barra="inicio"
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
@@ -102,9 +109,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
                   </Text>
                 </View>
               </View>
-              <Text style={estilos.grande} adjustsFontSizeToFit numberOfLines={1}>
-                {formatearMonto(porCobrar)}
-              </Text>
+              <Contador valor={porCobrar} style={estilos.grande} adjustsFontSizeToFit numberOfLines={1} />
               <View style={estilos.chips}>
                 <DatoChip icono="alert-circle" etiqueta="Atrasado" valor={formatearMonto(atrasado)} tono={atrasado > 0 ? 'peligro' : 'exito'} />
                 <DatoChip icono="people" etiqueta="Pendientes" valor={`${pendientes} ${pendientes === 1 ? 'aporte' : 'aportes'}`} />
@@ -116,6 +121,11 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
             <AccesoRapido icono="add-circle" titulo="Nuevo" detalle="pasanaku" onPress={() => router.push('/pasanaku-form')} />
             <AccesoRapido icono="cash" titulo="Cobrar" detalle={`${pendientes} pendientes`} onPress={() => router.push('/cobros')} />
             <AccesoRapido icono="ribbon" titulo="Puntualidad" detalle="por persona" onPress={() => router.push('/personas')} />
+          </Aparece>
+          <Aparece indice={1} style={estilos.accesos}>
+            <AccesoRapido icono="stats-chart" titulo="Estadísticas" detalle="con gráficos" onPress={() => router.push('/estadisticas')} />
+            <AccesoRapido icono="time" titulo="Historial" detalle="movimientos" onPress={() => router.push('/historial')} />
+            <AccesoRapido icono="chatbubbles" titulo="Reclamos" detalle="y ayuda" onPress={() => router.push('/reclamos')} />
           </Aparece>
 
           {enCurso.length ? (
@@ -153,19 +163,43 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
           ) : null}
 
           <Aparece indice={3} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo="Tus pasanakus" accion="Ver todos" onAccion={() => router.push('/pasanakus')} />
-            {datos.grupos.slice(0, 3).map((g) => (
-              <TarjetaPasanaku
-                key={g.grupo.id}
-                nombre={g.grupo.nombre}
-                categoria={g.grupo.categoria}
-                monto={g.grupo.monto_aporte}
-                frecuencia={g.grupo.frecuencia}
-                participantes={g.participantes.length}
-                resumen={g.resumen}
-                onPress={() => router.push(`/pasanaku/${g.grupo.id}`)}
-              />
-            ))}
+            <TituloSeccion titulo="Tus pasanakus" subtitulo="Tocá la estrella para tenerlo a mano" accion="Ver todos" onAccion={() => router.push('/pasanakus')} />
+            <Chips<'favoritos' | 'recientes'>
+              etiqueta="Mostrar"
+              valor={vista}
+              onCambiar={setVista}
+              opciones={[
+                { valor: 'favoritos', texto: 'Favoritos', icono: 'star', contador: datos.favoritos.length },
+                { valor: 'recientes', texto: 'Recientes', icono: 'time-outline' },
+              ]}
+            />
+            {(() => {
+              const lista = vista === 'favoritos' ? datos.grupos.filter((g) => datos.favoritos.includes(g.grupo.id)) : datos.grupos.slice(0, 3);
+              if (!lista.length)
+                return <Aviso titulo="Sin favoritos todavía" mensaje="Marcá con la estrella los pasanakus que más usás y aparecen acá." imagen={imagenes.vacios.favoritos} accion="Ver recientes" onAccion={() => setVista('recientes')} />;
+              return lista.map((g, i) => {
+                const fav = datos.favoritos.includes(g.grupo.id);
+                return (
+                  <Aparece key={g.grupo.id} indice={i}>
+                    <TarjetaPasanaku
+                      nombre={g.grupo.nombre}
+                      categoria={g.grupo.categoria}
+                      monto={g.grupo.monto_aporte}
+                      frecuencia={g.grupo.frecuencia}
+                      participantes={g.participantes.length}
+                      resumen={g.resumen}
+                      onPress={() => router.push(`/pasanaku/${g.grupo.id}`)}
+                      favorito={fav}
+                      onFavorito={async () => {
+                        const ahora = await alternarFavorito(db, usuarioId, g.grupo.id);
+                        toast({ texto: ahora ? 'Agregado a favoritos' : 'Quitado de favoritos', icono: ahora ? 'star' : 'star-outline' });
+                        void recargar();
+                      }}
+                    />
+                  </Aparece>
+                );
+              });
+            })()}
           </Aparece>
         </>
       )}
@@ -229,14 +263,24 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                   </Text>
                 </View>
               </View>
-              <Text style={[estilos.grande, debo > 0 && { color: colores.peligro }]} adjustsFontSizeToFit numberOfLines={1}>
-                {debo > 0 ? formatearMonto(debo) : '¡Todo pagado!'}
-              </Text>
+              {debo > 0 ? (
+                <Contador valor={debo} style={[estilos.grande, { color: colores.peligro }]} adjustsFontSizeToFit numberOfLines={1} />
+              ) : (
+                <Text style={estilos.grande} adjustsFontSizeToFit numberOfLines={1}>
+                  ¡Todo pagado!
+                </Text>
+              )}
               <View style={estilos.chips}>
                 <DatoChip icono="gift" etiqueta="Tu próximo pozo" valor={proximo ? fechaMedia(proximo.fecha) : 'Ya cobraste'} />
                 <DatoChip icono="albums" etiqueta="Pasanakus" valor={String(datos.length)} />
               </View>
             </Hoja>
+          </Aparece>
+
+          <Aparece indice={1} style={estilos.accesos}>
+            <AccesoRapido icono="time" titulo="Historial" detalle="tus aportes" onPress={() => router.push('/historial')} />
+            <AccesoRapido icono="stats-chart" titulo="Mi ahorro" detalle="con gráficos" onPress={() => router.push('/estadisticas')} />
+            <AccesoRapido icono="help-buoy" titulo="Ayuda" detalle="y reclamos" onPress={() => router.push('/ayuda')} />
           </Aparece>
 
           {reglasPendientes.length ? (

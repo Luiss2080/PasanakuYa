@@ -18,7 +18,7 @@ export function IconoMarca({ icono, tamano = 48, variante = 'marca' }: Props) {
   const radio = Math.round((radios.icono * tamano) / 48);
   return (
     <View
-      style={{ width: tamano, height: tamano, borderRadius: radio, alignItems: 'center', justifyContent: 'center', backgroundColor: variante === 'suave' ? colores.crema : undefined }}
+      className="items-center justify-center" style={{ width: tamano, height: tamano, borderRadius: radio, backgroundColor: variante === 'suave' ? colores.crema : undefined }}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >

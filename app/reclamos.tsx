@@ -2,51 +2,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
-import {
-  Aparece,
-  Aviso,
-  BotonDegradado,
-  BotonRedondo,
-  Campo,
-  Cargando,
-  Chips,
-  EncabezadoApp,
-  Hoja,
-  HojaApp,
-  Insignia,
-  Pantalla,
-  Pulsa,
-  Rejilla,
-  useDialogos,
-} from '../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, Hoja, HojaApp, Insignia, Pantalla, Pulsa, Rejilla, useDialogos } from '../src/components/ui';
 import { useCarga, volver } from '../src/components/useCarga';
 import { misPasanakus } from '../src/db/consultas';
-import {
-  borrarReclamo,
-  cambiarEstadoReclamo,
-  crearReclamo,
-  reclamosDeOrganizador,
-  reclamosDeParticipante,
-  type Reclamo,
-} from '../src/db/extras';
-import {
-  DETALLE_MAX,
-  ESTADOS_RECLAMO,
-  TEMAS_RECLAMO,
-  textoTema,
-  validarReclamo,
-  type EstadoReclamo,
-} from '../src/lib/ayuda';
+import { borrarReclamo, cambiarEstadoReclamo, crearReclamo, reclamosDeOrganizador, reclamosDeParticipante, type Reclamo } from '../src/db/extras';
+import { DETALLE_MAX, ESTADOS_RECLAMO, TEMAS_RECLAMO, textoTema, validarReclamo, type EstadoReclamo } from '../src/lib/ayuda';
 import { abrirWhatsapp } from '../src/lib/compartir';
 import { cuando, fechaMedia } from '../src/lib/fechas';
 import { hoyISO } from '../src/lib/format';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios, sombra } from '../src/ui/tokens';
+import { neutros, sombra } from '../src/ui/tokens';
 
 type Filtro = 'todos' | EstadoReclamo;
 const PASOS: EstadoReclamo[] = ['abierto', 'en_revision', 'resuelto'];
@@ -56,28 +26,24 @@ function Seguimiento({ estado }: { estado: EstadoReclamo }) {
   const paso = ESTADOS_RECLAMO[estado].paso;
   return (
     <View
-      style={estilos.pasos}
+      className="flex-row items-start"
       accessible
       accessibilityLabel={`Estado: ${ESTADOS_RECLAMO[estado].texto}`}
     >
       {PASOS.map((e, i) => {
         const hecho = ESTADOS_RECLAMO[e].paso <= paso;
         return (
-          <View key={e} style={estilos.paso}>
+          <View key={e} className="flex-1 items-center gap-[4px]">
             {/* Cada paso dibuja su mitad de línea a cada lado, detrás de su propio círculo. */}
             {i > 0 ? (
-              <View style={[estilos.linea, { left: 0 }, hecho && estilos.lineaHecha]} />
+              <View className={`absolute top-[11.5px] w-[50%] h-[3px] left-0 ${hecho ? 'bg-marca' : 'bg-linea'}`} />
             ) : null}
             {i < PASOS.length - 1 ? (
               <View
-                style={[
-                  estilos.linea,
-                  { left: '50%' },
-                  ESTADOS_RECLAMO[PASOS[i + 1]].paso <= paso && estilos.lineaHecha,
-                ]}
+                className={`absolute top-[11.5px] w-[50%] h-[3px] left-[50%] ${ESTADOS_RECLAMO[PASOS[i + 1]].paso <= paso ? 'bg-marca' : 'bg-linea'}`}
               />
             ) : null}
-            <View style={[estilos.circulo, hecho && estilos.circuloHecho]}>
+            <View className={`w-[26px] h-[26px] rounded-[13px] border-[2px] items-center justify-center ${hecho ? 'bg-marca border-marca' : 'bg-fondo-claro border-linea'}`}>
               <Ionicons
                 name={
                   hecho ? 'checkmark' : (ESTADOS_RECLAMO[e].icono as keyof typeof Ionicons.glyphMap)
@@ -86,7 +52,7 @@ function Seguimiento({ estado }: { estado: EstadoReclamo }) {
                 color={hecho ? colores.blanco : neutros.gris}
               />
             </View>
-            <Text style={[estilos.pasoTexto, hecho && { color: colores.secundario }]}>
+            <Text className="text-[12px] font-negrita text-gris" style={hecho && { color: colores.secundario }}>
               {ESTADOS_RECLAMO[e].texto}
             </Text>
           </View>
@@ -301,12 +267,12 @@ export default function Reclamos() {
                 <Pulsa
                   onPress={() => menu(r)}
                   accessibilityLabel={`${textoTema(r.tema)}, ${r.grupo}, ${e.texto}`}
-                  style={estilos.tarjeta}
+                  className="bg-white rounded-tarjeta p-[16px] gap-[12px] shadow-hoja"
                 >
-                  <View style={estilos.cabeza}>
-                    <View style={{ flex: 1, gap: 2 }}>
-                      <Text style={estilos.titulo}>{textoTema(r.tema)}</Text>
-                      <Text style={estilos.gris}>
+                  <View className="flex-row items-start gap-[12px]">
+                    <View className="flex-1 gap-[2px]">
+                      <Text className="text-[16px] font-extra text-tinta">{textoTema(r.tema)}</Text>
+                      <Text className="text-[13px] text-gris">
                         {organizador ? `${r.autor} · ` : ''}
                         {r.grupo} · {cuando(r.creado_en.slice(0, 10), hoy)}
                       </Text>
@@ -317,19 +283,19 @@ export default function Reclamos() {
                       icono={e.icono as keyof typeof Ionicons.glyphMap}
                     />
                   </View>
-                  <Text style={estilos.detalle}>{r.detalle}</Text>
+                  <Text className="text-[14.5px] text-tinta leading-[20px]">{r.detalle}</Text>
                   <Seguimiento estado={r.estado} />
                   {r.respuesta ? (
-                    <View style={estilos.respuesta}>
+                    <View className="flex-row gap-[8px] bg-crema rounded-campo p-[12px]">
                       <Ionicons name="chatbubble-ellipses" size={16} color={colores.secundario} />
-                      <Text style={estilos.respuestaTexto}>
-                        <Text style={{ fontFamily: fuentes.extra }}>Respuesta: </Text>
+                      <Text className="flex-1 text-[14px] text-tinta leading-[19px]">
+                        <Text className="font-extra">Respuesta: </Text>
                         {r.respuesta}
                       </Text>
                     </View>
                   ) : null}
                   {organizador && r.estado !== 'resuelto' ? (
-                    <Text style={estilos.accion}>Toca para atenderlo →</Text>
+                    <Text className="text-[13.5px] font-extra text-marca">Toca para atenderlo →</Text>
                   ) : null}
                 </Pulsa>
               </Aparece>
@@ -345,19 +311,19 @@ export default function Reclamos() {
         onCerrar={() => setForm(null)}
       >
         {form ? (
-          <View style={{ gap: espacios.l, paddingTop: espacios.m }}>
-            <View style={{ gap: espacios.s }}>
-              <Text style={estilos.etiqueta}>Pasanaku</Text>
+          <View className="gap-[16px] pt-[12px]">
+            <View className="gap-[8px]">
+              <Text className="text-[14px] font-extra text-tinta">Pasanaku</Text>
               <Chips
                 etiqueta="Pasanaku"
                 valor={form.participanteId}
                 onCambiar={(v) => setForm({ ...form, participanteId: v })}
                 opciones={(datos?.pasanakus ?? []).map((p) => ({ valor: p.id, texto: p.nombre }))}
               />
-              {errores.pasanaku ? <Text style={estilos.error}>{errores.pasanaku}</Text> : null}
+              {errores.pasanaku ? <Text className="text-[13px] text-peligro">{errores.pasanaku}</Text> : null}
             </View>
-            <View style={{ gap: espacios.s }}>
-              <Text style={estilos.etiqueta}>Tema</Text>
+            <View className="gap-[8px]">
+              <Text className="text-[14px] font-extra text-tinta">Tema</Text>
               <Chips
                 etiqueta="Tema"
                 valor={form.tema || null}
@@ -368,7 +334,7 @@ export default function Reclamos() {
                   icono: t.icono as keyof typeof Ionicons.glyphMap,
                 }))}
               />
-              {errores.tema ? <Text style={estilos.error}>{errores.tema}</Text> : null}
+              {errores.tema ? <Text className="text-[13px] text-peligro">{errores.tema}</Text> : null}
             </View>
             <Campo
               etiqueta="¿Qué pasó?"
@@ -402,8 +368,8 @@ export default function Reclamos() {
         onCerrar={() => setAtender(null)}
       >
         {atender ? (
-          <View style={{ gap: espacios.l, paddingTop: espacios.m }}>
-            <Text style={estilos.detalle}>«{atender.reclamo.detalle}»</Text>
+          <View className="gap-[16px] pt-[12px]">
+            <Text className="text-[14.5px] text-tinta leading-[20px]">«{atender.reclamo.detalle}»</Text>
             <Seguimiento estado={atender.reclamo.estado} />
             {atender.reclamo.estado !== 'resuelto' ? (
               <>
@@ -451,50 +417,3 @@ export default function Reclamos() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  tarjeta: {
-    backgroundColor: neutros.blanco,
-    borderRadius: radios.tarjeta,
-    padding: espacios.l,
-    gap: espacios.m,
-    ...sombra,
-  },
-  cabeza: { flexDirection: 'row', alignItems: 'flex-start', gap: espacios.m },
-  titulo: { fontSize: 16, fontFamily: fuentes.extra, color: neutros.tinta },
-  gris: { fontSize: 13, color: neutros.gris },
-  detalle: { fontSize: 14.5, color: neutros.tinta, lineHeight: 20 },
-  pasos: { flexDirection: 'row', alignItems: 'flex-start' },
-  paso: { flex: 1, alignItems: 'center', gap: 4 },
-  linea: {
-    position: 'absolute',
-    top: 11.5,
-    width: '50%',
-    height: 3,
-    backgroundColor: neutros.linea,
-  },
-  lineaHecha: { backgroundColor: colores.secundario },
-  circulo: {
-    width: 26,
-    height: 26,
-    borderRadius: 13,
-    backgroundColor: neutros.fondoClaro,
-    borderWidth: 2,
-    borderColor: neutros.linea,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  circuloHecho: { backgroundColor: colores.secundario, borderColor: colores.secundario },
-  pasoTexto: { fontSize: 12, fontFamily: fuentes.negrita, color: neutros.gris },
-  respuesta: {
-    flexDirection: 'row',
-    gap: espacios.s,
-    backgroundColor: colores.crema,
-    borderRadius: radios.campo,
-    padding: espacios.m,
-  },
-  respuestaTexto: { flex: 1, fontSize: 14, color: neutros.tinta, lineHeight: 19 },
-  accion: { fontSize: 13.5, fontFamily: fuentes.extra, color: colores.secundario },
-  etiqueta: { fontSize: 14, fontFamily: fuentes.extra, color: neutros.tinta },
-  error: { fontSize: 13, color: colores.peligro },
-});

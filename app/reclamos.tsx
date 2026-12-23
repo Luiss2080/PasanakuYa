@@ -16,7 +16,7 @@ import { cuando, fechaMedia } from '../src/lib/fechas';
 import { hoyISO } from '../src/lib/format';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { neutros, sombra } from '../src/ui/tokens';
+import { neutros } from '../src/ui/tokens';
 
 type Filtro = 'todos' | EstadoReclamo;
 const PASOS: EstadoReclamo[] = ['abierto', 'en_revision', 'resuelto'];

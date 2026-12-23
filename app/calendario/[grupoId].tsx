@@ -5,7 +5,7 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { Avatar } from '../../src/components/pasanaku';
 import { Text } from '../../src/components/Texto';
-import { Aparece, Aviso, BotonDegradado, BotonRedondo, Cargando, Chips, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, BotonRedondo, Cargando, Chips, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, RuletaSorteo, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { useCarga } from '../../src/components/useCarga';
 import { cargarGrupo, guardarCalendario, intercambiarTurnos, type Ronda } from '../../src/db/consultas';
 import { cuando, fechaMedia } from '../../src/lib/fechas';
@@ -26,6 +26,8 @@ export default function Calendario() {
   const { datos, error, recargar } = useCarga(() => cargarGrupo(db, gid));
   const [modo, setModo] = useState<Modo>('lista');
   const [previa, setPrevia] = useState<number[] | null>(null);
+  /** Sorteo en curso: la ruleta gira y al terminar muestra la vista previa. */
+  const [sorteo, setSorteo] = useState<{ orden: number[]; vuelta: number } | null>(null);
   const [rehacer, setRehacer] = useState(false);
   const [elegida, setElegida] = useState<Ronda | null>(null);
   const [guardando, setGuardando] = useState(false);
@@ -47,7 +49,13 @@ export default function Calendario() {
     if (!datos) return;
     setModo(m);
     const base = ordenCupos(datos.participantes);
-    setPrevia(m === 'sorteo' ? sortearCupos(base) : base);
+    if (m === 'sorteo') {
+      setPrevia(null);
+      setSorteo({ orden: sortearCupos(base), vuelta: (sorteo?.vuelta ?? 0) + 1 });
+    } else {
+      setSorteo(null);
+      setPrevia(base);
+    }
   }
 
   async function guardar() {
@@ -61,6 +69,7 @@ export default function Calendario() {
     try {
       await guardarCalendario(db, gid, previa);
       setPrevia(null);
+      setSorteo(null);
       setRehacer(false);
       await recargar();
       void avisar({ titulo: 'Calendario guardado', mensaje: `${previa.length} rondas ${textoFrecuencia(datos.grupo.frecuencia).toLowerCase()}es desde el ${fechaMedia(datos.grupo.fecha_inicio)}. ${MENSAJES.RP02}`, tipo: 'exito' });
@@ -130,11 +139,20 @@ export default function Calendario() {
           <>
             <Aparece>
               <Hoja relleno={espacios.xl} curva className="gap-[12px]">
-                <Image source={modo === 'sorteo' ? imagenes.ilustraciones.sorteo : imagenes.ilustraciones.calendario} style={estilos.ilustracion} resizeMode="contain" accessibilityIgnoresInvertColors />
+                {modo === 'sorteo' && sorteo ? (
+                  <RuletaSorteo
+                    key={sorteo.vuelta}
+                    nombres={datos.participantes.map((p) => p.nombre)}
+                    ganador={Math.max(0, datos.participantes.findIndex((p) => p.id === sorteo.orden[0]))}
+                    onTerminar={() => setPrevia(sorteo.orden)}
+                  />
+                ) : (
+                  <Image source={modo === 'sorteo' ? imagenes.ilustraciones.sorteo : imagenes.ilustraciones.calendario} style={estilos.ilustracion} resizeMode="contain" accessibilityIgnoresInvertColors />
+                )}
                 <TituloSeccion titulo="¿Cómo se ordenan los turnos?" subtitulo={`${ordenCupos(datos.participantes).length} rondas ${textoFrecuencia(datos.grupo.frecuencia).toLowerCase()}es desde el ${fechaMedia(datos.grupo.fecha_inicio)}`} />
                 <Chips<Modo>
                   etiqueta="Forma de ordenar"
-                  valor={previa ? modo : null}
+                  valor={previa || sorteo ? modo : null}
                   onCambiar={armar}
                   opciones={[
                     { valor: 'lista', texto: 'Orden de la lista', icono: 'list' },
@@ -142,7 +160,7 @@ export default function Calendario() {
                   ]}
                 />
                 {previa && modo === 'sorteo' ? <BotonDegradado texto="Sortear de nuevo" icono="dice-outline" variante="contorno" onPress={() => armar('sorteo')} /> : null}
-                {rehacer ? <BotonDegradado texto="Cancelar" icono="close" variante="contorno" onPress={() => { setRehacer(false); setPrevia(null); }} /> : null}
+                {rehacer ? <BotonDegradado texto="Cancelar" icono="close" variante="contorno" onPress={() => { setRehacer(false); setPrevia(null); setSorteo(null); }} /> : null}
               </Hoja>
             </Aparece>
             {previa ? (

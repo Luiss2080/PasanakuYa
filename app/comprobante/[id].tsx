@@ -14,9 +14,8 @@ import { htmlComprobante } from '../../src/lib/comprobantePdf';
 import { fechaMedia } from '../../src/lib/fechas';
 import { formatearMonto } from '../../src/lib/format';
 import { esPuntual, MENSAJES, textoComprobante, textoMetodo } from '../../src/lib/pasanaku';
-import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 /** Comprobante del aporte (HU-03): se comparte por WhatsApp o en PDF; el organizador puede anularlo. */
 export default function Comprobante() {
@@ -86,14 +85,14 @@ export default function Comprobante() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.s }}>
+            <Hoja relleno={espacios.xl} curva className="gap-[8px]">
               <Image source={imagenes.ilustraciones.comprobante} style={estilos.ilustracion} resizeMode="contain" accessibilityIgnoresInvertColors />
-              <Text style={estilos.titulo}>Aporte recibido</Text>
-              <Text style={estilos.monto}>{formatearMonto(datos.monto)}</Text>
-              <View style={{ alignSelf: 'center' }}>
+              <Text className="text-[16px] font-negrita text-gris text-center">Aporte recibido</Text>
+              <Text className="text-[40px] font-extra text-marca text-center -tracking-[1px]">{formatearMonto(datos.monto)}</Text>
+              <View className="self-center">
                 <Insignia texto={aTiempo ? 'Pagado a tiempo' : 'Pagado fuera de fecha'} tono={aTiempo ? 'exito' : 'aviso'} icono={aTiempo ? 'checkmark-circle' : 'time'} />
               </View>
-              <View style={estilos.corte} />
+              <View className="border-b-[2px] border-dashed border-linea my-[8px]" />
               <FilaDato etiqueta="Pasanaku" valor={datos.grupo} />
               <FilaDato etiqueta="Ronda" valor={String(datos.ronda)} />
               <FilaDato etiqueta="Participante" valor={datos.participante} />
@@ -102,10 +101,10 @@ export default function Comprobante() {
               <FilaDato etiqueta="Método" valor={textoMetodo(datos.metodo)} />
               <FilaDato etiqueta="Recibió" valor={datos.organizador} separador={!!datos.nota} />
               {datos.nota ? <FilaDato etiqueta="Nota" valor={datos.nota} separador={false} /> : null}
-              <Text style={estilos.regla}>{MENSAJES.RP04}</Text>
+              <Text className="text-[12px] text-gris text-center mt-[8px]">{MENSAJES.RP04}</Text>
             </Hoja>
           </Aparece>
-          <Aparece indice={1} style={{ gap: espacios.m }}>
+          <Aparece indice={1} className="gap-[12px]">
             <BotonDegradado texto={organizador && datos.telefono ? `Enviar a ${datos.participante.split(' ')[0]} por WhatsApp` : 'Compartir por WhatsApp'} icono="logo-whatsapp" onPress={whatsapp} />
             <BotonDegradado texto="Guardar o compartir PDF" icono="document-outline" variante="contorno" onPress={pdf} cargando={compartiendo} />
             {organizador ? <BotonDegradado texto="Anular aporte" icono="trash-outline" variante="contorno" onPress={anular} /> : null}
@@ -118,8 +117,4 @@ export default function Comprobante() {
 
 const estilos = StyleSheet.create({
   ilustracion: { width: '100%', height: 130 },
-  titulo: { fontSize: 16, fontFamily: fuentes.negrita, color: neutros.gris, textAlign: 'center' },
-  monto: { fontSize: 40, fontFamily: fuentes.extra, color: colores.secundario, textAlign: 'center', letterSpacing: -1 },
-  corte: { borderBottomWidth: 2, borderStyle: 'dashed', borderColor: neutros.linea, marginVertical: espacios.s },
-  regla: { fontSize: 12, color: neutros.gris, textAlign: 'center', marginTop: espacios.s },
 });

@@ -1,5 +1,5 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 /**
  * Carga datos al entrar a la pantalla (y al volver a ella), con estados de carga, error y refresco.
@@ -10,7 +10,9 @@ export function useCarga<T>(cargar: () => Promise<T>) {
   const [error, setError] = useState(false);
   const [refrescando, setRefrescando] = useState(false);
   const ref = useRef(cargar);
-  ref.current = cargar;
+  useLayoutEffect(() => {
+    ref.current = cargar;
+  });
 
   const recargar = useCallback(async () => {
     setError(false);

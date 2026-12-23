@@ -9,6 +9,7 @@ type Props = {
   /** Cómo se muestra el número; por defecto como monto en bolivianos. */
   formato?: (n: number) => string;
   style?: StyleProp<TextStyle>;
+  className?: string;
   duracion?: number;
   demora?: number;
   numberOfLines?: number;
@@ -16,11 +17,11 @@ type Props = {
 };
 
 /** Número que cuenta desde cero hasta su valor al aparecer (montos del pozo, totales). */
-export function Contador({ valor, formato = formatearMonto, style, duracion = 900, demora = 0, numberOfLines, adjustsFontSizeToFit }: Props) {
+export function Contador({ valor, formato = formatearMonto, style, className, duracion = 900, demora = 0, numberOfLines, adjustsFontSizeToFit }: Props) {
   const p = useProgreso({ duracion, demora, clave: valor });
   const actual = p >= 1 ? valor : Math.round(valor * p * 100) / 100;
   return (
-    <Text style={style} numberOfLines={numberOfLines} adjustsFontSizeToFit={adjustsFontSizeToFit} accessibilityLabel={formato(valor)}>
+    <Text className={className} style={style} numberOfLines={numberOfLines} adjustsFontSizeToFit={adjustsFontSizeToFit} accessibilityLabel={formato(valor)}>
       {formato(actual)}
     </Text>
   );

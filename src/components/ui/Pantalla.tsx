@@ -1,10 +1,10 @@
 import type { ReactElement, ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, type RefreshControlProps } from 'react-native';
+import { ScrollView, View, type RefreshControlProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { espacios, neutros } from '../../ui/tokens';
+import { espacios } from '../../ui/tokens';
 import { BarraInferior, ALTO_TOTAL_BARRA } from './BarraInferior';
-import { ANCHO_MAXIMO, usePantalla } from './responsive';
+import { usePantalla } from './responsive';
 
 type Props = {
   /** La cabecera (normalmente un EncabezadoApp). */
@@ -26,15 +26,15 @@ export function Pantalla({ encabezado, children, solape = 30, refreshControl, pi
   const abajo = Math.max(bottom, 10);
   const reservado = barra ? ALTO_TOTAL_BARRA + abajo + espacios.l : pie ? espacios.l : espacios.xxl + bottom;
   return (
-    <View style={estilos.raiz}>
+    <View className="flex-1 bg-fondo-claro">
       {encabezado}
       {/* El margen va en una vista envolvente: en web, el ScrollView aplicaba su marginTop
           también al contenido, que quedaba recortado arriba. zIndex: las capas absolutas de
           la cabecera se pintaban encima del contenido que la solapa. */}
-      <View style={[estilos.scroll, { marginTop: -solape }]}>
+      <View className="flex-1 z-[1]" style={{ marginTop: -solape }}>
         <ScrollView
-          style={estilos.scroll}
-          contentContainerStyle={[estilos.contenido, tablet && estilos.contenidoTablet, { paddingBottom: reservado }]}
+          className="flex-1 z-[1]"
+          contentContainerClassName={`gap-[16px] ${tablet ? 'w-full max-w-[920px] self-center px-[24px]' : 'px-[16px]'}`} contentContainerStyle={{ paddingBottom: reservado }}
           refreshControl={refreshControl}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -43,13 +43,13 @@ export function Pantalla({ encabezado, children, solape = 30, refreshControl, pi
         </ScrollView>
       </View>
       {pie ? (
-        <View style={[estilos.pie, { paddingBottom: bottom + espacios.m }]}>
-          <View style={tablet ? estilos.centrado : null}>{pie}</View>
+        <View className="shadow-[0_-4px_16px_rgba(15,23,42,0.08)] z-[2] px-[20px] pt-[12px] bg-white rounded-tl-[24px] rounded-tr-[24px]" style={{ paddingBottom: bottom + espacios.m }}>
+          <View className={tablet ? 'w-full max-w-[920px] self-center' : undefined}>{pie}</View>
         </View>
       ) : null}
       {barra ? (
-        <View style={[estilos.barra, { paddingBottom: abajo }]} pointerEvents="box-none">
-          <View style={estilos.barraCentro}>
+        <View className="absolute left-0 right-0 bottom-0 z-[3] items-center" style={{ paddingBottom: abajo }} pointerEvents="box-none">
+          <View className="w-full max-w-[600px]">
             <BarraInferior activa={barra} />
           </View>
         </View>
@@ -57,27 +57,3 @@ export function Pantalla({ encabezado, children, solape = 30, refreshControl, pi
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: neutros.fondoClaro },
-  scroll: { flex: 1, zIndex: 1 },
-  contenido: { paddingHorizontal: espacios.l, gap: espacios.l },
-  // En tablet el contenido queda centrado con ancho máximo.
-  contenidoTablet: { width: '100%', maxWidth: ANCHO_MAXIMO, alignSelf: 'center', paddingHorizontal: espacios.xxl },
-  centrado: { width: '100%', maxWidth: ANCHO_MAXIMO, alignSelf: 'center' },
-  pie: {
-    zIndex: 2,
-    paddingHorizontal: espacios.xl,
-    paddingTop: espacios.m,
-    backgroundColor: neutros.blanco,
-    borderTopLeftRadius: 24,
-    borderTopRightRadius: 24,
-    shadowColor: '#0F172A',
-    shadowOpacity: 0.08,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: -4 },
-    elevation: 12,
-  },
-  barra: { position: 'absolute', left: 0, right: 0, bottom: 0, zIndex: 3, alignItems: 'center' },
-  barraCentro: { width: '100%', maxWidth: 600 },
-});

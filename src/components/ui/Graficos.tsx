@@ -71,8 +71,9 @@ export function GraficoDona({ porciones, tamano = 150, grosor = 18, centro, subC
   return (
     <View style={estilos.dona} accessible accessibilityRole="image" accessibilityLabel={`${centro} ${subCentro ?? ''}. ${porciones.map((x) => `${x.texto}: ${x.valor}`).join(', ')}`}>
       <View style={{ width: tamano, height: tamano }}>
-        <Svg width={tamano} height={tamano}>
-          <G rotation={-90} origin={`${tamano / 2}, ${tamano / 2}`}>
+        {/* Se gira la vista (no el grupo SVG) para empezar arriba: en web `origin` da un aviso de DOM. */}
+        <Svg width={tamano} height={tamano} style={{ transform: [{ rotate: '-90deg' }] }}>
+          <G>
             <Circle cx={tamano / 2} cy={tamano / 2} r={r} stroke={colores.crema} strokeWidth={grosor} fill="none" />
             {porciones.map((x, i) => {
               const inicio = a[i].inicio * p;

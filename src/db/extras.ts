@@ -63,9 +63,10 @@ export type Reclamo = {
   grupo: string;
   grupo_id: number;
   autor: string;
+  telefono: string | null;
 };
 
-const SELECT_RECLAMO = `SELECT rc.*, g.nombre AS grupo, g.id AS grupo_id, p.nombre AS autor
+const SELECT_RECLAMO = `SELECT rc.*, g.nombre AS grupo, g.id AS grupo_id, p.nombre AS autor, p.telefono
   FROM reclamos rc JOIN participantes p ON p.id = rc.participante_id JOIN grupos g ON g.id = p.grupo_id`;
 
 export function reclamosDeParticipante(db: SQLiteDatabase, usuarioId: number): Promise<Reclamo[]> {

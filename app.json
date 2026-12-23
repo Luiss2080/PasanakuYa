@@ -5,21 +5,44 @@
     "scheme": "pasanakuya",
     "version": "0.1.0",
     "orientation": "portrait",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.luiss2080.pasanakuya"
     },
     "android": {
-      "package": "com.luiss2080.pasanakuya"
+      "package": "com.luiss2080.pasanakuya",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#6D28D9"
+      }
     },
     "plugins": [
       "expo-router",
-      "expo-notifications"
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#6D28D9"
+        }
+      ],
+      "expo-notifications",
+      "expo-sqlite",
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "icon": "./assets/images/marca/icon.png",
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "PasanakuYa",
+      "themeColor": "#6D28D9",
+      "backgroundColor": "#F5F3FF"
     }
   }
 }

@@ -31,14 +31,23 @@ function Raiz() {
   const participante = usuario?.rol === 'participante';
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: neutros.fondoClaro } }}>
+    <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: neutros.fondoClaro } }}>
       <Stack.Screen name="consulta/[token]" />
+      <Stack.Screen name="bienvenida" options={{ animation: 'fade' }} />
       <Stack.Protected guard={!!usuario}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="ajustes" />
+        {/* Las pestañas de la barra inferior cambian con fundido, como en CrucePass. */}
+        <Stack.Screen name="index" options={{ animation: 'fade' }} />
+        <Stack.Screen name="ajustes" options={{ animation: 'fade' }} />
         <Stack.Screen name="comprobante/[id]" />
+        <Stack.Screen name="notificaciones" />
+        <Stack.Screen name="estadisticas" />
+        <Stack.Screen name="historial" />
+        <Stack.Screen name="ayuda" />
+        <Stack.Screen name="reclamos" />
+        <Stack.Screen name="preferencias" />
+        <Stack.Screen name="legal" />
         <Stack.Protected guard={organizador}>
-          <Stack.Screen name="pasanakus" />
+          <Stack.Screen name="pasanakus" options={{ animation: 'fade' }} />
           <Stack.Screen name="pasanaku-form" />
           <Stack.Screen name="pasanaku/[id]" />
           <Stack.Screen name="participantes/[grupoId]" />
@@ -46,13 +55,13 @@ function Raiz() {
           <Stack.Screen name="calendario/[grupoId]" />
           <Stack.Screen name="ronda/[id]" />
           <Stack.Screen name="reglas/[grupoId]" />
-          <Stack.Screen name="cobros" />
-          <Stack.Screen name="personas" />
+          <Stack.Screen name="cobros" options={{ animation: 'fade' }} />
+          <Stack.Screen name="personas" options={{ animation: 'fade' }} />
           <Stack.Screen name="respaldo" />
         </Stack.Protected>
         <Stack.Protected guard={participante}>
           <Stack.Screen name="mi/[id]" />
-          <Stack.Screen name="mis-pagos" />
+          <Stack.Screen name="mis-pagos" options={{ animation: 'fade' }} />
         </Stack.Protected>
       </Stack.Protected>
       <Stack.Protected guard={!usuario}>

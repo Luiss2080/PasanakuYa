@@ -1,13 +1,13 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Text } from '../src/components/Texto';
 import { Aparece, Chips, EncabezadoApp, Hoja, Pantalla } from '../src/components/ui';
 import { volver } from '../src/components/useCarga';
 import { NOMBRE } from '../src/theme';
-import { espacios, fuentes, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 type Seccion = 'terminos' | 'privacidad' | 'acerca';
 
@@ -90,21 +90,21 @@ export default function Legal() {
       </Aparece>
       {seccion === 'acerca' ? (
         <Aparece key="acerca" indice={1}>
-          <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-            <Text style={estilos.titulo}>{NOMBRE}</Text>
-            <View style={estilos.fila}>
-              <Text style={estilos.gris}>Versión</Text>
-              <Text style={estilos.valor}>{version}</Text>
+          <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+            <Text className="text-[17px] font-extra text-tinta">{NOMBRE}</Text>
+            <View className="flex-row justify-between">
+              <Text className="text-[14.5px] text-gris">Versión</Text>
+              <Text className="text-[14.5px] font-extra text-tinta">{version}</Text>
             </View>
-            <View style={estilos.fila}>
-              <Text style={estilos.gris}>Funciona sin internet</Text>
-              <Text style={estilos.valor}>Sí</Text>
+            <View className="flex-row justify-between">
+              <Text className="text-[14.5px] text-gris">Funciona sin internet</Text>
+              <Text className="text-[14.5px] font-extra text-tinta">Sí</Text>
             </View>
-            <View style={estilos.fila}>
-              <Text style={estilos.gris}>Datos</Text>
-              <Text style={estilos.valor}>Solo en este teléfono</Text>
+            <View className="flex-row justify-between">
+              <Text className="text-[14.5px] text-gris">Datos</Text>
+              <Text className="text-[14.5px] font-extra text-tinta">Solo en este teléfono</Text>
             </View>
-            <Text style={estilos.parrafo}>
+            <Text className="text-[14.5px] text-gris leading-[21px]">
               Hecha para los pasanakus de barrio, feria, trabajo y familia de Bolivia.
             </Text>
           </Hoja>
@@ -112,10 +112,10 @@ export default function Legal() {
       ) : (
         TEXTOS[seccion].map((b, i) => (
           <Aparece key={`${seccion}-${b.titulo}`} indice={i + 1}>
-            <Hoja relleno={espacios.xl} style={{ gap: espacios.s }}>
-              <Text style={estilos.titulo}>{b.titulo}</Text>
+            <Hoja relleno={espacios.xl} className="gap-[8px]">
+              <Text className="text-[17px] font-extra text-tinta">{b.titulo}</Text>
               {b.parrafos.map((p) => (
-                <Text key={p} style={estilos.parrafo}>
+                <Text key={p} className="text-[14.5px] text-gris leading-[21px]">
                   {p}
                 </Text>
               ))}
@@ -126,11 +126,3 @@ export default function Legal() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  titulo: { fontSize: 17, fontFamily: fuentes.extra, color: neutros.tinta },
-  parrafo: { fontSize: 14.5, color: neutros.gris, lineHeight: 21 },
-  fila: { flexDirection: 'row', justifyContent: 'space-between' },
-  gris: { fontSize: 14.5, color: neutros.gris },
-  valor: { fontSize: 14.5, fontFamily: fuentes.extra, color: neutros.tinta },
-});

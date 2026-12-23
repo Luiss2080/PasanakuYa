@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
@@ -15,7 +15,7 @@ import { formatearMonto, hoyISO } from '../src/lib/format';
 import { puntualidad, redondear } from '../src/lib/pasanaku';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 const corto = (n: number) => (n >= 1000 ? `${Math.round(n / 100) / 10}k` : String(Math.round(n)));
 
@@ -27,11 +27,11 @@ export default function Estadisticas() {
 
 function Dato({ icono, valor, texto, variante = 'marca', formato }: { icono: keyof typeof Ionicons.glyphMap; valor: number; texto: string; variante?: 'marca' | 'oscuro'; formato?: (n: number) => string }) {
   return (
-    <View style={estilos.dato}>
+    <View className="flex-1 flex-row items-center gap-[8px]">
       <IconoMarca icono={icono} tamano={46} variante={variante} />
-      <View style={{ flex: 1 }}>
-        <Contador valor={valor} formato={formato} style={estilos.datoValor} numberOfLines={1} adjustsFontSizeToFit />
-        <Text style={estilos.datoTexto} numberOfLines={1}>
+      <View className="flex-1">
+        <Contador valor={valor} formato={formato} className="text-[18px] font-extra text-tinta" numberOfLines={1} adjustsFontSizeToFit />
+        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
           {texto}
         </Text>
       </View>
@@ -82,39 +82,39 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.s }}>
-              <Text style={estilos.etiqueta}>Cobrado en todos tus pasanakus</Text>
-              <Contador valor={recaudado} style={estilos.grande} numberOfLines={1} adjustsFontSizeToFit />
-              <Text style={estilos.gris}>
+            <Hoja relleno={espacios.xl} curva className="gap-[8px]">
+              <Text className="text-[15px] font-extra text-tinta">Cobrado en todos tus pasanakus</Text>
+              <Contador valor={recaudado} className="text-[38px] font-extra text-marca -tracking-[1px]" numberOfLines={1} adjustsFontSizeToFit />
+              <Text className="text-[13.5px] text-gris">
                 {pozos} {pozos === 1 ? 'pozo entregado' : 'pozos entregados'} · {datos.length} {datos.length === 1 ? 'pasanaku' : 'pasanakus'}
               </Text>
             </Hoja>
           </Aparece>
 
           <Aparece indice={1}>
-            <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
-              <View style={estilos.filaDatos}>
+            <Hoja relleno={espacios.l} className="gap-[16px]">
+              <View className="flex-row gap-[12px]">
                 <Dato icono="trophy" valor={entregado} texto="entregado en pozos" />
                 <Dato icono="alert-circle" valor={atrasado} texto="atrasado" variante="oscuro" />
               </View>
-              <View style={estilos.filaDatos}>
+              <View className="flex-row gap-[12px]">
                 <Dato icono="ribbon" valor={p.porcentaje ?? 0} formato={porciento} texto="puntualidad" variante="oscuro" />
                 <Dato icono="checkmark-done" valor={p.aTiempo + p.atrasados} formato={enteros} texto="aportes pagados" />
               </View>
             </Hoja>
           </Aparece>
 
-          <Aparece indice={2} style={{ gap: espacios.m }}>
+          <Aparece indice={2} className="gap-[12px]">
             <TituloSeccion titulo="Puntualidad" subtitulo={`Calificación general: ${p.calificacion}`} />
             <Hoja relleno={espacios.l}>
-              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text style={estilos.gris}>Todavía no hay aportes para evaluar.</Text>}
+              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text className="text-[13.5px] text-gris">Todavía no hay aportes para evaluar.</Text>}
             </Hoja>
           </Aparece>
 
           {grupo ? (
-            <Aparece indice={3} style={{ gap: espacios.m }}>
+            <Aparece indice={3} className="gap-[12px]">
               <TituloSeccion titulo="Recaudado por ronda" subtitulo={`Pozo de ${formatearMonto(grupo.resumen.pozo)} por ronda`} />
-              <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
+              <Hoja relleno={espacios.l} className="gap-[16px]">
                 {conRondas.length > 1 ? <Chips etiqueta="Elegir pasanaku" valor={grupo.grupo.id} onCambiar={setElegido} opciones={conRondas.map((g) => ({ valor: g.grupo.id, texto: g.grupo.nombre }))} /> : null}
                 <GraficoBarras
                   key={grupo.grupo.id}
@@ -127,13 +127,13 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
                   ).slice(0, 12)}
                   formato={corto}
                 />
-                <Text style={estilos.nota}>La barra violeta es la ronda en curso; el fondo punteado, el pozo completo.</Text>
+                <Text className="text-[12.5px] text-gris leading-[17px]">La barra violeta es la ronda en curso; el fondo punteado, el pozo completo.</Text>
               </Hoja>
             </Aparece>
           ) : null}
 
           {meses.length ? (
-            <Aparece indice={4} style={{ gap: espacios.m }}>
+            <Aparece indice={4} className="gap-[12px]">
               <TituloSeccion titulo="Cobrado por mes" subtitulo="Últimos meses" />
               <Hoja relleno={espacios.l}>
                 <GraficoBarras etiqueta="Cobrado por mes" barras={meses.map((m, i) => ({ ...m, resaltada: i === meses.length - 1 }))} formato={corto} />
@@ -141,16 +141,16 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
             </Aparece>
           ) : null}
 
-          <Aparece indice={5} style={{ gap: espacios.m }}>
+          <Aparece indice={5} className="gap-[12px]">
             <TituloSeccion titulo="Avance de cada pasanaku" subtitulo="Pozos entregados" />
-            <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
+            <Hoja relleno={espacios.l} className="gap-[16px]">
               {datos.map((g, i) => (
-                <View key={g.grupo.id} style={{ gap: 6 }}>
-                  <View style={estilos.filaAvance}>
-                    <Text style={estilos.nombre} numberOfLines={1}>
+                <View key={g.grupo.id} className="gap-[6px]">
+                  <View className="flex-row justify-between gap-[12px]">
+                    <Text className="flex-1 text-[14.5px] font-extra text-tinta" numberOfLines={1}>
                       {g.grupo.nombre}
                     </Text>
-                    <Text style={estilos.gris}>
+                    <Text className="text-[13.5px] text-gris">
                       {g.resumen.entregadas} de {g.resumen.rondas || '—'}
                     </Text>
                   </View>
@@ -195,48 +195,48 @@ function DelParticipante({ usuarioId }: { usuarioId: number }) {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.s }}>
-              <Text style={estilos.etiqueta}>Ahorraste en tus pasanakus</Text>
-              <Contador valor={pagado} style={estilos.grande} numberOfLines={1} adjustsFontSizeToFit />
-              <Text style={estilos.gris}>
+            <Hoja relleno={espacios.xl} curva className="gap-[8px]">
+              <Text className="text-[15px] font-extra text-tinta">Ahorraste en tus pasanakus</Text>
+              <Contador valor={pagado} className="text-[38px] font-extra text-marca -tracking-[1px]" numberOfLines={1} adjustsFontSizeToFit />
+              <Text className="text-[13.5px] text-gris">
                 {datos.pagos.length} {datos.pagos.length === 1 ? 'aporte' : 'aportes'} · recibiste {formatearMonto(datos.recibido)}
               </Text>
             </Hoja>
           </Aparece>
           <Aparece indice={1}>
-            <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
-              <View style={estilos.filaDatos}>
+            <Hoja relleno={espacios.l} className="gap-[16px]">
+              <View className="flex-row gap-[12px]">
                 <Dato icono="gift" valor={datos.recibido} texto="recibido en pozos" />
                 <Dato icono="alert-circle" valor={debo} texto="debes hoy" variante="oscuro" />
               </View>
             </Hoja>
           </Aparece>
-          <Aparece indice={2} style={{ gap: espacios.m }}>
+          <Aparece indice={2} className="gap-[12px]">
             <TituloSeccion titulo="Tu puntualidad" subtitulo={p.calificacion} />
             <Hoja relleno={espacios.l}>
-              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text style={estilos.gris}>Todavía no hay rondas para evaluar.</Text>}
+              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text className="text-[13.5px] text-gris">Todavía no hay rondas para evaluar.</Text>}
             </Hoja>
           </Aparece>
           {ahorro.length ? (
-            <Aparece indice={3} style={{ gap: espacios.m }}>
+            <Aparece indice={3} className="gap-[12px]">
               <TituloSeccion titulo="Ahorro acumulado" subtitulo="Lo que pusiste, mes a mes" />
               <Hoja relleno={espacios.l}>
                 <GraficoBarras etiqueta="Ahorro acumulado por mes" barras={ahorro.map((m, i) => ({ ...m, resaltada: i === ahorro.length - 1 }))} formato={corto} />
               </Hoja>
             </Aparece>
           ) : null}
-          <Aparece indice={4} style={{ gap: espacios.m }}>
+          <Aparece indice={4} className="gap-[12px]">
             <TituloSeccion titulo="Por pasanaku" subtitulo="Pagado de tu total" />
-            <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
+            <Hoja relleno={espacios.l} className="gap-[16px]">
               {datos.mios.map((m, i) => {
                 const total = m.vista.yo.cuota * m.vista.calendario.length;
                 return (
-                  <View key={m.participanteId} style={{ gap: 6 }}>
-                    <View style={estilos.filaAvance}>
-                      <Text style={estilos.nombre} numberOfLines={1}>
+                  <View key={m.participanteId} className="gap-[6px]">
+                    <View className="flex-row justify-between gap-[12px]">
+                      <Text className="flex-1 text-[14.5px] font-extra text-tinta" numberOfLines={1}>
                         {m.datos.grupo.nombre}
                       </Text>
-                      <Text style={estilos.gris}>
+                      <Text className="text-[13.5px] text-gris">
                         {formatearMonto(m.vista.pagado)} de {formatearMonto(total)}
                       </Text>
                     </View>
@@ -251,16 +251,3 @@ function DelParticipante({ usuarioId }: { usuarioId: number }) {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  etiqueta: { fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
-  grande: { fontSize: 38, fontFamily: fuentes.extra, color: colores.secundario, letterSpacing: -1 },
-  gris: { fontSize: 13.5, color: neutros.gris },
-  nota: { fontSize: 12.5, color: neutros.gris, lineHeight: 17 },
-  filaDatos: { flexDirection: 'row', gap: espacios.m },
-  dato: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: espacios.s },
-  datoValor: { fontSize: 18, fontFamily: fuentes.extra, color: neutros.tinta },
-  datoTexto: { fontSize: 12.5, color: neutros.gris },
-  filaAvance: { flexDirection: 'row', justifyContent: 'space-between', gap: espacios.m },
-  nombre: { flex: 1, fontSize: 14.5, fontFamily: fuentes.extra, color: neutros.tinta },
-});

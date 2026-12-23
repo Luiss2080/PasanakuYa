@@ -1,9 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Easing, StyleSheet, View } from 'react-native';
+import { Animated, Easing, View } from 'react-native';
 
-import { colores } from '../../theme';
-import { espacios, fuentes, neutros, radios, sombra } from '../../ui/tokens';
+import { neutros } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { IconoMarca } from './IconoMarca';
 import { useReducirMovimiento } from './movimiento';
@@ -31,25 +30,17 @@ export function Acordeon({ titulo, icono, abierto, onAlternar, children, variant
   }, [abierto, giro, reducir]);
 
   return (
-    <View style={[estilos.tarjeta, abierto && estilos.abierta]}>
-      <Pulsa onPress={onAlternar} accessibilityLabel={titulo} accessibilityState={{ expanded: abierto }} style={estilos.cabeza}>
+    <View className={`bg-white rounded-tarjeta shadow-hoja ${abierto ? 'border-[1.5px] border-claro' : ''}`}>
+      <Pulsa onPress={onAlternar} accessibilityLabel={titulo} accessibilityState={{ expanded: abierto }} className="flex-row items-center gap-[12px] p-[12px] min-h-[68px]">
         <IconoMarca icono={icono} tamano={44} variante={variante} />
-        <Text style={estilos.titulo}>{titulo}</Text>
+        <Text className="flex-1 text-[15.5px] font-extra text-tinta">{titulo}</Text>
         <Animated.View style={{ transform: [{ rotate: giro.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '180deg'] }) }] }}>
           <Ionicons name="chevron-down" size={22} color={neutros.gris} />
         </Animated.View>
       </Pulsa>
       {abierto ? (
-        <Animated.View style={[estilos.cuerpo, { opacity: giro, transform: [{ translateY: giro.interpolate({ inputRange: [0, 1], outputRange: [-6, 0] }) }] }]}>{children}</Animated.View>
+        <Animated.View className="px-[16px] pb-[16px] -mt-[4px]" style={{ opacity: giro, transform: [{ translateY: giro.interpolate({ inputRange: [0, 1], outputRange: [-6, 0] }) }] }}>{children}</Animated.View>
       ) : null}
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  tarjeta: { backgroundColor: neutros.blanco, borderRadius: radios.tarjeta, ...sombra },
-  abierta: { borderWidth: 1.5, borderColor: colores.claro },
-  cabeza: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, padding: espacios.m, minHeight: 68 },
-  titulo: { flex: 1, fontSize: 15.5, fontFamily: fuentes.extra, color: neutros.tinta },
-  cuerpo: { paddingHorizontal: espacios.l, paddingBottom: espacios.l, marginTop: -espacios.xs },
-});

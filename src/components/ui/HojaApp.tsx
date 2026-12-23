@@ -103,7 +103,7 @@ export function HojaApp({ visible, titulo, subtitulo, opciones = [], onCerrar, c
             {titulo}
           </Text>
           {subtitulo ? <Text className="text-[13.5px] text-gris mt-[2px]">{subtitulo}</Text> : null}
-          <ScrollView style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+          <ScrollView className="grow-0" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             {opciones.map((o, i) => (
               <OpcionHoja
                 key={o.texto + i}

@@ -45,6 +45,7 @@ Pasanaku con reglas aceptadas, historial de puntualidad y comprobante de cada ap
 |---|---|
 | App | React Native + Expo (TypeScript) |
 | Navegación | Expo Router |
+| Estilos | NativeWind (Tailwind CSS) con los tokens de la marca |
 | Datos | SQLite local (expo-sqlite) |
 | Pruebas | Jest |
 

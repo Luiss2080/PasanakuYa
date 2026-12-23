@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { arcos, maximo, type Barra, type Porcion } from '../../lib/estadisticas';
@@ -32,7 +32,7 @@ export function GraficoBarras({ barras, alto = 150, formato = (n) => String(Math
               <Text className="text-[11px] font-negrita text-gris" style={b.resaltada && { color: colores.secundario }} numberOfLines={1}>
                 {formato(b.valor)}
               </Text>
-              <View style={{ height: alto, justifyContent: 'flex-end', alignItems: 'center', width: '100%' }}>
+              <View className="justify-end items-center w-full" style={{ height: alto }}>
                 {meta ? <View className="absolute bottom-0 w-[22px] rounded-[8px] bg-crema border border-claro border-dashed" style={{ height: meta }} /> : null}
                 <Svg width={22} height={Math.max(h, 0)} style={{ position: 'absolute', bottom: 0 }}>
                   <Defs>
@@ -82,7 +82,7 @@ export function GraficoDona({ porciones, tamano = 150, grosor = 18, centro, subC
             })}
           </G>
         </Svg>
-        <View className="items-center justify-center" style={StyleSheet.absoluteFill}>
+        <View className="absolute inset-0 items-center justify-center">
           <Text className="text-[26px] font-extra text-tinta">{centro}</Text>
           {subCentro ? <Text className="text-[12px] text-gris font-negrita">{subCentro}</Text> : null}
         </View>

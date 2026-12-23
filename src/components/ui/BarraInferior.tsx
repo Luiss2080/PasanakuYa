@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { useSesion } from '../../auth';
 import { colores } from '../../theme';
-import { degradados, fuentes } from '../../ui/tokens';
+import { degradados } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { FondoDegradado } from './FondoDegradado';
 import { Pulsa } from './Pulsa';
@@ -47,10 +47,10 @@ export function BarraInferior({ activa }: { activa: string }) {
         onPress={() => {
           if (!esActiva) router.navigate(i.ruta);
         }}
-        style={estilos.item}
+        className="flex-1 items-center justify-center gap-[3px]" style={{ height: ALTO_BARRA }}
       >
         <Ionicons name={esActiva ? i.iconoActivo : i.icono} size={24} color={esActiva ? colores.claro : '#A5B4CF'} />
-        <Text style={[estilos.titulo, esActiva && estilos.tituloActivo]} numberOfLines={1}>
+        <Text className={`text-[12px] ${esActiva ? 'text-claro font-extra' : 'font-media text-[#A5B4CF]'}`} numberOfLines={1}>
           {i.titulo}
         </Text>
       </Pressable>
@@ -58,64 +58,26 @@ export function BarraInferior({ activa }: { activa: string }) {
   };
 
   return (
-    <View style={estilos.contenedor} accessibilityRole="tablist">
-      <View style={estilos.fondo}>
+    <View className="mx-[12px]" style={{ height: ALTO_TOTAL_BARRA }} accessibilityRole="tablist">
+      <View className="shadow-[0_6px_16px_rgba(0,0,0,0.25)] absolute left-0 right-0 bottom-0 rounded-[28px] bg-oscuro" style={{ height: ALTO_BARRA }}>
         <FondoDegradado colores={degradados.oscuro} radio={28} direccion="vertical" />
       </View>
-      <View style={estilos.fila}>
+      <View className="flex-1 flex-row items-end px-[6px]">
         {izquierda.map(item)}
         <Pulsa
           accessibilityLabel={centro.titulo}
           accessibilityState={{ selected: activa === centro.clave }}
           onPress={() => activa !== centro.clave && router.navigate(centro.ruta)}
-          style={estilos.centro}
+          className="flex-[1.15] items-center justify-end pb-[9px] gap-[3px]" style={{ height: ALTO_TOTAL_BARRA }}
         >
-          <View style={estilos.boton}>
+          <View className="shadow-[0_4px_10px_rgba(109,40,217,0.45)] w-[62px] h-[62px] rounded-[31px] items-center justify-center border-[4px] border-fondo-claro bg-primario">
             <FondoDegradado colores={degradados.icono} radio={31} />
             <Ionicons name={centro.icono} size={28} color={colores.blanco} />
           </View>
-          <Text style={[estilos.titulo, estilos.tituloActivo]}>{centro.titulo}</Text>
+          <Text className="text-[12px] text-claro font-extra">{centro.titulo}</Text>
         </Pulsa>
         {derecha.map(item)}
       </View>
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  contenedor: { marginHorizontal: 12, height: ALTO_TOTAL_BARRA },
-  fondo: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: ALTO_BARRA,
-    borderRadius: 28,
-    backgroundColor: colores.oscuro,
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 10,
-  },
-  fila: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: 6 },
-  item: { flex: 1, height: ALTO_BARRA, alignItems: 'center', justifyContent: 'center', gap: 3 },
-  centro: { flex: 1.15, height: ALTO_TOTAL_BARRA, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 9, gap: 3 },
-  boton: {
-    width: 62,
-    height: 62,
-    borderRadius: 31,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 4,
-    borderColor: '#F1F4F7',
-    backgroundColor: colores.primario,
-    shadowColor: colores.secundario,
-    shadowOpacity: 0.45,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 12,
-  },
-  titulo: { fontSize: 12, fontFamily: fuentes.media, color: '#A5B4CF' },
-  tituloActivo: { color: colores.claro, fontFamily: fuentes.extra },
-});

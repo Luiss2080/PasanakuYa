@@ -19,6 +19,9 @@ export const imagenes = {
     busqueda: require('../../assets/images/vacios/vacio-busqueda.png'),
     comprobantes: require('../../assets/images/vacios/vacio-comprobantes.png'),
     enlace: require('../../assets/images/vacios/vacio-enlace.png'),
+    notificaciones: require('../../assets/images/vacios/vacio-notificaciones.png'),
+    favoritos: require('../../assets/images/vacios/vacio-favoritos.png'),
+    ayuda: require('../../assets/images/vacios/vacio-ayuda.png'),
   },
   ilustraciones: {
     pozo: require('../../assets/images/ilustraciones/pozo.png'),
@@ -28,6 +31,11 @@ export const imagenes = {
     reglas: require('../../assets/images/ilustraciones/reglas.png'),
     respaldo: require('../../assets/images/ilustraciones/respaldo.png'),
     bienvenida: require('../../assets/images/ilustraciones/bienvenida.png'),
+    onboarding: [
+      require('../../assets/images/ilustraciones/onboarding-1.png'),
+      require('../../assets/images/ilustraciones/onboarding-2.png'),
+      require('../../assets/images/ilustraciones/onboarding-3.png'),
+    ],
   },
 } as const;
 

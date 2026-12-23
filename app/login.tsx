@@ -5,6 +5,7 @@ import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleShee
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSesion } from '../src/auth';
+import { Redes } from '../src/components/Redes';
 import { Text } from '../src/components/Texto';
 import { Aparece, BotonDegradado, Campo, CuentasDemo, Hoja, ImagenAncha, TituloSeccion, useDialogos, type CuentaDemo } from '../src/components/ui';
 import { CUENTAS_DEMO } from '../src/lib/demo';
@@ -139,6 +140,7 @@ export default function Login() {
           </Hoja>
         </Aparece>
 
+        <Redes />
         <View style={estilos.pie}>
           <Ionicons name="cloud-offline-outline" size={14} color={neutros.gris} />
           <Text style={estilos.pieTexto}>Funciona sin internet · Tus datos quedan en este teléfono</Text>

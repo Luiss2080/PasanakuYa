@@ -6,33 +6,9 @@ import { Image, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { AvatarUsuario } from '../src/components/AvatarUsuario';
-import {
-  Avatar,
-  DatoChip,
-  ImagenCategoria,
-  Progreso,
-  TarjetaPasanaku,
-} from '../src/components/pasanaku';
+import { Avatar, DatoChip, ImagenCategoria, Progreso, TarjetaPasanaku } from '../src/components/pasanaku';
 import { Text } from '../src/components/Texto';
-import {
-  AccesoRapido,
-  Aparece,
-  Aviso,
-  BotonDegradado,
-  BotonRedondo,
-  Cargando,
-  Chips,
-  Contador,
-  EncabezadoApp,
-  Hoja,
-  Insignia,
-  Pantalla,
-  Pulsa,
-  Rejilla,
-  Separador,
-  TituloSeccion,
-  useDialogos,
-} from '../src/components/ui';
+import { AccesoRapido, Aparece, Aviso, BotonDegradado, BotonRedondo, Cargando, Chips, Contador, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Rejilla, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
 import { useAvisos, useRecordatorios } from '../src/components/useAvisos';
 import { useCarga } from '../src/components/useCarga';
 import { listarCobros, listarGrupos, misPasanakus, resumenDe } from '../src/db/consultas';
@@ -42,7 +18,7 @@ import { formatearMonto, hoyISO } from '../src/lib/format';
 import { ESTADOS_APORTE, necesitaAceptar, redondear } from '../src/lib/pasanaku';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios, sombra } from '../src/ui/tokens';
+import { espacios, sombra } from '../src/ui/tokens';
 
 export default function Inicio() {
   const { usuario, salir, nombreRol } = useSesion();
@@ -149,15 +125,15 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
       ) : datos.grupos.length === 0 ? (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
+            <Hoja relleno={espacios.xl} className="gap-[12px]">
               <Image
                 source={imagenes.ilustraciones.bienvenida}
                 style={estilos.bienvenida}
                 resizeMode="contain"
                 accessibilityIgnoresInvertColors
               />
-              <Text style={estilos.bienvenidaTitulo}>¡Te damos la bienvenida!</Text>
-              <Text style={estilos.bienvenidaTexto}>
+              <Text className="text-[22px] font-extra text-tinta text-center">¡Te damos la bienvenida!</Text>
+              <Text className="text-[14.5px] text-gris text-center leading-[20px]">
                 Organiza tu pasanaku sin cuaderno: quién pone, a quién le toca y quién debe, ronda
                 tras ronda.
               </Text>
@@ -173,16 +149,16 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-              <View style={estilos.resumenTop}>
+            <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+              <View className="flex-row items-center gap-[12px]">
                 <Image
                   source={imagenes.logo}
                   style={estilos.logo}
                   accessibilityIgnoresInvertColors
                 />
-                <View style={{ flex: 1 }}>
-                  <Text style={estilos.marca}>Por cobrar en las rondas en curso</Text>
-                  <Text style={estilos.marcaSub}>
+                <View className="flex-1">
+                  <Text className="text-[17px] font-extra text-tinta">Por cobrar en las rondas en curso</Text>
+                  <Text className="text-[13.5px] text-gris">
                     {enCurso.length}{' '}
                     {enCurso.length === 1 ? 'pasanaku en curso' : 'pasanakus en curso'}
                   </Text>
@@ -190,11 +166,11 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
               </View>
               <Contador
                 valor={porCobrar}
-                style={estilos.grande}
+                className="text-[40px] font-extra text-tinta -tracking-[1px]"
                 adjustsFontSizeToFit
                 numberOfLines={1}
               />
-              <View style={estilos.chips}>
+              <View className="flex-row gap-[8px]">
                 <DatoChip
                   icono="alert-circle"
                   etiqueta="Atrasado"
@@ -210,7 +186,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
             </Hoja>
           </Aparece>
 
-          <Aparece indice={1} style={estilos.accesos}>
+          <Aparece indice={1} className="flex-row gap-[12px]">
             <AccesoRapido
               icono="add-circle"
               titulo="Nuevo"
@@ -230,7 +206,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
               onPress={() => router.push('/personas')}
             />
           </Aparece>
-          <Aparece indice={1} style={estilos.accesos}>
+          <Aparece indice={1} className="flex-row gap-[12px]">
             <AccesoRapido
               icono="stats-chart"
               titulo="Estadísticas"
@@ -252,7 +228,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
           </Aparece>
 
           {enCurso.length ? (
-            <Aparece indice={2} style={{ gap: espacios.m }}>
+            <Aparece indice={2} className="gap-[12px]">
               <TituloSeccion
                 titulo="Próximas entregas"
                 subtitulo="La ronda en curso de cada pasanaku"
@@ -268,24 +244,24 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
                       <Pulsa
                         onPress={() => router.push(`/ronda/${actual.id}`)}
                         accessibilityLabel={`${g.grupo.nombre}, ronda ${actual.numero}, recibe ${benef?.nombre ?? 'sin asignar'}`}
-                        style={estilos.entrega}
+                        className="flex-row items-center gap-[12px] py-[8px] min-h-[64px]"
                       >
                         <Avatar nombre={benef?.nombre ?? '?'} />
-                        <View style={{ flex: 1, gap: 4 }}>
-                          <Text style={estilos.entregaTitulo} numberOfLines={1}>
+                        <View className="flex-1 gap-[4px]">
+                          <Text className="text-[15.5px] font-extra text-tinta" numberOfLines={1}>
                             {benef?.nombre ?? 'Sin asignar'}
                           </Text>
-                          <Text style={estilos.entregaDetalle} numberOfLines={1}>
+                          <Text className="text-[12.5px] text-gris" numberOfLines={1}>
                             {g.grupo.nombre} · Ronda {actual.numero} · {fechaMedia(actual.fecha)} (
                             {cuando(actual.fecha, hoy)})
                           </Text>
                           <Progreso valor={r.pozo ? r.recaudadoActual / r.pozo : 0} alto={7} />
                         </View>
-                        <View style={{ alignItems: 'flex-end' }}>
-                          <Text style={estilos.entregaMonto}>
+                        <View className="items-end">
+                          <Text className="text-[15px] font-extra text-marca">
                             {formatearMonto(r.recaudadoActual)}
                           </Text>
-                          <Text style={estilos.entregaDetalle}>de {formatearMonto(r.pozo)}</Text>
+                          <Text className="text-[12.5px] text-gris">de {formatearMonto(r.pozo)}</Text>
                         </View>
                       </Pulsa>
                     </View>
@@ -295,7 +271,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
             </Aparece>
           ) : null}
 
-          <Aparece indice={3} style={{ gap: espacios.m }}>
+          <Aparece indice={3} className="gap-[12px]">
             <TituloSeccion
               titulo="Tus pasanakus"
               subtitulo="Toca la estrella para tenerlo a mano"
@@ -375,14 +351,14 @@ function Pasos() {
     ['shuffle', 'Sortea los turnos y registra cada aporte'],
   ];
   return (
-    <View style={{ gap: espacios.s }}>
+    <View className="gap-[8px]">
       {pasos.map(([icono, texto], i) => (
-        <View key={texto} style={estilos.paso}>
-          <View style={estilos.pasoNumero}>
-            <Text style={estilos.pasoNumeroTexto}>{i + 1}</Text>
+        <View key={texto} className="flex-row items-center gap-[8px] bg-fondo-claro rounded-pildora py-[8px] px-[10px]">
+          <View className="w-[24px] h-[24px] rounded-[12px] bg-marca items-center justify-center">
+            <Text className="text-white font-extra text-[12.5px]">{i + 1}</Text>
           </View>
           <Ionicons name={icono} size={18} color={colores.secundario} />
-          <Text style={estilos.pasoTexto}>{texto}</Text>
+          <Text className="flex-1 text-[13.5px] font-negrita text-tinta">{texto}</Text>
         </View>
       ))}
     </View>
@@ -437,18 +413,18 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-              <View style={estilos.resumenTop}>
+            <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+              <View className="flex-row items-center gap-[12px]">
                 <Image
                   source={imagenes.logo}
                   style={estilos.logo}
                   accessibilityIgnoresInvertColors
                 />
-                <View style={{ flex: 1 }}>
-                  <Text style={estilos.marca}>
+                <View className="flex-1">
+                  <Text className="text-[17px] font-extra text-tinta">
                     {debo > 0 ? 'Tienes aportes vencidos' : 'Estás al día'}
                   </Text>
-                  <Text style={estilos.marcaSub}>
+                  <Text className="text-[13.5px] text-gris">
                     {debo > 0
                       ? `En ${conDeuda} de tus ${datos.length} ${datos.length === 1 ? 'pasanaku' : 'pasanakus'}`
                       : `En ${datos.length === 1 ? 'tu pasanaku' : `tus ${datos.length} pasanakus`}`}
@@ -458,16 +434,16 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
               {debo > 0 ? (
                 <Contador
                   valor={debo}
-                  style={[estilos.grande, { color: colores.peligro }]}
+                  className="text-[40px] font-extra -tracking-[1px] text-peligro"
                   adjustsFontSizeToFit
                   numberOfLines={1}
                 />
               ) : (
-                <Text style={estilos.grande} adjustsFontSizeToFit numberOfLines={1}>
+                <Text className="text-[40px] font-extra text-tinta -tracking-[1px]" adjustsFontSizeToFit numberOfLines={1}>
                   ¡Todo pagado!
                 </Text>
               )}
-              <View style={estilos.chips}>
+              <View className="flex-row gap-[8px]">
                 <DatoChip
                   icono="gift"
                   etiqueta="Tu próximo pozo"
@@ -478,7 +454,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
             </Hoja>
           </Aparece>
 
-          <Aparece indice={1} style={estilos.accesos}>
+          <Aparece indice={1} className="flex-row gap-[12px]">
             <AccesoRapido
               icono="time"
               titulo="Historial"
@@ -504,12 +480,12 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
               <Pulsa
                 onPress={() => router.push(`/mi/${reglasPendientes[0].participanteId}`)}
                 accessibilityLabel="Reglas nuevas para aceptar"
-                style={estilos.alerta}
+                className="flex-row items-center gap-[12px] bg-[#FFFBEB] border-[#FDE68A] border-[1.5px] rounded-tarjeta p-[16px]"
               >
                 <Ionicons name="document-text" size={22} color={colores.aviso} />
-                <View style={{ flex: 1 }}>
-                  <Text style={estilos.alertaTitulo}>Hay reglas nuevas para aceptar</Text>
-                  <Text style={estilos.alertaTexto}>
+                <View className="flex-1">
+                  <Text className="text-[15px] font-extra text-[#92400E]">Hay reglas nuevas para aceptar</Text>
+                  <Text className="text-[13px] text-[#B45309]">
                     {reglasPendientes.map((m) => m.datos.grupo.nombre).join(', ')}
                   </Text>
                 </View>
@@ -518,7 +494,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
             </Aparece>
           ) : null}
 
-          <Aparece indice={2} style={{ gap: espacios.m }}>
+          <Aparece indice={2} className="gap-[12px]">
             <TituloSeccion titulo="Mis pasanakus" subtitulo="Toca uno para ver el calendario" />
             <Rejilla>
               {datos.map((m) => {
@@ -529,20 +505,20 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                     key={m.participanteId}
                     onPress={() => router.push(`/mi/${m.participanteId}`)}
                     accessibilityLabel={m.datos.grupo.nombre}
-                    style={estilos.tarjeta}
+                    className="bg-white rounded-tarjeta p-[16px] gap-[12px] shadow-hoja"
                   >
-                    <View style={estilos.resumenTop}>
+                    <View className="flex-row items-center gap-[12px]">
                       <ImagenCategoria valor={m.datos.grupo.categoria} />
-                      <View style={{ flex: 1 }}>
-                        <Text style={estilos.marca} numberOfLines={1}>
+                      <View className="flex-1">
+                        <Text className="text-[17px] font-extra text-tinta" numberOfLines={1}>
                           {m.datos.grupo.nombre}
                         </Text>
-                        <Text style={estilos.marcaSub} numberOfLines={1}>
+                        <Text className="text-[13.5px] text-gris" numberOfLines={1}>
                           Organiza {m.organizador} · tu cuota {formatearMonto(m.vista.yo.cuota)}
                         </Text>
                       </View>
                     </View>
-                    <View style={estilos.filaInsignias}>
+                    <View className="flex-row flex-wrap gap-[8px]">
                       <Insignia
                         texto={`Tu turno: ronda ${m.vista.misTurnos.join(' y ') || '—'}`}
                         icono="gift"
@@ -564,7 +540,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                       ) : null}
                     </View>
                     {actual ? (
-                      <Text style={estilos.marcaSub}>
+                      <Text className="text-[13.5px] text-gris">
                         Ronda {actual.numero} · {fechaMedia(actual.fecha)} (
                         {cuando(actual.fecha, hoy)}) ·{' '}
                         {actual.esYo ? 'te toca a ti' : `recibe ${actual.beneficiario}`}
@@ -582,79 +558,6 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
 }
 
 const estilos = StyleSheet.create({
-  avatar: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    borderWidth: 2.5,
-    borderColor: 'rgba(255,255,255,0.85)',
-    backgroundColor: 'rgba(30,27,75,0.45)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarTexto: { color: colores.blanco, fontSize: 26, fontFamily: fuentes.extra },
-  resumenTop: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
   logo: { width: 56, height: 56, borderRadius: 16 },
-  marca: { fontSize: 17, fontFamily: fuentes.extra, color: neutros.tinta },
-  marcaSub: { fontSize: 13.5, color: neutros.gris },
-  grande: { fontSize: 40, fontFamily: fuentes.extra, color: neutros.tinta, letterSpacing: -1 },
-  chips: { flexDirection: 'row', gap: espacios.s },
-  accesos: { flexDirection: 'row', gap: espacios.m },
-  entrega: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espacios.m,
-    paddingVertical: espacios.s,
-    minHeight: 64,
-  },
-  entregaTitulo: { fontSize: 15.5, fontFamily: fuentes.extra, color: neutros.tinta },
-  entregaDetalle: { fontSize: 12.5, color: neutros.gris },
-  entregaMonto: { fontSize: 15, fontFamily: fuentes.extra, color: colores.secundario },
   bienvenida: { width: '100%', height: 190 },
-  bienvenidaTitulo: {
-    fontSize: 22,
-    fontFamily: fuentes.extra,
-    color: neutros.tinta,
-    textAlign: 'center',
-  },
-  bienvenidaTexto: { fontSize: 14.5, color: neutros.gris, textAlign: 'center', lineHeight: 20 },
-  paso: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espacios.s,
-    backgroundColor: neutros.fondoClaro,
-    borderRadius: radios.pildora,
-    paddingVertical: 8,
-    paddingHorizontal: 10,
-  },
-  pasoNumero: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: colores.secundario,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pasoNumeroTexto: { color: colores.blanco, fontFamily: fuentes.extra, fontSize: 12.5 },
-  pasoTexto: { flex: 1, fontSize: 13.5, fontFamily: fuentes.negrita, color: neutros.tinta },
-  tarjeta: {
-    backgroundColor: neutros.blanco,
-    borderRadius: radios.tarjeta,
-    padding: espacios.l,
-    gap: espacios.m,
-    ...sombra,
-  },
-  filaInsignias: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s },
-  alerta: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espacios.m,
-    backgroundColor: '#FFFBEB',
-    borderColor: '#FDE68A',
-    borderWidth: 1.5,
-    borderRadius: radios.tarjeta,
-    padding: espacios.l,
-  },
-  alertaTitulo: { fontSize: 15, fontFamily: fuentes.extra, color: '#92400E' },
-  alertaTexto: { fontSize: 13, color: '#B45309' },
 });

@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState, type ReactNode } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
@@ -11,16 +11,15 @@ import { calcularRecordatorios } from '../src/db/extras';
 import { OPCIONES_TEXTO, PREFERENCIAS_INICIALES, type Preferencias as Prefs } from '../src/lib/preferencias';
 import { usePreferencias } from '../src/preferencias';
 import { programarRecordatorios } from '../src/servicios/recordatorios';
-import { colores } from '../src/theme';
-import { espacios, fuentes, neutros, radios } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 function Fila({ icono, titulo, detalle, children }: { icono: Parameters<typeof IconoMarca>[0]['icono']; titulo: string; detalle?: string; children: ReactNode }) {
   return (
-    <View style={estilos.fila}>
+    <View className="flex-row items-center gap-[12px]">
       <IconoMarca icono={icono} tamano={44} variante="suave" />
-      <View style={{ flex: 1 }}>
-        <Text style={estilos.titulo}>{titulo}</Text>
-        {detalle ? <Text style={estilos.detalle}>{detalle}</Text> : null}
+      <View className="flex-1">
+        <Text className="text-[15.5px] font-extra text-tinta">{titulo}</Text>
+        {detalle ? <Text className="text-[13px] text-gris leading-[18px]">{detalle}</Text> : null}
       </View>
       {children}
     </View>
@@ -53,15 +52,15 @@ export default function Preferencias() {
 
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Preferencias" subtitulo="Ajusta la app a tu gusto" onAtras={volver(router)} />}>
-      <Aparece style={{ gap: espacios.m }}>
+      <Aparece className="gap-[12px]">
         <TituloSeccion titulo="Recordatorios" subtitulo="Notificaciones del teléfono" />
-        <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
+        <Hoja relleno={espacios.l} className="gap-[16px]">
           <Fila icono="notifications" titulo="Avisarme" detalle={usuario?.rol === 'organizador' ? 'El día que vence cada ronda' : 'Aporte por vencer y día de tu turno'}>
             <Interruptor etiqueta="Recordatorios en el teléfono" valor={prefs.notificaciones} onCambiar={(v) => void guardar({ notificaciones: v }, v ? 'Recordatorios activados' : 'Recordatorios apagados')} />
           </Fila>
           <Separador />
-          <View style={{ gap: espacios.s }}>
-            <Text style={estilos.titulo}>Avisar el aporte con anticipación</Text>
+          <View className="gap-[8px]">
+            <Text className="text-[15.5px] font-extra text-tinta">Avisar el aporte con anticipación</Text>
             <Chips<1 | 2 | 3>
               etiqueta="Días antes"
               valor={prefs.diasAviso}
@@ -72,20 +71,20 @@ export default function Preferencias() {
                 { valor: 3, texto: '3 días' },
               ]}
             />
-            <Text style={estilos.detalle}>También define cuándo aparece «por vencer» en tus avisos.</Text>
+            <Text className="text-[13px] text-gris leading-[18px]">También define cuándo aparece «por vencer» en tus avisos.</Text>
           </View>
-          {estado || Platform.OS === 'web' ? <Text style={estilos.estado}>{estado ?? 'En el navegador no se programan notificaciones: en el teléfono sí.'}</Text> : null}
+          {estado || Platform.OS === 'web' ? <Text className="text-[13px] font-negrita text-marca">{estado ?? 'En el navegador no se programan notificaciones: en el teléfono sí.'}</Text> : null}
         </Hoja>
       </Aparece>
 
-      <Aparece indice={1} style={{ gap: espacios.m }}>
+      <Aparece indice={1} className="gap-[12px]">
         <TituloSeccion titulo="Apariencia" subtitulo="Lectura y movimiento" />
-        <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
-          <View style={{ gap: espacios.s }}>
-            <Text style={estilos.titulo}>Tamaño de letra</Text>
+        <Hoja relleno={espacios.l} className="gap-[16px]">
+          <View className="gap-[8px]">
+            <Text className="text-[15.5px] font-extra text-tinta">Tamaño de letra</Text>
             <Chips etiqueta="Tamaño de letra" valor={prefs.texto} onCambiar={(v) => void guardar({ texto: v })} opciones={OPCIONES_TEXTO} />
-            <View style={estilos.muestra}>
-              <Text style={estilos.muestraTexto}>Así se ve: «La ronda 3 vence el viernes».</Text>
+            <View className="bg-crema rounded-campo p-[12px]">
+              <Text className="text-[15px] text-tinta">Así se ve: «La ronda 3 vence el viernes».</Text>
             </View>
           </View>
           <Separador />
@@ -95,9 +94,9 @@ export default function Preferencias() {
         </Hoja>
       </Aparece>
 
-      <Aparece indice={2} style={{ gap: espacios.m }}>
+      <Aparece indice={2} className="gap-[12px]">
         <TituloSeccion titulo="Historial" />
-        <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
+        <Hoja relleno={espacios.l} className="gap-[16px]">
           <Fila icono="calendar" titulo="Agrupar por fecha" detalle="Hoy, Ayer, Esta semana…">
             <Interruptor etiqueta="Agrupar el historial por fecha" valor={prefs.agruparHistorial} onCambiar={(v) => void guardar({ agruparHistorial: v })} />
           </Fila>
@@ -112,12 +111,3 @@ export default function Preferencias() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  titulo: { fontSize: 15.5, fontFamily: fuentes.extra, color: neutros.tinta },
-  detalle: { fontSize: 13, color: neutros.gris, lineHeight: 18 },
-  estado: { fontSize: 13, fontFamily: fuentes.negrita, color: colores.secundario },
-  muestra: { backgroundColor: colores.crema, borderRadius: radios.campo, padding: espacios.m },
-  muestraTexto: { fontSize: 15, color: neutros.tinta },
-});

@@ -134,7 +134,7 @@ export default function RondaDetalle() {
               <Aviso titulo="Sin participantes" imagen={imagenes.vacios.aportes} />
             ) : (
               <Hoja relleno={espacios.m}>
-                {datos.participantes.map((p, i) => {
+                {[...faltan, ...datos.participantes.filter((p) => pagados.has(p.id))].map((p, i) => {
                   const a = pagados.get(p.id);
                   const e = ESTADOS_APORTE[estadoAporte(a?.fecha, ronda.fecha, hoy)];
                   return (

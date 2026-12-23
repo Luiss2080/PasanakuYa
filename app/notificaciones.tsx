@@ -16,7 +16,7 @@ import { hoyISO } from '../src/lib/format';
 import { agruparPorFecha } from '../src/lib/historial';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros, sombra } from '../src/ui/tokens';
+import { espacios, fuentes, neutros } from '../src/ui/tokens';
 
 type Filtro = 'todos' | 'sin_leer' | TipoAviso;
 

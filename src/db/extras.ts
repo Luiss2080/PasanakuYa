@@ -1,7 +1,7 @@
 /** Avisos, preferencias, favoritos, reclamos, historial y bienvenida guiada (migración v3). */
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { avisosOrganizador, avisosParticipante, avisosReclamos, type AvisoNuevo, type GrupoParaAvisos } from '../lib/avisos';
+import { avisosOrganizador, avisosParticipante, avisosReclamos, recordatoriosOrganizador, recordatoriosParticipante, type AvisoNuevo, type GrupoParaAvisos, type PasanakuParaAvisos, type Recordatorio } from '../lib/avisos';
 import { esEstadoReclamo, validarCambioEstado, validarReclamo, type EstadoReclamo } from '../lib/ayuda';
 import { hoyISO } from '../lib/format';
 import type { Movimiento } from '../lib/historial';
@@ -110,40 +110,45 @@ export async function borrarReclamo(db: SQLiteDatabase, usuarioId: number, recla
 
 export type FilaAviso = { id: number; clave: string; tipo: string; titulo: string; mensaje: string; ruta: string | null; creado_en: string; leido_en: string | null };
 
+async function entradaOrganizador(db: SQLiteDatabase, usuarioId: number, hoy: string): Promise<GrupoParaAvisos[]> {
+  const grupos = await listarGrupos(db, usuarioId);
+  return grupos.map((g) => {
+    const r = resumenDe(g, hoy);
+    const a = r.actual;
+    return {
+      grupoId: g.grupo.id,
+      nombre: g.grupo.nombre,
+      actual: a && a.beneficiarioId != null ? { id: a.id, numero: a.numero, fecha: a.fecha, faltan: Math.max(0, g.participantes.length - r.pagaronActual), completa: r.pozo > 0 && r.recaudadoActual >= r.pozo } : null,
+      deudores: deudasDe(g, hoy),
+    };
+  });
+}
+
+async function entradaParticipante(db: SQLiteDatabase, usuarioId: number, hoy: string): Promise<PasanakuParaAvisos[]> {
+  const mios = await misPasanakus(db, usuarioId, hoy);
+  return mios.map((m) => ({
+    participanteId: m.participanteId,
+    grupo: m.datos.grupo.nombre,
+    cuota: m.vista.yo.cuota,
+    calendario: m.vista.calendario,
+    rondasDebo: m.vista.rondasDebo,
+    reglasPendientes: necesitaAceptar(m.regla?.version ?? null, m.versionAceptada) ? (m.regla?.version ?? null) : null,
+  }));
+}
+
 /** Calcula los avisos de la cuenta a partir de sus datos. */
 export async function calcularAvisos(db: SQLiteDatabase, usuarioId: number, rol: Rol, diasAntes: number, hoy = hoyISO()): Promise<AvisoNuevo[]> {
   if (rol === 'organizador') {
-    const grupos = await listarGrupos(db, usuarioId);
-    const entrada: GrupoParaAvisos[] = grupos.map((g) => {
-      const r = resumenDe(g, hoy);
-      const a = r.actual;
-      return {
-        grupoId: g.grupo.id,
-        nombre: g.grupo.nombre,
-        actual: a && a.beneficiarioId != null ? { id: a.id, numero: a.numero, fecha: a.fecha, faltan: Math.max(0, g.participantes.length - r.pagaronActual), completa: r.pozo > 0 && r.recaudadoActual >= r.pozo } : null,
-        deudores: deudasDe(g, hoy),
-      };
-    });
     const reclamos = await reclamosDeOrganizador(db, usuarioId);
-    return [...avisosReclamos(reclamos, 'organizador'), ...avisosOrganizador(entrada, hoy, diasAntes)];
+    return [...avisosReclamos(reclamos, 'organizador'), ...avisosOrganizador(await entradaOrganizador(db, usuarioId, hoy), hoy, diasAntes)];
   }
-  const mios = await misPasanakus(db, usuarioId, hoy);
   const reclamos = await reclamosDeParticipante(db, usuarioId);
-  return [
-    ...avisosReclamos(reclamos, 'participante'),
-    ...avisosParticipante(
-      mios.map((m) => ({
-        participanteId: m.participanteId,
-        grupo: m.datos.grupo.nombre,
-        cuota: m.vista.yo.cuota,
-        calendario: m.vista.calendario,
-        rondasDebo: m.vista.rondasDebo,
-        reglasPendientes: necesitaAceptar(m.regla?.version ?? null, m.versionAceptada) ? (m.regla?.version ?? null) : null,
-      })),
-      hoy,
-      diasAntes,
-    ),
-  ];
+  return [...avisosReclamos(reclamos, 'participante'), ...avisosParticipante(await entradaParticipante(db, usuarioId, hoy), hoy, diasAntes)];
+}
+
+/** Notificaciones del teléfono a programar para la cuenta. */
+export async function calcularRecordatorios(db: SQLiteDatabase, usuarioId: number, rol: Rol, diasAntes: number, hoy = hoyISO()): Promise<Recordatorio[]> {
+  return rol === 'organizador' ? recordatoriosOrganizador(await entradaOrganizador(db, usuarioId, hoy), hoy) : recordatoriosParticipante(await entradaParticipante(db, usuarioId, hoy), hoy, diasAntes);
 }
 
 /** Guarda los avisos nuevos (los ya conocidos se ignoran) y devuelve la lista sin archivar. */

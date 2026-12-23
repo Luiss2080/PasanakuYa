@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useSQLiteContext } from 'expo-sqlite';
+import { useEffect, useState } from 'react';
 import { Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,6 +9,7 @@ import { useSesion } from '../src/auth';
 import { Redes } from '../src/components/Redes';
 import { Text } from '../src/components/Texto';
 import { Aparece, BotonDegradado, Campo, CuentasDemo, Hoja, ImagenAncha, TituloSeccion, useDialogos, type CuentaDemo } from '../src/components/ui';
+import { bienvenidaVista } from '../src/db/extras';
 import { CUENTAS_DEMO } from '../src/lib/demo';
 import { ESLOGAN, colores } from '../src/theme';
 import { imagenes, proporciones } from '../src/ui/imagenes';
@@ -27,6 +29,16 @@ export default function Login() {
   const [elegida, setElegida] = useState<string | null>(null);
   const [errores, setErrores] = useState<{ usuario?: string; clave?: string; general?: string }>({});
   const [enviando, setEnviando] = useState(false);
+  const db = useSQLiteContext();
+
+  // La primera vez en este teléfono se muestra la bienvenida guiada de 3 pasos.
+  useEffect(() => {
+    bienvenidaVista(db)
+      .then((vista) => {
+        if (!vista) router.replace('/bienvenida');
+      })
+      .catch(console.error);
+  }, [db]);
 
   function elegirCuenta(c: CuentaDemo) {
     setUsuario(c.usuario);

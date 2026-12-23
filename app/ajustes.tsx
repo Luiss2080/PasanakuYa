@@ -68,7 +68,7 @@ export default function Ajustes() {
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Ajustes" subtitulo="Tu cuenta y tus datos" />} barra="ajustes">
       <Aparece>
-        <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+        <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
           <View style={estilos.perfil}>
             <Avatar nombre={usuario?.nombre ?? '?'} tamano={64} resaltado />
             <View style={{ flex: 1, gap: 4 }}>

@@ -30,7 +30,13 @@
       ],
       "expo-notifications",
       "expo-sqlite",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "PasanakuYa usa tus fotos solo para tu foto de perfil, que queda guardada en este teléfono."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

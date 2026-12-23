@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { Avatar, DatoChip } from '../../src/components/pasanaku';
 import { Text } from '../../src/components/Texto';
-import { Aparece, Aviso, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, Hoja, HojaApp, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, FilaCampos, Hoja, HojaApp, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { useCarga } from '../../src/components/useCarga';
 import { actualizarParticipante, borrarParticipante, cargarGrupo, crearParticipante, resumenDe, type Participante } from '../../src/db/consultas';
 import { abrirWhatsapp } from '../../src/lib/compartir';
@@ -153,8 +153,10 @@ export default function Participantes() {
       <HojaApp visible={!!form} titulo={form?.id ? 'Editar participante' : 'Sumar participante'} subtitulo={datos?.grupo.nombre} onCerrar={() => setForm(null)}>
         {form ? (
           <View className="gap-[16px] pt-[16px]">
-            <Campo etiqueta="Nombre y apellido" icono="person" placeholder="Por ejemplo, Rosa Condori" value={form.nombre} onChangeText={(t) => setForm({ ...form, nombre: t })} error={errores.nombre} autoCapitalize="words" maxLength={50} />
-            <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={form.telefono} onChangeText={(t) => setForm({ ...form, telefono: t })} error={errores.telefono} keyboardType="phone-pad" ayuda="Para recordatorios y comprobantes por WhatsApp" />
+            <FilaCampos>
+              <Campo etiqueta="Nombre y apellido" icono="person" placeholder="Por ejemplo, Rosa Condori" value={form.nombre} onChangeText={(t) => setForm({ ...form, nombre: t })} error={errores.nombre} autoCapitalize="words" maxLength={50} />
+              <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={form.telefono} onChangeText={(t) => setForm({ ...form, telefono: t })} error={errores.telefono} keyboardType="phone-pad" ayuda="Para recordatorios y comprobantes por WhatsApp" />
+            </FilaCampos>
             <View className="gap-[8px]">
               <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Cupos</Text>
               <Chips<number>

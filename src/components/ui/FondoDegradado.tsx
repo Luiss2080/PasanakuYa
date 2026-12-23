@@ -17,7 +17,7 @@ export function FondoDegradado({ colores, radio = 0, direccion = 'diagonal' }: P
   const fin = direccion === 'horizontal' ? { x: 1, y: 0.5 } : direccion === 'vertical' ? { x: 0.5, y: 1 } : { x: 1, y: 1 };
   const inicio = direccion === 'horizontal' ? { x: 0, y: 0.5 } : direccion === 'vertical' ? { x: 0.5, y: 0 } : { x: 0, y: 0 };
   return (
-    <View style={[StyleSheet.absoluteFill, { borderRadius: radio, overflow: 'hidden' }]} pointerEvents="none">
+    <View className="absolute inset-0 overflow-hidden" style={{ borderRadius: radio }} pointerEvents="none">
       <LinearGradient colors={colores} start={inicio} end={fin} style={StyleSheet.absoluteFill} />
     </View>
   );

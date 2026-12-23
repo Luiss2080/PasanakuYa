@@ -48,3 +48,22 @@ export function Rejilla({ children, maximo = 2, gap = espacios.m, style }: Props
     </View>
   );
 }
+
+/**
+ * Campos de un formulario en dos columnas en tablet (nombre y celular, contraseña y repetir);
+ * en el celular quedan uno debajo del otro con el espacio de su contenedor.
+ */
+export function FilaCampos({ children }: { children: ReactNode }) {
+  const { tablet } = usePantalla();
+  const items = Children.toArray(children).filter(Boolean);
+  if (!tablet) return <>{items}</>;
+  return (
+    <View className="flex-row items-start gap-[16px]">
+      {items.map((it, i) => (
+        <View key={i} className="flex-1 min-w-0">
+          {it}
+        </View>
+      ))}
+    </View>
+  );
+}

@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import * as ImagePicker from 'expo-image-picker';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -9,7 +10,7 @@ import { AvatarUsuario } from '../src/components/AvatarUsuario';
 import { Text } from '../src/components/Texto';
 import { Aparece, BotonDegradado, Campo, EncabezadoApp, FilaCampos, Hoja, HojaApp, Insignia, OpcionHoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
 import { useAvisos } from '../src/components/useAvisos';
-import { COLORES_AVATAR, guardarAvatarTexto, ICONOS_AVATAR, leerAvatar, type Avatar } from '../src/lib/avatar';
+import { COLORES_AVATAR, fotoDesdeSelector, guardarAvatarTexto, ICONOS_AVATAR, leerAvatar, type Avatar } from '../src/lib/avatar';
 import { OPCIONES_TEXTO } from '../src/lib/preferencias';
 import { usePreferencias } from '../src/preferencias';
 import { colores } from '../src/theme';
@@ -75,6 +76,24 @@ export default function Ajustes() {
     toast({ texto: a ? 'Avatar actualizado' : 'Volviste a tu inicial', icono: 'happy' });
   }
 
+  /** Foto de la galería, recortada en cuadrado y comprimida; se guarda solo en este teléfono. */
+  async function elegirFoto() {
+    try {
+      const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.5, base64: true });
+      if (r.canceled || !r.assets?.[0]) return;
+      const valor = fotoDesdeSelector(r.assets[0]);
+      if (!valor) {
+        void avisar({ titulo: 'No se pudo usar esa foto', mensaje: 'Elige una imagen JPG o PNG más liviana.', tipo: 'aviso' });
+        return;
+      }
+      await cambiarAvatar(valor);
+      setHojaAvatar(null);
+      toast({ texto: 'Foto de perfil actualizada', icono: 'image' });
+    } catch (e) {
+      void avisar({ titulo: 'No se pudo abrir la galería', mensaje: e instanceof Error ? e.message : undefined, tipo: 'error' });
+    }
+  }
+
   async function cerrarSesion() {
     const ok = await confirmar({ titulo: '¿Cerrar sesión?', mensaje: 'Tus datos quedan guardados en este teléfono.', icono: 'log-out-outline', textoAceptar: 'Cerrar sesión' });
     if (ok) await salir();
@@ -110,7 +129,7 @@ export default function Ajustes() {
               setPerfil({ nombre: usuario?.nombre ?? '', telefono: usuario?.telefono ?? '' });
             }}
           />
-          <OpcionHoja icono="happy" texto="Cambiar avatar" detalle="Ícono y color" onPress={() => setHojaAvatar(leerAvatar(usuario?.avatar) ?? { icono: 'person', color: COLORES_AVATAR[0] })} />
+          <OpcionHoja icono="happy" texto="Cambiar avatar" detalle="Foto, ícono o color" onPress={() => setHojaAvatar(leerAvatar(usuario?.avatar) ?? { icono: 'person', color: COLORES_AVATAR[0] })} />
         </Hoja>
       </Aparece>
 
@@ -161,7 +180,7 @@ export default function Ajustes() {
         <Text className="text-center text-[12.5px] text-gris leading-[18px] px-[16px]">PasanakuYa {Constants.expoConfig?.version ?? ''} · Funciona sin internet. Los datos se guardan solo en este teléfono.</Text>
       </Aparece>
 
-      <HojaApp visible={!!hojaAvatar} titulo="Tu avatar" subtitulo="Elige un ícono y un color" onCerrar={() => setHojaAvatar(null)}>
+      <HojaApp visible={!!hojaAvatar} titulo="Tu avatar" subtitulo="Elige una foto, o un ícono y un color" onCerrar={() => setHojaAvatar(null)}>
         {hojaAvatar ? (
           <View className="gap-[16px] pt-[12px]">
             <View className="items-center">
@@ -182,6 +201,7 @@ export default function Ajustes() {
               ))}
             </View>
             <BotonDegradado texto="Guardar avatar" icono="checkmark" onPress={() => void guardarElAvatar(hojaAvatar)} />
+            <BotonDegradado texto="Elegir una foto" icono="image-outline" variante="contorno" onPress={() => void elegirFoto()} />
             {usuario?.avatar ? <BotonDegradado texto="Usar mi inicial" icono="text" variante="contorno" onPress={() => void guardarElAvatar(null)} /> : null}
           </View>
         ) : null}

@@ -11,7 +11,7 @@ import { fechaCorta } from '../src/lib/fechas';
 import { hoyISO } from '../src/lib/format';
 import { crearRespaldo, leerRespaldo, restaurarRespaldo, resumenRespaldo } from '../src/lib/respaldo';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 /** Respaldo: guardar los pasanakus del organizador en un archivo y restaurarlos en otro teléfono. */
 export default function Respaldo() {
@@ -64,9 +64,9 @@ export default function Respaldo() {
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Respaldo de datos" subtitulo="Guarda o restaura un archivo" onAtras={() => (router.canGoBack() ? router.back() : router.replace('/ajustes'))} />}>
       <Aparece>
-        <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m, alignItems: 'stretch' }}>
+        <Hoja relleno={espacios.xl} curva className="gap-[12px] items-stretch">
           <Image source={imagenes.ilustraciones.respaldo} style={estilos.imagen} resizeMode="contain" accessibilityIgnoresInvertColors />
-          <Text style={estilos.texto}>Los datos viven solo en este teléfono. Guarda un respaldo después de cada entrega del pozo.</Text>
+          <Text className="text-gris text-[14px] leading-[20px] text-center">Los datos viven solo en este teléfono. Guarda un respaldo después de cada entrega del pozo.</Text>
           <BotonDegradado texto="Guardar respaldo" icono="cloud-download-outline" onPress={exportar} cargando={trabajando === 'exportar'} />
           <BotonDegradado texto="Restaurar desde archivo" icono="cloud-upload-outline" variante="contorno" onPress={importar} cargando={trabajando === 'importar'} />
         </Hoja>
@@ -88,5 +88,4 @@ export default function Respaldo() {
 
 const estilos = StyleSheet.create({
   imagen: { width: '100%', height: 150 },
-  texto: { color: neutros.gris, fontSize: 14, lineHeight: 20, textAlign: 'center' },
 });

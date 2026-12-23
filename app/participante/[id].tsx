@@ -73,7 +73,7 @@ export default function FichaParticipante() {
   async function compartirEnlace() {
     if (!p || !grupo) return;
     const token = p.token ?? (await nuevoEnlace(db, pid));
-    await abrirWhatsapp(p.telefono, `Hola ${p.nombre.split(' ')[0]} 👋, este es tu enlace para ver el pasanaku «${grupo.nombre}»: tu turno, tus aportes y el calendario (solo lectura).\n${enlaceConsulta(token)}`);
+    await abrirWhatsapp(p.telefono, `Hola ${p.nombre.split(' ')[0]}, este es tu enlace para ver el pasanaku «${grupo.nombre}»: tu turno, tus aportes y el calendario (solo lectura).\n${enlaceConsulta(token)}`);
     await recargar();
   }
 
@@ -84,7 +84,7 @@ export default function FichaParticipante() {
           titulo={p?.nombre ?? 'Participante'}
           subtitulo={grupo?.nombre}
           onAtras={() => router.back()}
-          acciones={p?.telefono ? <BotonRedondo icono="logo-whatsapp" etiqueta="Escribir por WhatsApp" onPress={() => void abrirWhatsapp(p.telefono, `Hola ${p.nombre.split(' ')[0]} 👋`)} /> : undefined}
+          acciones={p?.telefono ? <BotonRedondo icono="logo-whatsapp" etiqueta="Escribir por WhatsApp" onPress={() => void abrirWhatsapp(p.telefono, `Hola ${p.nombre.split(' ')[0]}`)} /> : undefined}
         />
       }
     >

@@ -85,7 +85,7 @@ export default function Participantes() {
     opciones(p.nombre, [
       { icono: 'ribbon-outline', texto: 'Ficha y puntualidad', detalle: 'Historial, turno, acceso y enlace', onPress: () => router.push(`/participante/${p.id}`) },
       { icono: 'create-outline', texto: 'Editar', detalle: 'Nombre, teléfono y cupos', onPress: () => abrir(p) },
-      ...(p.telefono ? [{ icono: 'logo-whatsapp' as const, texto: 'Escribir por WhatsApp', detalle: p.telefono, onPress: () => void abrirWhatsapp(p.telefono, `Hola ${p.nombre.split(' ')[0]} 👋`) }] : []),
+      ...(p.telefono ? [{ icono: 'logo-whatsapp' as const, texto: 'Escribir por WhatsApp', detalle: p.telefono, onPress: () => void abrirWhatsapp(p.telefono, `Hola ${p.nombre.split(' ')[0]}`) }] : []),
       { icono: 'trash-outline', texto: 'Quitar del grupo', peligro: true, onPress: () => void borrar(p) },
     ]);
   }

@@ -129,7 +129,7 @@ export default function RondaDetalle() {
           </Aparece>
 
           <Aparece indice={1} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo={`Aportes · ${aportes.length} de ${datos.participantes.length}`} subtitulo={faltan.length ? 'Toca a quien falta para registrar su aporte' : 'Todos aportaron en esta ronda 🎉'} />
+            <TituloSeccion titulo={`Aportes · ${aportes.length} de ${datos.participantes.length}`} subtitulo={faltan.length ? 'Toca a quien falta para registrar su aporte' : 'Todos aportaron en esta ronda'} />
             {aportes.length === 0 && faltan.length === 0 ? (
               <Aviso titulo="Sin participantes" imagen={imagenes.vacios.aportes} />
             ) : (

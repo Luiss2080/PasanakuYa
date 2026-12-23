@@ -321,7 +321,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                   </View>
                   {actual ? (
                     <Text style={estilos.marcaSub}>
-                      Ronda {actual.numero} · {fechaMedia(actual.fecha)} ({cuando(actual.fecha, hoy)}) · recibe {actual.esYo ? 'tú 🎉' : actual.beneficiario}
+                      Ronda {actual.numero} · {fechaMedia(actual.fecha)} ({cuando(actual.fecha, hoy)}) · {actual.esYo ? 'te toca a ti' : `recibe ${actual.beneficiario}`}
                     </Text>
                   ) : null}
                 </Pulsa>

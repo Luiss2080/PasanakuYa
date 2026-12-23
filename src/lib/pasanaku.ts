@@ -302,7 +302,7 @@ export function numeroComprobante(grupoId: number, ronda: number, aporteId: numb
 
 export function textoComprobante(c: { numero: string; grupo: string; ronda: number; participante: string; monto: number; fecha: string; metodo: string; aTiempo: boolean; organizador: string }): string {
   return [
-    `🧾 Comprobante ${c.numero}`,
+    `Comprobante ${c.numero}`,
     `Pasanaku: ${c.grupo}`,
     `Ronda ${c.ronda} · ${c.participante}`,
     `Aporte: ${formatearMonto(c.monto)} (${textoMetodo(c.metodo)})`,
@@ -314,13 +314,13 @@ export function textoComprobante(c: { numero: string; grupo: string; ronda: numb
 
 export function textoRecordatorio(d: { nombre: string; grupo: string; rondas: number[]; monto: number }): string {
   const rondas = d.rondas.length === 1 ? `la ronda ${d.rondas[0]}` : `las rondas ${d.rondas.join(', ')}`;
-  return `Hola ${d.nombre.split(' ')[0]} 👋, te recordamos que del pasanaku «${d.grupo}» quedó pendiente ${rondas}: ${formatearMonto(d.monto)}. ¡Gracias por ponerte al día!`;
+  return `Hola ${d.nombre.split(' ')[0]}, te recordamos que del pasanaku «${d.grupo}» quedó pendiente ${rondas}: ${formatearMonto(d.monto)}. ¡Gracias por ponerte al día!`;
 }
 
 export function textoResumen(d: { grupo: string; monto: number; frecuencia: string; resumen: Resumen; proximas: { numero: number; fecha: string; nombre: string }[] }): string {
   const r = d.resumen;
   const lineas = [
-    `📊 Pasanaku «${d.grupo}»`,
+    `Pasanaku «${d.grupo}»`,
     `Aporte ${formatearMonto(d.monto)} ${textoFrecuencia(d.frecuencia).toLowerCase()} · Pozo ${formatearMonto(r.pozo)}`,
     `Avance: ${r.entregadas} de ${r.rondas} rondas entregadas`,
   ];
@@ -329,7 +329,7 @@ export function textoResumen(d: { grupo: string; monto: number; frecuencia: stri
     lineas.push('', 'Próximos turnos:');
     for (const p of d.proximas) lineas.push(`• Ronda ${p.numero} (${p.fecha.split('-').reverse().join('/')}): ${p.nombre}`);
   }
-  lineas.push('', r.morosos ? `Hay ${r.morosos} ${r.morosos === 1 ? 'persona' : 'personas'} con aportes pendientes.` : '¡Todos al día! 🎉');
+  lineas.push('', r.morosos ? `Hay ${r.morosos} ${r.morosos === 1 ? 'persona' : 'personas'} con aportes pendientes.` : '¡Todos al día!');
   return lineas.join('\n');
 }
 

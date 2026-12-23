@@ -80,7 +80,7 @@ export default function Reglas() {
         icono: 'logo-whatsapp',
         texto: 'Pedir por WhatsApp',
         detalle: p?.telefono ?? 'Sin celular: eliges el chat',
-        onPress: () => void abrirWhatsapp(p?.telefono, `Hola ${nombre.split(' ')[0]} 👋, estas son las reglas del pasanaku «${datos.grupo.nombre}» (versión ${datos.regla!.version}):\n\n${datos.regla!.texto}\n\n¿Las aceptas? Responde «Acepto».`),
+        onPress: () => void abrirWhatsapp(p?.telefono, `Hola ${nombre.split(' ')[0]}, estas son las reglas del pasanaku «${datos.grupo.nombre}» (versión ${datos.regla!.version}):\n\n${datos.regla!.texto}\n\n¿Las aceptas? Responde «Acepto».`),
       },
     ]);
   }

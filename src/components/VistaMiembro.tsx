@@ -94,13 +94,13 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
               return (
                 <View key={c.numero}>
                   {i > 0 ? <Separador /> : null}
-                  <View style={[estilos.ronda, c.esYo && estilos.rondaMia]} accessible accessibilityLabel={`Ronda ${c.numero}, ${fechaMedia(c.fecha)}, recibe ${c.esYo ? 'tú' : c.beneficiario}, tu aporte: ${e.texto}`}>
+                  <View style={[estilos.ronda, c.esYo && estilos.rondaMia]} accessible accessibilityLabel={`Ronda ${c.numero}, ${fechaMedia(c.fecha)}, ${c.esYo ? 'te toca a ti' : `recibe ${c.beneficiario}`}, tu aporte: ${e.texto}`}>
                     <View style={[estilos.numero, c.entregada && estilos.numeroHecho]}>
                       <Text style={[estilos.numeroTexto, c.entregada && { color: colores.exito }]}>{c.numero}</Text>
                     </View>
                     <View style={{ flex: 1 }}>
                       <Text style={estilos.nombre} numberOfLines={1}>
-                        {c.esYo ? 'Vos 🎉' : c.beneficiario}
+                        {c.esYo ? 'Tú' : c.beneficiario}
                       </Text>
                       <Text style={estilos.detalle}>
                         {fechaMedia(c.fecha)} · {c.entregada ? 'entregada' : cuando(c.fecha, hoy)}
@@ -123,7 +123,7 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
               <View key={c.id} style={estilos.companero}>
                 <Avatar nombre={c.nombre} tamano={40} resaltado={c.esYo} />
                 <Text style={estilos.companeroNombre} numberOfLines={1}>
-                  {c.esYo ? 'Vos' : c.nombre.split(' ')[0]}
+                  {c.esYo ? 'Tú' : c.nombre.split(' ')[0]}
                 </Text>
               </View>
             ))}

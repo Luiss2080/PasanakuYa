@@ -36,7 +36,7 @@ export default function Cobros() {
         icono: 'logo-whatsapp',
         texto: 'Recordar por WhatsApp',
         detalle: c.telefono ?? 'Sin celular: eliges el chat',
-        onPress: () => void abrirWhatsapp(c.telefono, c.vencido ? textoRecordatorio({ nombre: c.nombre, grupo: c.grupo, rondas: c.rondas, monto: c.monto }) : `Hola ${c.nombre.split(' ')[0]} 👋, te recordamos tu aporte de ${formatearMonto(c.monto)} de la ronda ${c.rondas[0]} del pasanaku «${c.grupo}». ¡Gracias!`),
+        onPress: () => void abrirWhatsapp(c.telefono, c.vencido ? textoRecordatorio({ nombre: c.nombre, grupo: c.grupo, rondas: c.rondas, monto: c.monto }) : `Hola ${c.nombre.split(' ')[0]}, te recordamos tu aporte de ${formatearMonto(c.monto)} de la ronda ${c.rondas[0]} del pasanaku «${c.grupo}». ¡Gracias!`),
       },
       { icono: 'person-outline', texto: 'Ver ficha', onPress: () => router.push(`/participante/${c.participanteId}`) },
     ]);

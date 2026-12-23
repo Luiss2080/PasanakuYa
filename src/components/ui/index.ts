@@ -31,7 +31,7 @@ export { Interruptor } from './Interruptor';
 export { Pantalla } from './Pantalla';
 export { Pulsa } from './Pulsa';
 export { RuletaSorteo } from './RuletaSorteo';
-export { ANCHO_MAXIMO, ANCHO_TABLET, Rejilla, usePantalla } from './responsive';
+export { ANCHO_MAXIMO, ANCHO_TABLET, FilaCampos, Rejilla, usePantalla } from './responsive';
 export { TituloSeccion } from './TituloSeccion';
 export { useReducirMovimiento } from './movimiento';
 export { useProgreso } from './useProgreso';

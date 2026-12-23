@@ -9,12 +9,9 @@ import { useReducirMovimiento } from './movimiento';
  */
 export function useProgreso({ duracion = 900, demora = 0, clave }: { duracion?: number; demora?: number; clave?: unknown } = {}) {
   const reducir = useReducirMovimiento();
-  const [valor, setValor] = useState(reducir ? 1 : 0);
+  const [valor, setValor] = useState(0);
   useEffect(() => {
-    if (reducir) {
-      setValor(1);
-      return;
-    }
+    if (reducir) return;
     const anim = new Animated.Value(0);
     const id = anim.addListener(({ value }) => setValor(value));
     const a = Animated.timing(anim, { toValue: 1, duration: duracion, delay: demora, easing: Easing.out(Easing.cubic), useNativeDriver: false });
@@ -24,5 +21,5 @@ export function useProgreso({ duracion = 900, demora = 0, clave }: { duracion?: 
       anim.removeListener(id);
     };
   }, [reducir, duracion, demora, clave]);
-  return valor;
+  return reducir ? 1 : valor;
 }

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRef, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Animated, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 
 import { colores } from '../../theme';
@@ -14,28 +14,30 @@ const ANCHO = 84;
  * Fila que se desliza a la izquierda para mostrar acciones (marcar leído, archivar). Las mismas acciones
  * también están en el menú de la fila, para quien no pueda deslizar.
  */
-export function DeslizarFila({ children, acciones }: { children: ReactNode; acciones: AccionDeslizar[] }) {
-  const x = useRef(new Animated.Value(0)).current;
-  const abierto = useRef(false);
-  const [mostrar, setMostrar] = useState(false);
-  const total = ANCHO * acciones.length;
-
+/** Gestos de la fila: guardan en su cierre si quedó abierta (fuera del render de React). */
+function crearGestos(x: Animated.Value, total: number, setMostrar: (v: boolean) => void) {
+  let abierto = false;
   const mover = (destino: number) => {
-    abierto.current = destino !== 0;
+    abierto = destino !== 0;
     Animated.spring(x, { toValue: destino, useNativeDriver: false, speed: 20, bounciness: 4 }).start(() => {
       if (destino === 0) setMostrar(false);
     });
   };
+  const pan = PanResponder.create({
+    onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 12 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
+    onPanResponderGrant: () => setMostrar(true),
+    onPanResponderMove: (_, g) => x.setValue(Math.max(-total - 20, Math.min(0, (abierto ? -total : 0) + g.dx))),
+    onPanResponderRelease: (_, g) => mover((abierto ? -total : 0) + g.dx < -total / 2 ? -total : 0),
+    onPanResponderTerminate: () => mover(abierto ? -total : 0),
+  });
+  return { pan, mover };
+}
 
-  const pan = useRef(
-    PanResponder.create({
-      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) > 12 && Math.abs(g.dx) > Math.abs(g.dy) * 1.5,
-      onPanResponderGrant: () => setMostrar(true),
-      onPanResponderMove: (_, g) => x.setValue(Math.max(-total - 20, Math.min(0, (abierto.current ? -total : 0) + g.dx))),
-      onPanResponderRelease: (_, g) => mover((abierto.current ? -total : 0) + g.dx < -total / 2 ? -total : 0),
-      onPanResponderTerminate: () => mover(abierto.current ? -total : 0),
-    }),
-  ).current;
+export function DeslizarFila({ children, acciones }: { children: ReactNode; acciones: AccionDeslizar[] }) {
+  const x = useState(() => new Animated.Value(0))[0];
+  const [mostrar, setMostrar] = useState(false);
+  const total = ANCHO * acciones.length;
+  const [{ pan, mover }] = useState(() => crearGestos(x, total, setMostrar));
 
   return (
     <View style={estilos.contenedor}>

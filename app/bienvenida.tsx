@@ -26,7 +26,7 @@ export default function Bienvenida() {
   const reducir = useReducirMovimiento();
   const ancho = Math.min(width, 560);
   const lista = useRef<ScrollViewInstance>(null);
-  const x = useRef(new Animated.Value(0)).current;
+  const x = useState(() => new Animated.Value(0))[0];
   const [pagina, setPagina] = useState(0);
   const ultima = pagina === PASOS.length - 1;
 

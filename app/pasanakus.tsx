@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, View } from 'react-native';
+import { RefreshControl } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { TarjetaPasanaku } from '../src/components/pasanaku';

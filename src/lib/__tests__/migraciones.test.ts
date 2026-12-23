@@ -1,5 +1,6 @@
 import { MIGRACIONES } from '../../db/schema';
 import { sentencias } from '../../db/index';
+import { enlaceVigente, venceEnlace } from '../pasanaku';
 
 describe('migraciones', () => {
   it('ninguna migración tiene «;» dentro de un texto (se pueden partir en sentencias)', () => {
@@ -10,8 +11,6 @@ describe('migraciones', () => {
     for (const s of v3.filter((x) => /^CREATE/.test(x))) expect(s).toMatch(/IF NOT EXISTS/);
   });
 });
-
-import { enlaceVigente, venceEnlace } from '../pasanaku';
 
 describe('vencimiento del enlace de consulta', () => {
   it('dura 90 días; sin fecha de emisión sigue vigente', () => {

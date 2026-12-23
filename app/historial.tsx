@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, Share, StyleSheet, View } from 'react-native';
+import { RefreshControl, Share, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
@@ -15,7 +15,7 @@ import { agruparPorFecha, filtrarMovimientos, totales, type FiltroMovimiento, ty
 import { usePreferencias } from '../src/preferencias';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 const ORDENES: { valor: Orden; texto: string; icono: keyof typeof Ionicons.glyphMap }[] = [
   { valor: 'reciente', texto: 'Más recientes primero', icono: 'arrow-down' },
@@ -89,7 +89,7 @@ export default function Historial() {
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
     >
       <Aparece>
-        <Hoja style={{ gap: espacios.m }}>
+        <Hoja className="gap-[12px]">
           <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder={organizador ? 'Buscar persona o pasanaku' : 'Buscar pasanaku o comprobante'} />
           <Chips<FiltroMovimiento>
             etiqueta="Filtrar por tipo"
@@ -103,9 +103,9 @@ export default function Historial() {
             ]}
           />
           {grupoNombre ? (
-            <Pulsa onPress={() => setGrupoId(null)} accessibilityLabel={`Quitar filtro ${grupoNombre}`} style={estilos.filtroActivo}>
+            <Pulsa onPress={() => setGrupoId(null)} accessibilityLabel={`Quitar filtro ${grupoNombre}`} className="flex-row items-center gap-[6px] self-start bg-crema rounded-pildora px-[12px] py-[6px]">
               <Ionicons name="albums" size={15} color={colores.secundario} />
-              <Text style={estilos.filtroTexto}>{grupoNombre}</Text>
+              <Text className="text-[13.5px] font-extra text-marca">{grupoNombre}</Text>
               <Ionicons name="close-circle" size={17} color={colores.secundario} />
             </Pulsa>
           ) : null}
@@ -122,38 +122,38 @@ export default function Historial() {
         <Aviso titulo="Sin resultados" mensaje="No hay movimientos con ese filtro." imagen={imagenes.vacios.busqueda} accion="Quitar filtros" onAccion={() => { setTipo('todos'); setBusqueda(''); setGrupoId(null); }} />
       ) : (
         <>
-          <Aparece indice={1} style={estilos.totales}>
-            <View style={estilos.total}>
-              <Text style={estilos.totalEtiqueta}>{organizador ? 'Cobrado' : 'Aportado'}</Text>
-              <Contador valor={t.aportes} style={estilos.totalValor} numberOfLines={1} adjustsFontSizeToFit />
+          <Aparece indice={1} className="flex-row gap-[12px]">
+            <View className="flex-1 bg-white rounded-tarjeta p-[16px] gap-[2px]">
+              <Text className="text-[12.5px] text-gris font-negrita">{organizador ? 'Cobrado' : 'Aportado'}</Text>
+              <Contador valor={t.aportes} className="text-[20px] font-extra text-marca" numberOfLines={1} adjustsFontSizeToFit />
             </View>
-            <View style={estilos.total}>
-              <Text style={estilos.totalEtiqueta}>{organizador ? 'Pozos entregados' : 'Pozos recibidos'}</Text>
-              <Contador valor={t.entregas} style={[estilos.totalValor, { color: colores.exito }]} numberOfLines={1} adjustsFontSizeToFit />
+            <View className="flex-1 bg-white rounded-tarjeta p-[16px] gap-[2px]">
+              <Text className="text-[12.5px] text-gris font-negrita">{organizador ? 'Pozos entregados' : 'Pozos recibidos'}</Text>
+              <Contador valor={t.entregas} className="text-[20px] font-extra text-exito" numberOfLines={1} adjustsFontSizeToFit />
             </View>
           </Aparece>
           {secciones.map((s, si) => (
-            <Aparece key={s.titulo || 'todo'} indice={si + 2} style={{ gap: espacios.s }}>
-              {s.titulo ? <Text style={estilos.seccion}>{s.titulo}</Text> : null}
+            <Aparece key={s.titulo || 'todo'} indice={si + 2} className="gap-[8px]">
+              {s.titulo ? <Text className="text-[13px] font-extra text-gris uppercase tracking-[0.6px] ml-[4px]">{s.titulo}</Text> : null}
               <Hoja relleno={espacios.m}>
                 {s.items.map((m, i) => (
                   <View key={m.id}>
                     {i > 0 ? <Separador /> : null}
-                    <Pulsa onPress={() => abrir(m)} onLongPress={() => menuFila(m)} accessibilityLabel={`${m.titulo}, ${m.grupo}, ${formatearMonto(m.monto)}, ${fechaMedia(m.fecha)}`} accessibilityHint="Mantén presionado para más opciones" style={estilos.fila}>
-                      <View style={[estilos.icono, m.tipo === 'entrega' && { backgroundColor: '#DCFCE7' }]}>
+                    <Pulsa onPress={() => abrir(m)} onLongPress={() => menuFila(m)} accessibilityLabel={`${m.titulo}, ${m.grupo}, ${formatearMonto(m.monto)}, ${fechaMedia(m.fecha)}`} accessibilityHint="Mantén presionado para más opciones" className="flex-row items-center gap-[12px] py-[8px] min-h-[64px]">
+                      <View className="w-[44px] h-[44px] rounded-icono bg-crema items-center justify-center" style={m.tipo === 'entrega' && { backgroundColor: '#DCFCE7' }}>
                         <Ionicons name={m.tipo === 'entrega' ? 'gift' : 'arrow-down-circle'} size={22} color={m.tipo === 'entrega' ? colores.exito : colores.secundario} />
                       </View>
-                      <View style={{ flex: 1, gap: 2 }}>
-                        <Text style={estilos.nombre} numberOfLines={1}>
+                      <View className="flex-1 gap-[2px]">
+                        <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
                           {m.titulo}
                         </Text>
-                        <Text style={estilos.detalle} numberOfLines={1}>
+                        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
                           {m.grupo} · {m.detalle}
                         </Text>
-                        <Text style={estilos.detalle}>{fechaMedia(m.fecha)}</Text>
+                        <Text className="text-[12.5px] text-gris">{fechaMedia(m.fecha)}</Text>
                       </View>
-                      <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                        <Text style={[estilos.monto, m.tipo === 'entrega' && { color: colores.exito }]}>{formatearMonto(m.monto)}</Text>
+                      <View className="items-end gap-[4px]">
+                        <Text className="text-[14.5px] font-extra text-marca" style={m.tipo === 'entrega' && { color: colores.exito }}>{formatearMonto(m.monto)}</Text>
                         {m.aTiempo != null ? <Insignia texto={m.aTiempo ? 'A tiempo' : 'Con atraso'} tono={m.aTiempo ? 'exito' : 'aviso'} /> : <Insignia texto="Pozo" tono="exito" icono="gift" />}
                       </View>
                     </Pulsa>
@@ -167,18 +167,3 @@ export default function Historial() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  filtroActivo: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', backgroundColor: colores.crema, borderRadius: radios.pildora, paddingHorizontal: 12, paddingVertical: 6 },
-  filtroTexto: { fontSize: 13.5, fontFamily: fuentes.extra, color: colores.secundario },
-  totales: { flexDirection: 'row', gap: espacios.m },
-  total: { flex: 1, backgroundColor: neutros.blanco, borderRadius: radios.tarjeta, padding: espacios.l, gap: 2 },
-  totalEtiqueta: { fontSize: 12.5, color: neutros.gris, fontFamily: fuentes.negrita },
-  totalValor: { fontSize: 20, fontFamily: fuentes.extra, color: colores.secundario },
-  seccion: { fontSize: 13, fontFamily: fuentes.extra, color: neutros.gris, textTransform: 'uppercase', letterSpacing: 0.6, marginLeft: espacios.xs },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, minHeight: 64 },
-  icono: { width: 44, height: 44, borderRadius: 14, backgroundColor: colores.crema, alignItems: 'center', justifyContent: 'center' },
-  nombre: { fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
-  detalle: { fontSize: 12.5, color: neutros.gris },
-  monto: { fontSize: 14.5, fontFamily: fuentes.extra, color: colores.secundario },
-});

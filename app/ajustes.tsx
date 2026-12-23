@@ -7,7 +7,7 @@ import { View } from 'react-native';
 import { useSesion } from '../src/auth';
 import { AvatarUsuario } from '../src/components/AvatarUsuario';
 import { Text } from '../src/components/Texto';
-import { Aparece, BotonDegradado, Campo, EncabezadoApp, Hoja, HojaApp, Insignia, OpcionHoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
+import { Aparece, BotonDegradado, Campo, EncabezadoApp, FilaCampos, Hoja, HojaApp, Insignia, OpcionHoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
 import { useAvisos } from '../src/components/useAvisos';
 import { COLORES_AVATAR, guardarAvatarTexto, ICONOS_AVATAR, leerAvatar, type Avatar } from '../src/lib/avatar';
 import { OPCIONES_TEXTO } from '../src/lib/preferencias';
@@ -190,8 +190,10 @@ export default function Ajustes() {
       <HojaApp visible={!!perfil} titulo="Mis datos" subtitulo="Se usan en los comprobantes" onCerrar={() => setPerfil(null)}>
         {perfil ? (
           <View className="gap-[16px] pt-[12px]">
-            <Campo etiqueta="Nombre completo" icono="person" value={perfil.nombre} onChangeText={(t) => setPerfil({ ...perfil, nombre: t })} error={erroresPerfil.nombre} maxLength={60} />
-            <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" keyboardType="phone-pad" value={perfil.telefono} onChangeText={(t) => setPerfil({ ...perfil, telefono: t })} error={erroresPerfil.telefono} />
+            <FilaCampos>
+              <Campo etiqueta="Nombre completo" icono="person" value={perfil.nombre} onChangeText={(t) => setPerfil({ ...perfil, nombre: t })} error={erroresPerfil.nombre} maxLength={60} />
+              <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" keyboardType="phone-pad" value={perfil.telefono} onChangeText={(t) => setPerfil({ ...perfil, telefono: t })} error={erroresPerfil.telefono} />
+            </FilaCampos>
             <BotonDegradado texto="Guardar" icono="checkmark" onPress={guardarDatos} cargando={guardandoPerfil} />
           </View>
         ) : null}
@@ -200,8 +202,10 @@ export default function Ajustes() {
       <HojaApp visible={hojaClave} titulo="Cambiar contraseña" subtitulo={`Mínimo ${CLAVE_MIN} caracteres`} onCerrar={() => setHojaClave(false)}>
         <View className="gap-[16px] pt-[12px]">
           <Campo etiqueta="Contraseña actual" icono="lock-closed" placeholder="Tu contraseña" value={actual} onChangeText={setActual} error={erroresClave.actual} secreto />
-          <Campo etiqueta="Contraseña nueva" icono="key" placeholder="Nueva contraseña" value={nueva} onChangeText={setNueva} error={erroresClave.nueva} secreto />
-          <Campo etiqueta="Repite la contraseña nueva" icono="key" placeholder="Repetir" value={repetir} onChangeText={setRepetir} error={erroresClave.repetir} secreto />
+          <FilaCampos>
+            <Campo etiqueta="Contraseña nueva" icono="key" placeholder="Nueva contraseña" value={nueva} onChangeText={setNueva} error={erroresClave.nueva} secreto />
+            <Campo etiqueta="Repite la contraseña nueva" icono="key" placeholder="Repetir" value={repetir} onChangeText={setRepetir} error={erroresClave.repetir} secreto />
+          </FilaCampos>
           <BotonDegradado texto="Cambiar contraseña" icono="checkmark" onPress={guardarClave} cargando={guardandoClave} />
         </View>
       </HojaApp>

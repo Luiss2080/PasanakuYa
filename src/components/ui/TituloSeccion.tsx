@@ -15,7 +15,7 @@ export function TituloSeccion({ titulo, subtitulo, accion, onAccion }: Props) {
   return (
     <View className="flex-row items-center gap-[8px]">
       <View className="w-[4px] self-stretch min-h-[20px] rounded-[2px] bg-primario" />
-      <View style={{ flex: 1 }}>
+      <View className="flex-1">
         <Text accessibilityRole="header" className="text-[18px] font-extra text-tinta">
           {titulo}
         </Text>

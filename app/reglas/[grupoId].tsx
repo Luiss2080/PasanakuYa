@@ -11,9 +11,8 @@ import { aceptacionesGrupo, aceptarReglas, cargarGrupo, guardarReglas, reglaVige
 import { abrirWhatsapp } from '../../src/lib/compartir';
 import { fechaMedia } from '../../src/lib/fechas';
 import { MENSAJES, necesitaAceptar, REGLAS_SUGERIDAS, validarReglas } from '../../src/lib/pasanaku';
-import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 /** Reglas del grupo (HU-01): texto con versión y quién aceptó; si cambian, se vuelve a pedir aceptación (RP-01). */
 export default function Reglas() {
@@ -105,29 +104,29 @@ export default function Reglas() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-              <View style={estilos.fila}>
+            <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+              <View className="flex-row items-center gap-[12px]">
                 <Image source={imagenes.ilustraciones.reglas} style={estilos.ilustracion} resizeMode="contain" accessibilityIgnoresInvertColors />
-                <View style={{ flex: 1, gap: 4 }}>
+                <View className="flex-1 gap-[4px]">
                   <Insignia texto={`Versión ${datos.regla.version}`} icono="document-text" />
-                  <Text style={estilos.detalle}>Desde el {fechaMedia(datos.regla.creado_en.slice(0, 10))}</Text>
-                  <Text style={estilos.detalle}>
+                  <Text className="text-[12.5px] text-gris">Desde el {fechaMedia(datos.regla.creado_en.slice(0, 10))}</Text>
+                  <Text className="text-[12.5px] text-gris">
                     {datos.participantes.length - pendientes.length} de {datos.participantes.length} aceptaron
                   </Text>
                 </View>
               </View>
-              <View style={estilos.texto}>
+              <View className="bg-fondo-claro rounded-boton p-[16px] gap-[8px]">
                 {datos.regla.texto.split('\n').filter(Boolean).map((linea, i) => (
-                  <View key={i} style={estilos.linea}>
-                    <View style={estilos.punto} />
-                    <Text style={estilos.lineaTexto}>{linea.replace(/^[-•]\s*/, '')}</Text>
+                  <View key={i} className="flex-row gap-[8px] items-start">
+                    <View className="w-[8px] h-[8px] rounded-[4px] bg-primario mt-[7px]" />
+                    <Text className="flex-1 text-[14.5px] text-tinta leading-[21px]">{linea.replace(/^[-•]\s*/, '')}</Text>
                   </View>
                 ))}
               </View>
-              <Text style={estilos.nota}>{MENSAJES.RP01}</Text>
+              <Text className="text-[12.5px] text-gris">{MENSAJES.RP01}</Text>
             </Hoja>
           </Aparece>
-          <Aparece indice={1} style={{ gap: espacios.m }}>
+          <Aparece indice={1} className="gap-[12px]">
             <TituloSeccion titulo="Aceptación" subtitulo={pendientes.length ? `Faltan ${pendientes.length}: toca para registrar o pedir` : 'Todos aceptaron la versión vigente'} />
             {datos.aceptaciones.length === 0 ? (
               <Aviso titulo="Sin participantes" imagen={imagenes.vacios.participantes} />
@@ -138,11 +137,11 @@ export default function Reglas() {
                   return (
                     <View key={a.participanteId}>
                       {i > 0 ? <Separador /> : null}
-                      <Pulsa disabled={!falta} onPress={() => pedir(a.participanteId, a.nombre)} accessibilityLabel={`${a.nombre}, ${falta ? 'falta aceptar' : 'aceptó'}`} style={estilos.persona}>
+                      <Pulsa disabled={!falta} onPress={() => pedir(a.participanteId, a.nombre)} accessibilityLabel={`${a.nombre}, ${falta ? 'falta aceptar' : 'aceptó'}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
                         <Avatar nombre={a.nombre} tamano={40} />
-                        <View style={{ flex: 1 }}>
-                          <Text style={estilos.nombre}>{a.nombre}</Text>
-                          <Text style={estilos.detalle}>
+                        <View className="flex-1">
+                          <Text className="text-[15px] font-extra text-tinta">{a.nombre}</Text>
+                          <Text className="text-[12.5px] text-gris">
                             {a.version == null ? 'Todavía no aceptó' : falta ? `Aceptó la versión ${a.version}: falta la nueva` : `Aceptó el ${fechaMedia(a.fecha!.slice(0, 10))}`}
                           </Text>
                         </View>
@@ -159,7 +158,7 @@ export default function Reglas() {
 
       <HojaApp visible={texto != null} titulo={datos?.regla ? 'Editar reglas' : 'Escribir reglas'} subtitulo={datos?.regla ? 'Si cambias el texto, se crea una versión nueva' : 'Una regla por línea'} onCerrar={() => setTexto(null)}>
         {texto != null ? (
-          <View style={{ gap: espacios.l, paddingTop: espacios.l }}>
+          <View className="gap-[16px] pt-[16px]">
             <Campo etiqueta="Reglas" icono="document-text" value={texto} onChangeText={setTexto} error={errorTexto} multiline />
             <BotonDegradado texto="Guardar reglas" icono="checkmark-circle-outline" onPress={guardar} cargando={guardando} />
           </View>
@@ -170,14 +169,5 @@ export default function Reglas() {
 }
 
 const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
   ilustracion: { width: 110, height: 76 },
-  detalle: { fontSize: 12.5, color: neutros.gris },
-  texto: { backgroundColor: neutros.fondoClaro, borderRadius: radios.boton, padding: espacios.l, gap: espacios.s },
-  linea: { flexDirection: 'row', gap: espacios.s, alignItems: 'flex-start' },
-  punto: { width: 8, height: 8, borderRadius: 4, backgroundColor: colores.primario, marginTop: 7 },
-  lineaTexto: { flex: 1, fontSize: 14.5, color: neutros.tinta, lineHeight: 21 },
-  nota: { fontSize: 12.5, color: neutros.gris },
-  persona: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, minHeight: 58 },
-  nombre: { fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
 });

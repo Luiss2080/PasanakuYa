@@ -2,7 +2,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, View, type DimensionValue } from 'react-native';
 
-import { neutros } from '../../ui/tokens';
 import { Hoja } from './Hoja';
 import { useReducirMovimiento } from './movimiento';
 
@@ -18,9 +17,9 @@ export function Esqueleto({ ancho = '100%', alto = 13, radio = 7 }: { ancho?: Di
     return () => a.stop();
   }, [brillo, reducir, medida]);
   return (
-    <View style={{ width: ancho, height: alto, borderRadius: radio, backgroundColor: neutros.fondoClaro, overflow: 'hidden' }} onLayout={(e) => setMedida(e.nativeEvent.layout.width)}>
+    <View className="bg-fondo-claro overflow-hidden" style={{ width: ancho, height: alto, borderRadius: radio }} onLayout={(e) => setMedida(e.nativeEvent.layout.width)}>
       {medida && !reducir ? (
-        <Animated.View style={[StyleSheet.absoluteFill, { width: medida * 0.6, transform: [{ translateX: brillo.interpolate({ inputRange: [0, 1], outputRange: [-medida * 0.6, medida] }) }] }]}>
+        <Animated.View className="absolute inset-0" style={{ width: medida * 0.6, transform: [{ translateX: brillo.interpolate({ inputRange: [0, 1], outputRange: [-medida * 0.6, medida] }) }] }}>
           <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.85)', 'rgba(255,255,255,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
         </Animated.View>
       ) : null}

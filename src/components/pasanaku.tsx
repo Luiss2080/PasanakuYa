@@ -1,13 +1,13 @@
 /** Piezas de interfaz propias del pasanaku: tarjeta de grupo, barra de avance, avatar, campo de fecha. */
 import { Ionicons } from '@expo/vector-icons';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, View } from 'react-native';
 
 import { cuando, esFechaValida, fechaLarga, fechaMedia, sumarDias } from '../lib/fechas';
 import { formatearMonto, hoyISO } from '../lib/format';
 import { ESTADOS_GRUPO, textoFrecuencia, type Resumen } from '../lib/pasanaku';
 import { colores } from '../theme';
 import { categoria } from '../ui/imagenes';
-import { degradados, espacios, fuentes, neutros, radios, sombra } from '../ui/tokens';
+import { degradados, espacios, fuentes, neutros, radios } from '../ui/tokens';
 import { Text } from './Texto';
 import { Campo, Chips, FondoDegradado, Insignia, Pulsa, useProgreso } from './ui';
 
@@ -18,7 +18,7 @@ export function Progreso({ valor, alto = 10, claro }: { valor: number; alto?: nu
   const crece = useProgreso({ duracion: 850, clave: pct });
   return (
     <View
-      style={[estilos.pista, { height: alto, borderRadius: alto / 2 }, claro && { backgroundColor: 'rgba(255,255,255,0.25)' }]}
+      className="bg-fondo-claro overflow-hidden" style={[{ height: alto, borderRadius: alto / 2 }, claro && { backgroundColor: 'rgba(255,255,255,0.25)' }]}
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(pct * 100) }}
     >
@@ -40,7 +40,7 @@ export function Avatar({ nombre, tamano = 44, resaltado }: { nombre: string; tam
   const tono = TONOS_AVATAR[[...nombre].reduce((s, c) => s + c.charCodeAt(0), 0) % TONOS_AVATAR.length];
   return (
     <View
-      style={[{ width: tamano, height: tamano, borderRadius: tamano / 2, backgroundColor: tono, alignItems: 'center', justifyContent: 'center' }, resaltado && estilos.avatarResaltado]}
+      className={`${resaltado ? 'border-[3px] border-dorado' : ''}`} style={{ width: tamano, height: tamano, borderRadius: tamano / 2, backgroundColor: tono, alignItems: 'center', justifyContent: 'center' }}
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
     >
@@ -82,31 +82,31 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
         ? `Ronda ${r.actual.numero} de ${r.rondas} · ${cuando(r.actual.fecha, hoy)}`
         : `Terminado · ${r.rondas} rondas`;
   const tarjeta = (
-    <Pulsa onPress={onPress} accessibilityLabel={`${nombre}, ${estado.texto}, ${detalleRonda}`} style={estilos.tarjeta}>
-      <View style={estilos.tarjetaFila}>
+    <Pulsa onPress={onPress} accessibilityLabel={`${nombre}, ${estado.texto}, ${detalleRonda}`} className="bg-white rounded-tarjeta p-[16px] gap-[12px] shadow-hoja">
+      <View className="flex-row items-center gap-[12px]">
         <ImagenCategoria valor={cat} />
         <View style={{ flex: 1, gap: 2 }}>
-          <Text style={estilos.tarjetaTitulo} numberOfLines={1}>
+          <Text className="text-[17px] font-extra text-tinta" numberOfLines={1}>
             {nombre}
           </Text>
-          <Text style={estilos.tarjetaDetalle} numberOfLines={1}>
+          <Text className="text-[13px] text-gris shrink" numberOfLines={1}>
             {formatearMonto(monto)} {textoFrecuencia(frecuencia).toLowerCase()} · {participantes} {participantes === 1 ? 'persona' : 'personas'}
           </Text>
         </View>
         <Insignia texto={estado.texto} tono={estado.tono} />
         {onFavorito ? <View style={{ width: 26 }} /> : null}
       </View>
-      <View style={estilos.tarjetaPozo}>
+      <View className="flex-row items-center gap-[8px]">
         <View style={{ flex: 1 }}>
-          <Text style={estilos.pozoEtiqueta}>Pozo por ronda</Text>
-          <Text style={estilos.pozoValor}>{formatearMonto(r.pozo)}</Text>
+          <Text className="text-[12px] text-gris">Pozo por ronda</Text>
+          <Text className="text-[22px] font-extra text-marca">{formatearMonto(r.pozo)}</Text>
         </View>
         {r.morosos > 0 ? <Insignia texto={`${r.morosos} con deuda`} tono="peligro" icono="alert-circle" /> : r.estado === 'en_curso' ? <Insignia texto="Al día" tono="exito" icono="checkmark-circle" /> : null}
       </View>
       <Progreso valor={r.progreso} />
-      <View style={estilos.tarjetaPie}>
+      <View className="flex-row items-center gap-[6px]">
         <Ionicons name="calendar-outline" size={14} color={neutros.gris} />
-        <Text style={estilos.tarjetaDetalle} numberOfLines={1}>
+        <Text className="text-[13px] text-gris shrink" numberOfLines={1}>
           {detalleRonda}
         </Text>
       </View>
@@ -117,7 +117,7 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
   return (
     <View>
       {tarjeta}
-      <Pulsa onPress={onFavorito} hitSlop={10} accessibilityLabel={favorito ? `Quitar ${nombre} de favoritos` : `Marcar ${nombre} como favorito`} accessibilityState={{ selected: !!favorito }} style={estilos.estrella}>
+      <Pulsa onPress={onFavorito} hitSlop={10} accessibilityLabel={favorito ? `Quitar ${nombre} de favoritos` : `Marcar ${nombre} como favorito`} accessibilityState={{ selected: !!favorito }} className="absolute top-[31px] right-[16px]">
         <Ionicons name={favorito ? 'star' : 'star-outline'} size={22} color={favorito ? colores.dorado : neutros.gris} />
       </Pulsa>
     </View>
@@ -162,33 +162,16 @@ export function CampoFecha({ etiqueta, valor, onCambiar, error, atajos = 'pasado
 export function DatoChip({ icono, etiqueta, valor, tono }: { icono: keyof typeof Ionicons.glyphMap; etiqueta: string; valor: string; tono?: 'peligro' | 'exito' }) {
   const color = tono === 'peligro' ? colores.peligro : tono === 'exito' ? colores.exito : colores.secundario;
   return (
-    <View style={estilos.chip} accessible accessibilityLabel={`${etiqueta}: ${valor}`}>
+    <View className="flex-1 flex-row items-center gap-[8px] bg-fondo-claro rounded-pildora py-[10px] px-[14px]" accessible accessibilityLabel={`${etiqueta}: ${valor}`}>
       <Ionicons name={icono} size={20} color={color} />
       <View style={{ flexShrink: 1 }}>
-        <Text style={estilos.chipEtiqueta} numberOfLines={1}>
+        <Text className="text-[12px] text-gris" numberOfLines={1}>
           {etiqueta}
         </Text>
-        <Text style={[estilos.chipValor, tono ? { color } : null]} numberOfLines={1} adjustsFontSizeToFit>
+        <Text className="text-[14.5px] font-extra text-tinta" style={tono ? { color } : null} numberOfLines={1} adjustsFontSizeToFit>
           {valor}
         </Text>
       </View>
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  estrella: { position: 'absolute', top: 31, right: 16 },
-  pista: { backgroundColor: neutros.fondoClaro, overflow: 'hidden' },
-  avatarResaltado: { borderWidth: 3, borderColor: colores.dorado },
-  tarjeta: { backgroundColor: neutros.blanco, borderRadius: radios.tarjeta, padding: espacios.l, gap: espacios.m, ...sombra },
-  tarjetaFila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  tarjetaTitulo: { fontSize: 17, fontFamily: fuentes.extra, color: neutros.tinta },
-  tarjetaDetalle: { fontSize: 13, color: neutros.gris, flexShrink: 1 },
-  tarjetaPozo: { flexDirection: 'row', alignItems: 'center', gap: espacios.s },
-  pozoEtiqueta: { fontSize: 12, color: neutros.gris },
-  pozoValor: { fontSize: 22, fontFamily: fuentes.extra, color: colores.secundario },
-  tarjetaPie: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  chip: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: espacios.s, backgroundColor: neutros.fondoClaro, borderRadius: radios.pildora, paddingVertical: 10, paddingHorizontal: 14 },
-  chipEtiqueta: { fontSize: 12, color: neutros.gris },
-  chipValor: { fontSize: 14.5, fontFamily: fuentes.extra, color: neutros.tinta },
-});

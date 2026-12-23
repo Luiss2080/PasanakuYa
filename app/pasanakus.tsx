@@ -5,26 +5,13 @@ import { RefreshControl } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { TarjetaPasanaku } from '../src/components/pasanaku';
-import {
-  Aparece,
-  Aviso,
-  BotonRedondo,
-  Buscador,
-  Cargando,
-  Chips,
-  EncabezadoApp,
-  Hoja,
-  Pantalla,
-  Rejilla,
-  useDialogos,
-} from '../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Rejilla, useDialogos } from '../src/components/ui';
 import { useCarga } from '../src/components/useCarga';
 import { listarGrupos, resumenDe } from '../src/db/consultas';
 import { alternarFavorito, listarFavoritos } from '../src/db/extras';
 import type { EstadoGrupo } from '../src/lib/pasanaku';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios } from '../src/ui/tokens';
 
 type Filtro = 'todos' | 'favoritos' | EstadoGrupo;
 type Orden = 'estado' | 'nombre' | 'pozo' | 'nuevos';
@@ -140,7 +127,7 @@ export default function Pasanakus() {
       }
     >
       <Aparece>
-        <Hoja style={{ gap: espacios.m }}>
+        <Hoja className="gap-[12px]">
           <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder="Buscar por nombre" />
           <Chips<Filtro>
             etiqueta="Filtrar por estado"

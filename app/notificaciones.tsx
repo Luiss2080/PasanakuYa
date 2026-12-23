@@ -17,6 +17,7 @@ import {
   Hoja,
   Pantalla,
   Pulsa,
+  Rejilla,
   useDialogos,
 } from '../src/components/ui';
 import { useAvisos } from '../src/components/useAvisos';
@@ -184,69 +185,71 @@ export default function Notificaciones() {
         grupos.map((g, gi) => (
           <View key={g.titulo} style={{ gap: espacios.s }}>
             <Text style={estilos.grupo}>{g.titulo}</Text>
-            {g.items.map((a, i) => {
-              const t = TIPOS_AVISO[a.tipo as TipoAviso] ?? TIPOS_AVISO.reglas;
-              const [fondo, color] = TONOS[t.tono];
-              return (
-                <Aparece key={a.id} indice={gi * 2 + i}>
-                  <DeslizarFila
-                    acciones={[
-                      {
-                        texto: a.leido_en ? 'No leído' : 'Leído',
-                        icono: a.leido_en ? 'mail-unread' : 'mail-open',
-                        color: colores.secundario,
-                        onPress: () => void alternarLeido(a),
-                      },
-                      {
-                        texto: 'Archivar',
-                        icono: 'archive',
-                        color: colores.oscuro,
-                        onPress: () => void archivar(a),
-                      },
-                    ]}
-                  >
-                    <Pulsa
-                      onPress={() => void abrir(a)}
-                      onLongPress={() => menu(a)}
-                      accessibilityLabel={`${a.leido_en ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`}
-                      accessibilityHint="Mantén presionado para más opciones"
-                      style={[estilos.fila, !a.leido_en && estilos.sinLeer]}
+            <Rejilla gap={espacios.s}>
+              {g.items.map((a, i) => {
+                const t = TIPOS_AVISO[a.tipo as TipoAviso] ?? TIPOS_AVISO.reglas;
+                const [fondo, color] = TONOS[t.tono];
+                return (
+                  <Aparece key={a.id} indice={gi * 2 + i}>
+                    <DeslizarFila
+                      acciones={[
+                        {
+                          texto: a.leido_en ? 'No leído' : 'Leído',
+                          icono: a.leido_en ? 'mail-unread' : 'mail-open',
+                          color: colores.secundario,
+                          onPress: () => void alternarLeido(a),
+                        },
+                        {
+                          texto: 'Archivar',
+                          icono: 'archive',
+                          color: colores.oscuro,
+                          onPress: () => void archivar(a),
+                        },
+                      ]}
                     >
-                      <View style={[estilos.icono, { backgroundColor: fondo }]}>
-                        <Ionicons
-                          name={t.icono as keyof typeof Ionicons.glyphMap}
-                          size={22}
-                          color={color}
-                        />
-                      </View>
-                      <View style={{ flex: 1, gap: 2 }}>
-                        <Text
-                          style={[estilos.titulo, a.leido_en && { fontFamily: fuentes.negrita }]}
-                          numberOfLines={2}
-                        >
-                          {a.titulo}
-                        </Text>
-                        <Text style={estilos.mensaje} numberOfLines={3}>
-                          {a.mensaje}
-                        </Text>
-                        <Text style={estilos.hora}>{cuando(a.creado_en.slice(0, 10), hoy)}</Text>
-                      </View>
-                      {!a.leido_en ? (
-                        <View style={estilos.punto} accessibilityElementsHidden />
-                      ) : null}
                       <Pulsa
-                        onPress={() => menu(a)}
-                        accessibilityLabel={`Opciones de ${a.titulo}`}
-                        hitSlop={10}
-                        style={estilos.mas}
+                        onPress={() => void abrir(a)}
+                        onLongPress={() => menu(a)}
+                        accessibilityLabel={`${a.leido_en ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`}
+                        accessibilityHint="Mantén presionado para más opciones"
+                        style={[estilos.fila, !a.leido_en && estilos.sinLeer]}
                       >
-                        <Ionicons name="ellipsis-vertical" size={18} color={neutros.gris} />
+                        <View style={[estilos.icono, { backgroundColor: fondo }]}>
+                          <Ionicons
+                            name={t.icono as keyof typeof Ionicons.glyphMap}
+                            size={22}
+                            color={color}
+                          />
+                        </View>
+                        <View style={{ flex: 1, gap: 2 }}>
+                          <Text
+                            style={[estilos.titulo, a.leido_en && { fontFamily: fuentes.negrita }]}
+                            numberOfLines={2}
+                          >
+                            {a.titulo}
+                          </Text>
+                          <Text style={estilos.mensaje} numberOfLines={3}>
+                            {a.mensaje}
+                          </Text>
+                          <Text style={estilos.hora}>{cuando(a.creado_en.slice(0, 10), hoy)}</Text>
+                        </View>
+                        {!a.leido_en ? (
+                          <View style={estilos.punto} accessibilityElementsHidden />
+                        ) : null}
+                        <Pulsa
+                          onPress={() => menu(a)}
+                          accessibilityLabel={`Opciones de ${a.titulo}`}
+                          hitSlop={10}
+                          style={estilos.mas}
+                        >
+                          <Ionicons name="ellipsis-vertical" size={18} color={neutros.gris} />
+                        </Pulsa>
                       </Pulsa>
-                    </Pulsa>
-                  </DeslizarFila>
-                </Aparece>
-              );
-            })}
+                    </DeslizarFila>
+                  </Aparece>
+                );
+              })}
+            </Rejilla>
           </View>
         ))
       )}

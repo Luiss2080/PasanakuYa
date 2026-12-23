@@ -20,6 +20,7 @@ import {
   Insignia,
   Pantalla,
   Pulsa,
+  Rejilla,
   useDialogos,
 } from '../src/components/ui';
 import { useCarga, volver } from '../src/components/useCarga';
@@ -292,47 +293,49 @@ export default function Reclamos() {
           onAccion={nuevo}
         />
       ) : (
-        lista.map((r, i) => {
-          const e = ESTADOS_RECLAMO[r.estado];
-          return (
-            <Aparece key={r.id} indice={i + 1}>
-              <Pulsa
-                onPress={() => menu(r)}
-                accessibilityLabel={`${textoTema(r.tema)}, ${r.grupo}, ${e.texto}`}
-                style={estilos.tarjeta}
-              >
-                <View style={estilos.cabeza}>
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={estilos.titulo}>{textoTema(r.tema)}</Text>
-                    <Text style={estilos.gris}>
-                      {organizador ? `${r.autor} · ` : ''}
-                      {r.grupo} · {cuando(r.creado_en.slice(0, 10), hoy)}
-                    </Text>
+        <Rejilla>
+          {lista.map((r, i) => {
+            const e = ESTADOS_RECLAMO[r.estado];
+            return (
+              <Aparece key={r.id} indice={i + 1}>
+                <Pulsa
+                  onPress={() => menu(r)}
+                  accessibilityLabel={`${textoTema(r.tema)}, ${r.grupo}, ${e.texto}`}
+                  style={estilos.tarjeta}
+                >
+                  <View style={estilos.cabeza}>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={estilos.titulo}>{textoTema(r.tema)}</Text>
+                      <Text style={estilos.gris}>
+                        {organizador ? `${r.autor} · ` : ''}
+                        {r.grupo} · {cuando(r.creado_en.slice(0, 10), hoy)}
+                      </Text>
+                    </View>
+                    <Insignia
+                      texto={e.texto}
+                      tono={e.tono}
+                      icono={e.icono as keyof typeof Ionicons.glyphMap}
+                    />
                   </View>
-                  <Insignia
-                    texto={e.texto}
-                    tono={e.tono}
-                    icono={e.icono as keyof typeof Ionicons.glyphMap}
-                  />
-                </View>
-                <Text style={estilos.detalle}>{r.detalle}</Text>
-                <Seguimiento estado={r.estado} />
-                {r.respuesta ? (
-                  <View style={estilos.respuesta}>
-                    <Ionicons name="chatbubble-ellipses" size={16} color={colores.secundario} />
-                    <Text style={estilos.respuestaTexto}>
-                      <Text style={{ fontFamily: fuentes.extra }}>Respuesta: </Text>
-                      {r.respuesta}
-                    </Text>
-                  </View>
-                ) : null}
-                {organizador && r.estado !== 'resuelto' ? (
-                  <Text style={estilos.accion}>Toca para atenderlo →</Text>
-                ) : null}
-              </Pulsa>
-            </Aparece>
-          );
-        })
+                  <Text style={estilos.detalle}>{r.detalle}</Text>
+                  <Seguimiento estado={r.estado} />
+                  {r.respuesta ? (
+                    <View style={estilos.respuesta}>
+                      <Ionicons name="chatbubble-ellipses" size={16} color={colores.secundario} />
+                      <Text style={estilos.respuestaTexto}>
+                        <Text style={{ fontFamily: fuentes.extra }}>Respuesta: </Text>
+                        {r.respuesta}
+                      </Text>
+                    </View>
+                  ) : null}
+                  {organizador && r.estado !== 'resuelto' ? (
+                    <Text style={estilos.accion}>Toca para atenderlo →</Text>
+                  ) : null}
+                </Pulsa>
+              </Aparece>
+            );
+          })}
+        </Rejilla>
       )}
 
       <HojaApp

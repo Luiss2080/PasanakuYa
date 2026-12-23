@@ -2,7 +2,7 @@ import Constants from 'expo-constants';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { AvatarUsuario } from '../src/components/AvatarUsuario';
@@ -14,7 +14,7 @@ import { OPCIONES_TEXTO } from '../src/lib/preferencias';
 import { usePreferencias } from '../src/preferencias';
 import { colores } from '../src/theme';
 import { CLAVE_MIN } from '../src/lib/roles';
-import { espacios, fuentes, neutros, radios } from '../src/ui/tokens';
+import { espacios, neutros } from '../src/ui/tokens';
 
 /** Ajustes: perfil, contraseña, respaldo (organizador), acerca de y cerrar sesión. */
 export default function Ajustes() {
@@ -83,17 +83,17 @@ export default function Ajustes() {
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Ajustes" subtitulo="Tu cuenta y tus datos" />} barra="ajustes">
       <Aparece>
-        <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-          <View style={estilos.perfil}>
+        <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+          <View className="flex-row items-center gap-[16px]">
             <Pulsa onPress={() => setHojaAvatar(leerAvatar(usuario?.avatar) ?? { icono: 'person', color: COLORES_AVATAR[0] })} accessibilityLabel="Cambiar avatar">
               <AvatarUsuario nombre={usuario?.nombre ?? '?'} avatar={usuario?.avatar} tamano={72} borde={false} />
-              <View style={estilos.lapiz}>
+              <View className="absolute -right-[2px] -bottom-[2px] w-[26px] h-[26px] rounded-[13px] bg-marca border-[2px] border-white items-center justify-center">
                 <Ionicons name="pencil" size={13} color={colores.blanco} />
               </View>
             </Pulsa>
-            <View style={{ flex: 1, gap: 4 }}>
-              <Text style={estilos.nombre}>{usuario?.nombre}</Text>
-              <Text style={estilos.gris}>
+            <View className="flex-1 gap-[4px]">
+              <Text className="text-[18px] font-extra text-tinta">{usuario?.nombre}</Text>
+              <Text className="text-gris text-[13.5px] leading-[19px]">
                 @{usuario?.usuario}
                 {usuario?.telefono ? ` · ${usuario.telefono}` : ''}
               </Text>
@@ -114,7 +114,7 @@ export default function Ajustes() {
         </Hoja>
       </Aparece>
 
-      <Aparece indice={1} style={{ gap: espacios.m }}>
+      <Aparece indice={1} className="gap-[12px]">
         <TituloSeccion titulo="Tu actividad" />
         <Hoja relleno={espacios.m}>
           <OpcionHoja icono="notifications" texto="Avisos" detalle={sinLeer ? `${sinLeer} sin leer` : 'Todo leído'} onPress={() => router.push('/notificaciones')} derecha={sinLeer ? <Insignia texto={String(sinLeer)} tono="peligro" /> : undefined} />
@@ -133,7 +133,7 @@ export default function Ajustes() {
         </Hoja>
       </Aparece>
 
-      <Aparece indice={2} style={{ gap: espacios.m }}>
+      <Aparece indice={2} className="gap-[12px]">
         <TituloSeccion titulo="Preferencias y seguridad" />
         <Hoja relleno={espacios.m}>
           <OpcionHoja
@@ -149,7 +149,7 @@ export default function Ajustes() {
         </Hoja>
       </Aparece>
 
-      <Aparece indice={3} style={{ gap: espacios.m }}>
+      <Aparece indice={3} className="gap-[12px]">
         <TituloSeccion titulo="Ayuda" />
         <Hoja relleno={espacios.m}>
           <OpcionHoja icono="help-buoy" texto="Centro de ayuda" detalle="Preguntas frecuentes" onPress={() => router.push('/ayuda')} />
@@ -158,25 +158,25 @@ export default function Ajustes() {
           <Separador />
           <OpcionHoja icono="document-text" texto="Términos y privacidad" detalle={`Acerca de · versión ${Constants.expoConfig?.version ?? ''}`} onPress={() => router.push('/legal')} />
         </Hoja>
-        <Text style={estilos.pie}>PasanakuYa {Constants.expoConfig?.version ?? ''} · Funciona sin internet. Los datos se guardan solo en este teléfono.</Text>
+        <Text className="text-center text-[12.5px] text-gris leading-[18px] px-[16px]">PasanakuYa {Constants.expoConfig?.version ?? ''} · Funciona sin internet. Los datos se guardan solo en este teléfono.</Text>
       </Aparece>
 
       <HojaApp visible={!!hojaAvatar} titulo="Tu avatar" subtitulo="Elige un ícono y un color" onCerrar={() => setHojaAvatar(null)}>
         {hojaAvatar ? (
-          <View style={{ gap: espacios.l, paddingTop: espacios.m }}>
-            <View style={{ alignItems: 'center' }}>
+          <View className="gap-[16px] pt-[12px]">
+            <View className="items-center">
               <AvatarUsuario nombre={usuario?.nombre ?? '?'} avatar={guardarAvatarTexto(hojaAvatar)} tamano={84} borde={false} />
             </View>
-            <View style={estilos.rejilla} accessibilityRole="radiogroup" accessibilityLabel="Ícono">
+            <View className="flex-row flex-wrap gap-[8px] justify-center" accessibilityRole="radiogroup" accessibilityLabel="Ícono">
               {ICONOS_AVATAR.map((i) => (
-                <Pulsa key={i} onPress={() => setHojaAvatar({ ...hojaAvatar, icono: i })} accessibilityRole="radio" accessibilityLabel={`Ícono ${i}`} accessibilityState={{ selected: hojaAvatar.icono === i }} style={[estilos.opcionIcono, hojaAvatar.icono === i && { borderColor: hojaAvatar.color, backgroundColor: colores.crema }]}>
+                <Pulsa key={i} onPress={() => setHojaAvatar({ ...hojaAvatar, icono: i })} accessibilityRole="radio" accessibilityLabel={`Ícono ${i}`} accessibilityState={{ selected: hojaAvatar.icono === i }} className="w-[52px] h-[52px] rounded-icono border-[2px] border-linea items-center justify-center" style={hojaAvatar.icono === i && { borderColor: hojaAvatar.color, backgroundColor: colores.crema }}>
                   <Ionicons name={i} size={24} color={hojaAvatar.icono === i ? hojaAvatar.color : neutros.gris} />
                 </Pulsa>
               ))}
             </View>
-            <View style={estilos.rejilla} accessibilityRole="radiogroup" accessibilityLabel="Color">
+            <View className="flex-row flex-wrap gap-[8px] justify-center" accessibilityRole="radiogroup" accessibilityLabel="Color">
               {COLORES_AVATAR.map((c) => (
-                <Pulsa key={c} onPress={() => setHojaAvatar({ ...hojaAvatar, color: c })} accessibilityRole="radio" accessibilityLabel={`Color ${c}`} accessibilityState={{ selected: hojaAvatar.color === c }} style={[estilos.color, { backgroundColor: c }, hojaAvatar.color === c && estilos.colorElegido]}>
+                <Pulsa key={c} onPress={() => setHojaAvatar({ ...hojaAvatar, color: c })} accessibilityRole="radio" accessibilityLabel={`Color ${c}`} accessibilityState={{ selected: hojaAvatar.color === c }} className={`w-[40px] h-[40px] rounded-[20px] items-center justify-center ${hojaAvatar.color === c ? 'shadow-[0_0_4px_rgba(0,0,0,0.3)] border-[3px] border-white' : ''}`} style={{ backgroundColor: c }}>
                   {hojaAvatar.color === c ? <Ionicons name="checkmark" size={18} color={colores.blanco} /> : null}
                 </Pulsa>
               ))}
@@ -189,7 +189,7 @@ export default function Ajustes() {
 
       <HojaApp visible={!!perfil} titulo="Mis datos" subtitulo="Se usan en los comprobantes" onCerrar={() => setPerfil(null)}>
         {perfil ? (
-          <View style={{ gap: espacios.l, paddingTop: espacios.m }}>
+          <View className="gap-[16px] pt-[12px]">
             <Campo etiqueta="Nombre completo" icono="person" value={perfil.nombre} onChangeText={(t) => setPerfil({ ...perfil, nombre: t })} error={erroresPerfil.nombre} maxLength={60} />
             <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" keyboardType="phone-pad" value={perfil.telefono} onChangeText={(t) => setPerfil({ ...perfil, telefono: t })} error={erroresPerfil.telefono} />
             <BotonDegradado texto="Guardar" icono="checkmark" onPress={guardarDatos} cargando={guardandoPerfil} />
@@ -198,7 +198,7 @@ export default function Ajustes() {
       </HojaApp>
 
       <HojaApp visible={hojaClave} titulo="Cambiar contraseña" subtitulo={`Mínimo ${CLAVE_MIN} caracteres`} onCerrar={() => setHojaClave(false)}>
-        <View style={{ gap: espacios.l, paddingTop: espacios.m }}>
+        <View className="gap-[16px] pt-[12px]">
           <Campo etiqueta="Contraseña actual" icono="lock-closed" placeholder="Tu contraseña" value={actual} onChangeText={setActual} error={erroresClave.actual} secreto />
           <Campo etiqueta="Contraseña nueva" icono="key" placeholder="Nueva contraseña" value={nueva} onChangeText={setNueva} error={erroresClave.nueva} secreto />
           <Campo etiqueta="Repite la contraseña nueva" icono="key" placeholder="Repetir" value={repetir} onChangeText={setRepetir} error={erroresClave.repetir} secreto />
@@ -208,15 +208,3 @@ export default function Ajustes() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  perfil: { flexDirection: 'row', alignItems: 'center', gap: espacios.l },
-  nombre: { fontSize: 18, fontFamily: fuentes.extra, color: neutros.tinta },
-  gris: { color: neutros.gris, fontSize: 13.5, lineHeight: 19 },
-  lapiz: { position: 'absolute', right: -2, bottom: -2, width: 26, height: 26, borderRadius: 13, backgroundColor: colores.secundario, borderWidth: 2, borderColor: neutros.blanco, alignItems: 'center', justifyContent: 'center' },
-  pie: { textAlign: 'center', fontSize: 12.5, color: neutros.gris, lineHeight: 18, paddingHorizontal: espacios.l },
-  rejilla: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s, justifyContent: 'center' },
-  opcionIcono: { width: 52, height: 52, borderRadius: radios.icono, borderWidth: 2, borderColor: neutros.linea, alignItems: 'center', justifyContent: 'center' },
-  color: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  colorElegido: { borderWidth: 3, borderColor: neutros.blanco, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 4, elevation: 3 },
-});

@@ -1,10 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
-import { Animated, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Platform, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colores } from '../../theme';
-import { espacios, fuentes, radios } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { useReducirMovimiento } from './movimiento';
 
@@ -30,13 +29,13 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
 
   if (!datos) return null;
   return (
-    <View pointerEvents="box-none" style={[estilos.capa, { bottom: bottom + 112 }]}>
+    <View pointerEvents="box-none" className="absolute left-[16px] right-[16px] items-center z-[50]" style={{ bottom: bottom + 112 }}>
       <Animated.View
         accessibilityLiveRegion="polite"
-        style={[estilos.toast, { opacity: anim, transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }, { scale: anim.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1] }) }] }]}
+        className="shadow-[0_6px_14px_rgba(0,0,0,0.25)] flex-row items-center gap-[12px] max-w-[520px] w-full bg-oscuro rounded-boton py-[14px] px-[16px]" style={{ opacity: anim, transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [40, 0] }) }, { scale: anim.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1] }) }] }}
       >
         <Ionicons name={datos.icono ?? 'checkmark-circle'} size={22} color={colores.claro} />
-        <Text style={estilos.texto} numberOfLines={2}>
+        <Text className="flex-1 text-white text-[14.5px] font-negrita" numberOfLines={2}>
           {datos.texto}
         </Text>
         {datos.accion && datos.onAccion ? (
@@ -48,35 +47,12 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
               onCerrar();
             }}
             hitSlop={8}
-            style={estilos.boton}
+            className="px-[10px] py-[6px] rounded-pildora bg-[rgba(221,214,254,0.16)]"
           >
-            <Text style={estilos.accion}>{datos.accion}</Text>
+            <Text className="text-claro text-[14px] font-extra">{datos.accion}</Text>
           </Pressable>
         ) : null}
       </Animated.View>
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  capa: { position: 'absolute', left: espacios.l, right: espacios.l, alignItems: 'center', zIndex: 50 },
-  toast: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espacios.m,
-    maxWidth: 520,
-    width: '100%',
-    backgroundColor: colores.oscuro,
-    borderRadius: radios.boton,
-    paddingVertical: 14,
-    paddingHorizontal: espacios.l,
-    shadowColor: '#000',
-    shadowOpacity: 0.25,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 6 },
-    elevation: 14,
-  },
-  texto: { flex: 1, color: colores.blanco, fontSize: 14.5, fontFamily: fuentes.negrita },
-  boton: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: radios.pildora, backgroundColor: 'rgba(221,214,254,0.16)' },
-  accion: { color: colores.claro, fontSize: 14, fontFamily: fuentes.extra },
-});

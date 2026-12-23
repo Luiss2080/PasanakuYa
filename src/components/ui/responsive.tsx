@@ -1,5 +1,5 @@
 import { Children, type ReactNode } from 'react';
-import { StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
+import { useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { espacios } from '../../ui/tokens';
 
@@ -34,22 +34,17 @@ export function Rejilla({ children, maximo = 2, gap = espacios.m, style }: Props
   return (
     <View style={[{ gap }, style]}>
       {filas.map((fila, fi) => (
-        <View key={fi} style={[estilos.fila, { gap }]}>
+        <View key={fi} className="flex-row items-stretch" style={{ gap }}>
           {fila.map((it, ci) => (
-            <View key={ci} style={estilos.celda}>
+            <View key={ci} className="flex-1 min-w-[0px]">
               {it}
             </View>
           ))}
           {Array.from({ length: n - fila.length }, (_, k) => (
-            <View key={`v${k}`} style={estilos.celda} />
+            <View key={`v${k}`} className="flex-1 min-w-[0px]" />
           ))}
         </View>
       ))}
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'stretch' },
-  celda: { flex: 1, minWidth: 0 },
-});

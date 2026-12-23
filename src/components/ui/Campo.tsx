@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View, type TextInputProps } from 'react-native';
+import { Pressable, View, type TextInputProps } from 'react-native';
 
 import { colores } from '../../theme';
-import { fuentes, neutros, radios } from '../../ui/tokens';
+import { neutros } from '../../ui/tokens';
 import { Text, TextInput } from '../Texto';
 
 type Props = Omit<TextInputProps, 'style'> & {
@@ -26,10 +26,13 @@ export function Campo({ etiqueta, icono, error, secreto, ayuda, sufijo, ...resto
   const varias = !!resto.multiline;
 
   return (
-    <View style={estilos.bloque}>
-      <Text style={estilos.etiqueta}>{etiqueta}</Text>
-      <View style={[estilos.caja, varias && estilos.cajaVarias, { borderColor: borde }, enfocado && estilos.cajaEnfocada]}>
-        <View style={estilos.circulo}>
+    <View className="gap-[6px]">
+      <Text className="text-[13px] font-negrita text-tinta ml-[4px]">{etiqueta}</Text>
+      <View
+        className={`flex-row border-[1.5px] pl-[6px] pr-[14px] ${varias ? 'min-h-[110px] items-start rounded-boton py-[8px]' : 'h-[54px] items-center rounded-pildora'} ${enfocado ? 'bg-white' : 'bg-fondo-claro'}`}
+        style={{ borderColor: borde }}
+      >
+        <View className="w-[40px] h-[40px] rounded-[20px] bg-crema items-center justify-center">
           <Ionicons name={icono} size={18} color={colores.secundario} />
         </View>
         <TextInput
@@ -47,55 +50,30 @@ export function Campo({ etiqueta, icono, error, secreto, ayuda, sufijo, ...resto
             setEnfocado(false);
             resto.onBlur?.(e);
           }}
-          style={[estilos.entrada, varias && estilos.entradaVarias]}
+          className={`flex-1 text-[15px] text-tinta ml-[10px] min-w-0 ${varias ? 'min-h-[90px] pt-[10px] pb-0' : 'py-0'}`}
+          style={varias ? { textAlignVertical: 'top' } : null}
         />
-        {sufijo ? <Text style={estilos.sufijo}>{sufijo}</Text> : null}
+        {sufijo ? <Text className="text-[14px] font-extra text-gris ml-[6px]">{sufijo}</Text> : null}
         {secreto ? (
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
             onPress={() => setVisible((v) => !v)}
             hitSlop={10}
-            style={estilos.ojo}
+            className="p-[4px]"
           >
             <Ionicons name={visible ? 'eye-off-outline' : 'eye-outline'} size={20} color={neutros.gris} />
           </Pressable>
         ) : null}
       </View>
       {error ? (
-        <View style={estilos.errorFila} accessibilityLiveRegion="polite">
+        <View className="flex-row items-center gap-[4px] ml-[12px]" accessibilityLiveRegion="polite">
           <Ionicons name="alert-circle" size={14} color={colores.peligro} />
-          <Text style={estilos.error}>{error}</Text>
+          <Text className="text-peligro text-[12.5px] font-negrita flex-1">{error}</Text>
         </View>
       ) : ayuda ? (
-        <Text style={estilos.ayuda}>{ayuda}</Text>
+        <Text className="text-gris text-[12.5px] ml-[12px]">{ayuda}</Text>
       ) : null}
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  bloque: { gap: 6 },
-  etiqueta: { fontSize: 13, fontFamily: fuentes.negrita, color: neutros.tinta, marginLeft: 4 },
-  caja: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: neutros.fondoClaro,
-    borderRadius: radios.pildora,
-    borderWidth: 1.5,
-    paddingLeft: 6,
-    paddingRight: 14,
-    height: 54,
-  },
-  cajaEnfocada: { backgroundColor: neutros.blanco },
-  // Texto largo: la caja crece y deja de ser una píldora.
-  cajaVarias: { height: undefined, minHeight: 110, alignItems: 'flex-start', borderRadius: radios.boton, paddingVertical: 8 },
-  circulo: { width: 40, height: 40, borderRadius: 20, backgroundColor: colores.crema, alignItems: 'center', justifyContent: 'center' },
-  entrada: { flex: 1, fontSize: 15, color: neutros.tinta, marginLeft: 10, paddingVertical: 0, minWidth: 0 },
-  entradaVarias: { minHeight: 90, textAlignVertical: 'top', paddingTop: 10 },
-  sufijo: { fontSize: 14, fontFamily: fuentes.extra, color: neutros.gris, marginLeft: 6 },
-  ojo: { padding: 4 },
-  errorFila: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 12 },
-  error: { color: colores.peligro, fontSize: 12.5, fontFamily: fuentes.negrita, flex: 1 },
-  ayuda: { color: neutros.gris, fontSize: 12.5, marginLeft: 12 },
-});

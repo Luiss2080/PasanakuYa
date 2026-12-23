@@ -199,7 +199,7 @@ export default function Notificaciones() {
                         onLongPress={() => menu(a)}
                         accessibilityLabel={`${a.leido_en ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`}
                         accessibilityHint="Mantén presionado para más opciones"
-                        className={`flex-row items-start gap-[12px] bg-white rounded-tarjeta p-[16px] shadow-hoja ${!a.leido_en ? 'border-[1.5px] border-claro' : ''}`}
+                        className={`flex-row items-start gap-[12px] bg-white rounded-tarjeta p-[16px] pr-[36px] shadow-hoja ${!a.leido_en ? 'border-[1.5px] border-claro' : ''}`}
                       >
                         <View className="w-[46px] h-[46px] rounded-[15px] items-center justify-center" style={{ backgroundColor: fondo }}>
                           <Ionicons

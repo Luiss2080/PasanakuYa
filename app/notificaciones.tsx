@@ -299,6 +299,6 @@ const estilos = StyleSheet.create({
     backgroundColor: colores.primario,
     marginTop: 6,
   },
-  mas: { position: 'absolute', top: 14, right: 10, padding: 4 },
+  mas: { position: 'absolute', bottom: 12, right: 10, padding: 4 },
   ayuda: { textAlign: 'center', fontSize: 12.5, color: neutros.gris },
 });

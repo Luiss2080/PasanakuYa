@@ -13,7 +13,7 @@ import { formatearMonto, hoyISO } from '../../src/lib/format';
 import { ESTADOS_GRUPO, necesitaAceptar, textoFrecuencia, textoRecordatorio, textoResumen } from '../../src/lib/pasanaku';
 import { colores } from '../../src/theme';
 import { categoria, imagenes } from '../../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 /** Detalle del pasanaku: pozo, avance, ronda en curso, accesos, deudores y próximas rondas. */
 export default function DetallePasanaku() {
@@ -96,32 +96,32 @@ export default function DetallePasanaku() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-              <View style={estilos.fila}>
+            <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+              <View className="flex-row items-center gap-[12px]">
                 <ImagenCategoria valor={g.categoria} tamano={56} />
-                <View style={{ flex: 1 }}>
-                  <View style={estilos.etiquetaFila}>
-                    <Text style={estilos.etiqueta}>Pozo por ronda</Text>
+                <View className="flex-1">
+                  <View className="flex-row items-center justify-between gap-[8px]">
+                    <Text className="text-[13px] text-gris">Pozo por ronda</Text>
                     <Insignia texto={ESTADOS_GRUPO[r.estado].texto} tono={ESTADOS_GRUPO[r.estado].tono} />
                   </View>
-                  <Text style={estilos.pozo} adjustsFontSizeToFit numberOfLines={1}>
+                  <Text className="text-[34px] font-extra text-marca -tracking-[0.5px]" adjustsFontSizeToFit numberOfLines={1}>
                     {formatearMonto(r.pozo)}
                   </Text>
                 </View>
               </View>
-              {g.descripcion ? <Text style={estilos.descripcion}>{g.descripcion}</Text> : null}
+              {g.descripcion ? <Text className="text-[14px] text-tinta leading-[20px]">{g.descripcion}</Text> : null}
               <Progreso valor={r.progreso} />
-              <Text style={estilos.etiqueta}>
+              <Text className="text-[13px] text-gris">
                 {r.rondas ? `${r.entregadas} de ${r.rondas} rondas entregadas · ${r.cupos} cupos` : `${r.cupos} cupos · calendario sin generar`}
               </Text>
-              <View style={estilos.chips}>
+              <View className="flex-row gap-[8px]">
                 <DatoChip icono="wallet" etiqueta="Recaudado" valor={formatearMonto(r.recaudadoTotal)} />
                 <DatoChip icono="alert-circle" etiqueta="Atrasado" valor={formatearMonto(r.deudaVencida)} tono={r.deudaVencida > 0 ? 'peligro' : 'exito'} />
               </View>
             </Hoja>
           </Aparece>
 
-          <Aparece indice={1} style={estilos.accesos}>
+          <Aparece indice={1} className="flex-row gap-[12px]">
             <AccesoRapido icono="people" titulo="Personas" detalle={`${datos.participantes.length} en el grupo`} onPress={() => router.push(`/participantes/${grupoId}`)} />
             <AccesoRapido icono="calendar" titulo="Turnos" detalle={r.rondas ? `${r.rondas} rondas` : 'Generar'} onPress={() => router.push(`/calendario/${grupoId}`)} />
             <AccesoRapido icono="document-text" titulo="Reglas" detalle={datos.regla ? (datos.faltanAceptar ? `${datos.faltanAceptar} sin aceptar` : `v${datos.regla.version} aceptada`) : 'Sin reglas'} onPress={() => router.push(`/reglas/${grupoId}`)} />
@@ -141,25 +141,25 @@ export default function DetallePasanaku() {
           ) : null}
 
           {actual && rondaEnCurso ? (
-            <Aparece indice={2} style={{ gap: espacios.m }}>
+            <Aparece indice={2} className="gap-[12px]">
               <TituloSeccion titulo={`Ronda ${actual.numero} en curso`} subtitulo={`${fechaMedia(actual.fecha)} · ${cuando(actual.fecha, hoy)}`} />
-              <Hoja relleno={espacios.l} style={{ gap: espacios.m }}>
-                <View style={estilos.fila}>
+              <Hoja relleno={espacios.l} className="gap-[12px]">
+                <View className="flex-row items-center gap-[12px]">
                   <Avatar nombre={nombre(actual.beneficiarioId)} tamano={52} resaltado />
-                  <View style={{ flex: 1 }}>
-                    <Text style={estilos.etiqueta}>Recibe el pozo</Text>
-                    <Text style={estilos.beneficiario} numberOfLines={1}>
+                  <View className="flex-1">
+                    <Text className="text-[13px] text-gris">Recibe el pozo</Text>
+                    <Text className="text-[19px] font-extra text-tinta" numberOfLines={1}>
                       {nombre(actual.beneficiarioId)}
                     </Text>
                   </View>
                   <Image source={imagenes.ilustraciones.pozo} style={estilos.pozoImagen} resizeMode="contain" accessibilityIgnoresInvertColors />
                 </View>
                 <Progreso valor={r.pozo ? r.recaudadoActual / r.pozo : 0} />
-                <View style={estilos.filaEntre}>
-                  <Text style={estilos.etiqueta}>
+                <View className="flex-row items-center justify-between gap-[8px]">
+                  <Text className="text-[13px] text-gris">
                     Pagaron {r.pagaronActual} de {datos.participantes.length}
                   </Text>
-                  <Text style={estilos.montoRonda}>
+                  <Text className="text-[14px] font-extra text-marca">
                     {formatearMonto(r.recaudadoActual)} / {formatearMonto(r.pozo)}
                   </Text>
                 </View>
@@ -169,7 +169,7 @@ export default function DetallePasanaku() {
           ) : null}
 
           {datos.deudas.length ? (
-            <Aparece indice={3} style={{ gap: espacios.m }}>
+            <Aparece indice={3} className="gap-[12px]">
               <TituloSeccion titulo="Con aportes atrasados" subtitulo="Rondas vencidas sin pagar" />
               <Hoja relleno={espacios.m}>
                 {datos.deudas.map((d, i) => {
@@ -197,7 +197,7 @@ export default function DetallePasanaku() {
           ) : null}
 
           {r.rondas ? (
-            <Aparece indice={4} style={{ gap: espacios.m }}>
+            <Aparece indice={4} className="gap-[12px]">
               <TituloSeccion titulo="Rondas" subtitulo="Fecha límite y quién recibe" accion="Calendario" onAccion={() => router.push(`/calendario/${grupoId}`)} />
               <Hoja relleno={espacios.m}>
                 {datos.rondas.map((x, i) => {
@@ -220,7 +220,7 @@ export default function DetallePasanaku() {
             </Aparece>
           ) : null}
 
-          <Aparece indice={5} style={{ gap: espacios.m }}>
+          <Aparece indice={5} className="gap-[12px]">
             <BotonDegradado texto="Compartir resumen por WhatsApp" icono="logo-whatsapp" variante="contorno" onPress={compartirResumen} />
           </Aparece>
         </>
@@ -230,15 +230,5 @@ export default function DetallePasanaku() {
 }
 
 const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
-  filaEntre: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: espacios.s },
-  etiqueta: { fontSize: 13, color: neutros.gris },
-  etiquetaFila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: espacios.s },
-  pozo: { fontSize: 34, fontFamily: fuentes.extra, color: colores.secundario, letterSpacing: -0.5 },
-  descripcion: { fontSize: 14, color: neutros.tinta, lineHeight: 20 },
-  chips: { flexDirection: 'row', gap: espacios.s },
-  accesos: { flexDirection: 'row', gap: espacios.m },
-  beneficiario: { fontSize: 19, fontFamily: fuentes.extra, color: neutros.tinta },
   pozoImagen: { width: 84, height: 56 },
-  montoRonda: { fontSize: 14, fontFamily: fuentes.extra, color: colores.secundario },
 });

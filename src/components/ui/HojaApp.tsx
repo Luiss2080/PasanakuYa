@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Animated, Image, Modal, Platform, Pressable, ScrollView, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { Animated, Image, Modal, Platform, Pressable, ScrollView, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colores } from '../../theme';
@@ -96,7 +96,7 @@ export function HojaApp({ visible, titulo, subtitulo, opciones = [], onCerrar, c
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCerrar}>
       <View className="flex-1 justify-end bg-[rgba(15,23,42,0.45)]">
-        <Pressable style={StyleSheet.absoluteFill} onPress={onCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
+        <Pressable className="absolute inset-0" onPress={onCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
         <Animated.View className="max-h-[88%] w-full max-w-[640px] self-center bg-white rounded-tl-[24px] rounded-tr-[24px] px-[20px] pt-[12px]" style={{ paddingBottom: bottom + espacios.l, transform: [{ translateY: subida.interpolate({ inputRange: [0, 1], outputRange: [480, 0] }) }] }}>
           <View className="self-center w-[44px] h-[5px] rounded-[3px] bg-linea" />
           <Text accessibilityRole="header" className="text-[19px] font-extra text-tinta mt-[16px]">

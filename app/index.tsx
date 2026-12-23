@@ -1,33 +1,318 @@
-import { router, useFocusEffect } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useState } from 'react';
-import { Text } from 'react-native';
+import type { ReactNode } from 'react';
+import { Image, RefreshControl, StyleSheet, View } from 'react-native';
 
-import { Boton } from '../src/components/Formulario';
-import { Pantalla } from '../src/components/Pantalla';
-import { Tarjeta } from '../src/components/Tarjeta';
-import { config } from '../src/config';
-import { listar } from '../src/db/repositorio';
-import type { Fila } from '../src/lib/modelo';
+import { useSesion } from '../src/auth';
+import { Avatar, DatoChip, ImagenCategoria, Progreso, TarjetaPasanaku } from '../src/components/pasanaku';
+import { Text } from '../src/components/Texto';
+import { AccesoRapido, Aparece, Aviso, BotonRedondo, Cargando, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
+import { useCarga } from '../src/components/useCarga';
+import { listarCobros, listarGrupos, misPasanakus, resumenDe } from '../src/db/consultas';
+import { cuando, fechaMedia, saludo } from '../src/lib/fechas';
+import { formatearMonto, hoyISO } from '../src/lib/format';
+import { ESTADOS_APORTE, necesitaAceptar, redondear } from '../src/lib/pasanaku';
 import { colores } from '../src/theme';
+import { imagenes } from '../src/ui/imagenes';
+import { espacios, fuentes, neutros, radios, sombra } from '../src/ui/tokens';
 
 export default function Inicio() {
-  const db = useSQLiteContext();
-  const [filas, setFilas] = useState<Fila[]>([]);
+  const { usuario, salir, nombreRol } = useSesion();
+  const { confirmar } = useDialogos();
+  if (!usuario) return null;
 
-  useFocusEffect(
-    useCallback(() => {
-      listar(db).then(setFilas);
-    }, [db]),
+  async function confirmarSalida() {
+    if (await confirmar({ titulo: 'Cerrar sesión', mensaje: '¿Querés salir de PasanakuYa? Tus datos quedan guardados en el teléfono.', icono: 'log-out-outline', textoAceptar: 'Salir' })) void salir();
+  }
+
+  const encabezado = (contador?: number) => (
+    <EncabezadoApp
+      titulo={usuario.nombre.split(' ')[0]}
+      subtitulo={`${saludo()} · ${nombreRol}`}
+      solape={36}
+      altoMinimo={150}
+      izquierda={
+        <View style={estilos.avatar} accessibilityLabel={`Usuario ${usuario.nombre}`}>
+          <Text style={estilos.avatarTexto}>{usuario.nombre.trim().charAt(0).toUpperCase() || '?'}</Text>
+        </View>
+      }
+      acciones={
+        <>
+          {usuario.rol === 'organizador' ? <BotonRedondo icono="notifications-outline" etiqueta="Por cobrar" contador={contador} onPress={() => router.push('/cobros')} /> : null}
+          <BotonRedondo icono="log-out-outline" etiqueta="Cerrar sesión" onPress={confirmarSalida} />
+        </>
+      }
+    />
   );
 
+  return usuario.rol === 'organizador' ? <InicioOrganizador usuarioId={usuario.id} encabezado={encabezado} /> : <InicioParticipante usuarioId={usuario.id} encabezado={encabezado} />;
+}
+
+type PropsInicio = { usuarioId: number; encabezado: (contador?: number) => ReactNode };
+
+/** Inicio del organizador: lo que falta cobrar, accesos, próximas entregas y sus pasanakus. */
+function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
+  const db = useSQLiteContext();
+  const { datos, error, recargar, refrescar, refrescando } = useCarga(async () => {
+    const grupos = await listarGrupos(db, usuarioId);
+    const cobros = await listarCobros(db, usuarioId);
+    return { grupos: grupos.map((g) => ({ ...g, resumen: resumenDe(g) })), cobros };
+  });
+
+  const hoy = hoyISO();
+  const enCurso = datos?.grupos.filter((g) => g.resumen.estado === 'en_curso') ?? [];
+  const porCobrar = redondear(enCurso.reduce((s, g) => s + g.resumen.faltaActual, 0));
+  const atrasado = redondear(enCurso.reduce((s, g) => s + g.resumen.deudaVencida, 0));
+  const pendientes = datos ? datos.cobros.vencidos.length + datos.cobros.ronda.length : undefined;
+
   return (
-    <Pantalla>
-      <Boton titulo={`Registrar ${config.uno}`} onPress={() => router.push('/nuevo')} />
-      {filas.length === 0 && <Text style={{ color: colores.textoSuave }}>Todavía no hay registros.</Text>}
-      {filas.map((fila) => (
-        <Tarjeta key={fila.id} titulo={fila.titulo} detalle={fila.detalle} onPress={() => router.push(`/detalle/${fila.id}`)} />
-      ))}
+    <Pantalla
+      encabezado={encabezado(pendientes || undefined)}
+      solape={36}
+      barra="inicio"
+      refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
+    >
+      {error ? (
+        <Aviso titulo="No se pudo cargar" mensaje="Revisá el espacio del teléfono e intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" iconoAccion="refresh" onAccion={recargar} />
+      ) : !datos ? (
+        <Cargando filas={3} />
+      ) : datos.grupos.length === 0 ? (
+        <>
+          <Aparece>
+            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+              <Image source={imagenes.ilustraciones.bienvenida} style={estilos.bienvenida} resizeMode="contain" accessibilityIgnoresInvertColors />
+              <Text style={estilos.bienvenidaTitulo}>¡Te damos la bienvenida!</Text>
+              <Text style={estilos.bienvenidaTexto}>Organizá tu pasanaku sin cuaderno: quién pone, a quién le toca y quién debe, ronda tras ronda.</Text>
+              <Pasos />
+            </Hoja>
+          </Aparece>
+          <Aparece indice={1}>
+            <Aviso titulo="Todavía no tenés pasanakus" mensaje="Creá el primero con el monto, la frecuencia y la fecha de inicio." imagen={imagenes.vacios.pasanakus} accion="Crear pasanaku" iconoAccion="add-circle-outline" onAccion={() => router.push('/pasanaku-form')} />
+          </Aparece>
+        </>
+      ) : (
+        <>
+          <Aparece>
+            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+              <View style={estilos.resumenTop}>
+                <Image source={imagenes.logo} style={estilos.logo} accessibilityIgnoresInvertColors />
+                <View style={{ flex: 1 }}>
+                  <Text style={estilos.marca}>Por cobrar en las rondas en curso</Text>
+                  <Text style={estilos.marcaSub}>
+                    {enCurso.length} {enCurso.length === 1 ? 'pasanaku en curso' : 'pasanakus en curso'}
+                  </Text>
+                </View>
+              </View>
+              <Text style={estilos.grande} adjustsFontSizeToFit numberOfLines={1}>
+                {formatearMonto(porCobrar)}
+              </Text>
+              <View style={estilos.chips}>
+                <DatoChip icono="alert-circle" etiqueta="Atrasado" valor={formatearMonto(atrasado)} tono={atrasado > 0 ? 'peligro' : 'exito'} />
+                <DatoChip icono="people" etiqueta="Pendientes" valor={`${pendientes} ${pendientes === 1 ? 'aporte' : 'aportes'}`} />
+              </View>
+            </Hoja>
+          </Aparece>
+
+          <Aparece indice={1} style={estilos.accesos}>
+            <AccesoRapido icono="add-circle" titulo="Nuevo" detalle="pasanaku" onPress={() => router.push('/pasanaku-form')} />
+            <AccesoRapido icono="cash" titulo="Cobrar" detalle={`${pendientes} pendientes`} onPress={() => router.push('/cobros')} />
+            <AccesoRapido icono="ribbon" titulo="Puntualidad" detalle="por persona" onPress={() => router.push('/personas')} />
+          </Aparece>
+
+          {enCurso.length ? (
+            <Aparece indice={2} style={{ gap: espacios.m }}>
+              <TituloSeccion titulo="Próximas entregas" subtitulo="La ronda en curso de cada pasanaku" />
+              <Hoja relleno={espacios.m}>
+                {enCurso.map((g, i) => {
+                  const r = g.resumen;
+                  const actual = r.actual!;
+                  const benef = g.participantes.find((p) => p.id === actual.beneficiarioId);
+                  return (
+                    <View key={g.grupo.id}>
+                      {i > 0 ? <Separador /> : null}
+                      <Pulsa onPress={() => router.push(`/ronda/${actual.id}`)} accessibilityLabel={`${g.grupo.nombre}, ronda ${actual.numero}, recibe ${benef?.nombre ?? 'sin asignar'}`} style={estilos.entrega}>
+                        <Avatar nombre={benef?.nombre ?? '?'} />
+                        <View style={{ flex: 1, gap: 4 }}>
+                          <Text style={estilos.entregaTitulo} numberOfLines={1}>
+                            {benef?.nombre ?? 'Sin asignar'}
+                          </Text>
+                          <Text style={estilos.entregaDetalle} numberOfLines={1}>
+                            {g.grupo.nombre} · Ronda {actual.numero} · {fechaMedia(actual.fecha)} ({cuando(actual.fecha, hoy)})
+                          </Text>
+                          <Progreso valor={r.pozo ? r.recaudadoActual / r.pozo : 0} alto={7} />
+                        </View>
+                        <View style={{ alignItems: 'flex-end' }}>
+                          <Text style={estilos.entregaMonto}>{formatearMonto(r.recaudadoActual)}</Text>
+                          <Text style={estilos.entregaDetalle}>de {formatearMonto(r.pozo)}</Text>
+                        </View>
+                      </Pulsa>
+                    </View>
+                  );
+                })}
+              </Hoja>
+            </Aparece>
+          ) : null}
+
+          <Aparece indice={3} style={{ gap: espacios.m }}>
+            <TituloSeccion titulo="Tus pasanakus" accion="Ver todos" onAccion={() => router.push('/pasanakus')} />
+            {datos.grupos.slice(0, 3).map((g) => (
+              <TarjetaPasanaku
+                key={g.grupo.id}
+                nombre={g.grupo.nombre}
+                categoria={g.grupo.categoria}
+                monto={g.grupo.monto_aporte}
+                frecuencia={g.grupo.frecuencia}
+                participantes={g.participantes.length}
+                resumen={g.resumen}
+                onPress={() => router.push(`/pasanaku/${g.grupo.id}`)}
+              />
+            ))}
+          </Aparece>
+        </>
+      )}
     </Pantalla>
   );
 }
+
+function Pasos() {
+  const pasos: [keyof typeof Ionicons.glyphMap, string][] = [
+    ['add-circle', 'Creá el pasanaku con el monto y la frecuencia'],
+    ['people', 'Sumá a los participantes y sus cupos'],
+    ['shuffle', 'Sorteá los turnos y registrá cada aporte'],
+  ];
+  return (
+    <View style={{ gap: espacios.s }}>
+      {pasos.map(([icono, texto], i) => (
+        <View key={texto} style={estilos.paso}>
+          <View style={estilos.pasoNumero}>
+            <Text style={estilos.pasoNumeroTexto}>{i + 1}</Text>
+          </View>
+          <Ionicons name={icono} size={18} color={colores.secundario} />
+          <Text style={estilos.pasoTexto}>{texto}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Inicio del participante: lo que debe, su próximo turno y sus pasanakus. */
+function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
+  const db = useSQLiteContext();
+  const { datos, error, recargar, refrescar, refrescando } = useCarga(() => misPasanakus(db, usuarioId));
+  const hoy = hoyISO();
+  const debo = redondear((datos ?? []).reduce((s, m) => s + m.vista.debo, 0));
+  const proximo = (datos ?? [])
+    .flatMap((m) => m.vista.calendario.filter((c) => c.esYo && !c.entregada))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+  const reglasPendientes = (datos ?? []).filter((m) => necesitaAceptar(m.regla?.version ?? null, m.versionAceptada));
+
+  return (
+    <Pantalla encabezado={encabezado()} solape={36} barra="inicio" refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}>
+      {error ? (
+        <Aviso titulo="No se pudo cargar" mensaje="Intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
+      ) : !datos ? (
+        <Cargando filas={3} />
+      ) : datos.length === 0 ? (
+        <Aviso titulo="Todavía no estás en ningún pasanaku" mensaje="Cuando el organizador te sume y te dé acceso, vas a ver acá tu turno y tus aportes." imagen={imagenes.vacios.pasanakus} />
+      ) : (
+        <>
+          <Aparece>
+            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+              <View style={estilos.resumenTop}>
+                <Image source={imagenes.logo} style={estilos.logo} accessibilityIgnoresInvertColors />
+                <View style={{ flex: 1 }}>
+                  <Text style={estilos.marca}>{debo > 0 ? 'Tenés aportes vencidos' : 'Estás al día'}</Text>
+                  <Text style={estilos.marcaSub}>
+                    En {datos.length} {datos.length === 1 ? 'pasanaku' : 'pasanakus'}
+                  </Text>
+                </View>
+              </View>
+              <Text style={[estilos.grande, debo > 0 && { color: colores.peligro }]} adjustsFontSizeToFit numberOfLines={1}>
+                {debo > 0 ? formatearMonto(debo) : '¡Todo pagado!'}
+              </Text>
+              <View style={estilos.chips}>
+                <DatoChip icono="gift" etiqueta="Tu próximo pozo" valor={proximo ? fechaMedia(proximo.fecha) : 'Ya cobraste'} />
+                <DatoChip icono="albums" etiqueta="Pasanakus" valor={String(datos.length)} />
+              </View>
+            </Hoja>
+          </Aparece>
+
+          {reglasPendientes.length ? (
+            <Aparece indice={1}>
+              <Pulsa onPress={() => router.push(`/mi/${reglasPendientes[0].participanteId}`)} accessibilityLabel="Reglas nuevas para aceptar" style={estilos.alerta}>
+                <Ionicons name="document-text" size={22} color={colores.aviso} />
+                <View style={{ flex: 1 }}>
+                  <Text style={estilos.alertaTitulo}>Hay reglas nuevas para aceptar</Text>
+                  <Text style={estilos.alertaTexto}>{reglasPendientes.map((m) => m.datos.grupo.nombre).join(', ')}</Text>
+                </View>
+                <Ionicons name="chevron-forward" size={20} color={colores.aviso} />
+              </Pulsa>
+            </Aparece>
+          ) : null}
+
+          <Aparece indice={2} style={{ gap: espacios.m }}>
+            <TituloSeccion titulo="Mis pasanakus" subtitulo="Tocá uno para ver el calendario" />
+            {datos.map((m) => {
+              const actual = m.vista.calendario.find((c) => !c.entregada);
+              const estado = actual ? ESTADOS_APORTE[actual.miEstado] : null;
+              return (
+                <Pulsa key={m.participanteId} onPress={() => router.push(`/mi/${m.participanteId}`)} accessibilityLabel={m.datos.grupo.nombre} style={estilos.tarjeta}>
+                  <View style={estilos.resumenTop}>
+                    <ImagenCategoria valor={m.datos.grupo.categoria} />
+                    <View style={{ flex: 1 }}>
+                      <Text style={estilos.marca} numberOfLines={1}>
+                        {m.datos.grupo.nombre}
+                      </Text>
+                      <Text style={estilos.marcaSub} numberOfLines={1}>
+                        Organiza {m.organizador} · tu cuota {formatearMonto(m.vista.yo.cuota)}
+                      </Text>
+                    </View>
+                  </View>
+                  <View style={estilos.filaInsignias}>
+                    <Insignia texto={`Tu turno: ronda ${m.vista.misTurnos.join(' y ') || '—'}`} icono="gift" />
+                    {actual && estado ? <Insignia texto={`Ronda ${actual.numero}: ${estado.texto}`} tono={estado.tono} /> : <Insignia texto="Terminado" tono="exito" />}
+                    {m.vista.debo > 0 ? <Insignia texto={`Debés ${formatearMonto(m.vista.debo)}`} tono="peligro" icono="alert-circle" /> : null}
+                  </View>
+                  {actual ? (
+                    <Text style={estilos.marcaSub}>
+                      Ronda {actual.numero} · {fechaMedia(actual.fecha)} ({cuando(actual.fecha, hoy)}) · recibe {actual.esYo ? 'vos 🎉' : actual.beneficiario}
+                    </Text>
+                  ) : null}
+                </Pulsa>
+              );
+            })}
+          </Aparece>
+        </>
+      )}
+    </Pantalla>
+  );
+}
+
+const estilos = StyleSheet.create({
+  avatar: { width: 60, height: 60, borderRadius: 30, borderWidth: 2.5, borderColor: 'rgba(255,255,255,0.85)', backgroundColor: 'rgba(30,27,75,0.45)', alignItems: 'center', justifyContent: 'center' },
+  avatarTexto: { color: colores.blanco, fontSize: 26, fontFamily: fuentes.extra },
+  resumenTop: { flexDirection: 'row', alignItems: 'center', gap: espacios.m },
+  logo: { width: 56, height: 56, borderRadius: 16 },
+  marca: { fontSize: 17, fontFamily: fuentes.extra, color: neutros.tinta },
+  marcaSub: { fontSize: 13.5, color: neutros.gris },
+  grande: { fontSize: 40, fontFamily: fuentes.extra, color: neutros.tinta, letterSpacing: -1 },
+  chips: { flexDirection: 'row', gap: espacios.s },
+  accesos: { flexDirection: 'row', gap: espacios.m },
+  entrega: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, minHeight: 64 },
+  entregaTitulo: { fontSize: 15.5, fontFamily: fuentes.extra, color: neutros.tinta },
+  entregaDetalle: { fontSize: 12.5, color: neutros.gris },
+  entregaMonto: { fontSize: 15, fontFamily: fuentes.extra, color: colores.secundario },
+  bienvenida: { width: '100%', height: 190 },
+  bienvenidaTitulo: { fontSize: 22, fontFamily: fuentes.extra, color: neutros.tinta, textAlign: 'center' },
+  bienvenidaTexto: { fontSize: 14.5, color: neutros.gris, textAlign: 'center', lineHeight: 20 },
+  paso: { flexDirection: 'row', alignItems: 'center', gap: espacios.s, backgroundColor: neutros.fondoClaro, borderRadius: radios.pildora, paddingVertical: 8, paddingHorizontal: 10 },
+  pasoNumero: { width: 24, height: 24, borderRadius: 12, backgroundColor: colores.secundario, alignItems: 'center', justifyContent: 'center' },
+  pasoNumeroTexto: { color: colores.blanco, fontFamily: fuentes.extra, fontSize: 12.5 },
+  pasoTexto: { flex: 1, fontSize: 13.5, fontFamily: fuentes.negrita, color: neutros.tinta },
+  tarjeta: { backgroundColor: neutros.blanco, borderRadius: radios.tarjeta, padding: espacios.l, gap: espacios.m, ...sombra },
+  filaInsignias: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s },
+  alerta: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, backgroundColor: '#FFFBEB', borderColor: '#FDE68A', borderWidth: 1.5, borderRadius: radios.tarjeta, padding: espacios.l },
+  alertaTitulo: { fontSize: 15, fontFamily: fuentes.extra, color: '#92400E' },
+  alertaTexto: { fontSize: 13, color: '#B45309' },
+});

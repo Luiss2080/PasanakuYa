@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Avatar, DatoChip } from '../src/components/pasanaku';
@@ -14,7 +14,7 @@ import { formatearMonto } from '../src/lib/format';
 import { redondear, textoRecordatorio } from '../src/lib/pasanaku';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 type Vista = 'vencidos' | 'ronda';
 
@@ -55,8 +55,8 @@ export default function Cobros() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
-              <View style={estilos.chips}>
+            <Hoja relleno={espacios.xl} curva className="gap-[12px]">
+              <View className="flex-row gap-[8px]">
                 <DatoChip icono="alert-circle" etiqueta="Atrasado" valor={formatearMonto(total(datos.vencidos))} tono={datos.vencidos.length ? 'peligro' : 'exito'} />
                 <DatoChip icono="time" etiqueta="Ronda en curso" valor={formatearMonto(total(datos.ronda))} />
               </View>
@@ -76,23 +76,23 @@ export default function Cobros() {
               <Aviso titulo={vista === 'vencidos' ? '¡Nadie está atrasado!' : 'Todos pagaron la ronda en curso'} mensaje="Cuando haya aportes pendientes, aparecen acá para cobrarlos o recordarlos." imagen={imagenes.vacios.cobros} />
             </Aparece>
           ) : (
-            <Aparece indice={1} style={{ gap: espacios.m }}>
+            <Aparece indice={1} className="gap-[12px]">
               <TituloSeccion titulo={vista === 'vencidos' ? 'Con rondas vencidas' : 'Falta pagar en la ronda en curso'} subtitulo="Toca para cobrar o mandar un recordatorio" />
               <Hoja relleno={espacios.m}>
                 {lista.map((c, i) => (
                   <View key={`${c.grupoId}-${c.participanteId}`}>
                     {i > 0 ? <Separador /> : null}
-                    <Pulsa onPress={() => menu(c)} accessibilityLabel={`${c.nombre}, ${c.grupo}, ${formatearMonto(c.monto)}`} style={estilos.fila}>
+                    <Pulsa onPress={() => menu(c)} accessibilityLabel={`${c.nombre}, ${c.grupo}, ${formatearMonto(c.monto)}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
                       <Avatar nombre={c.nombre} tamano={42} />
-                      <View style={{ flex: 1 }}>
-                        <Text style={estilos.nombre} numberOfLines={1}>
+                      <View className="flex-1">
+                        <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
                           {c.nombre}
                         </Text>
-                        <Text style={estilos.detalle} numberOfLines={1}>
+                        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
                           {c.grupo} · {c.rondas.length === 1 ? `ronda ${c.rondas[0]}` : `rondas ${c.rondas.join(', ')}`}
                         </Text>
                       </View>
-                      <Text style={[estilos.monto, c.vencido && { color: colores.peligro }]}>{formatearMonto(c.monto)}</Text>
+                      <Text className="text-[15px] font-extra text-marca" style={c.vencido && { color: colores.peligro }}>{formatearMonto(c.monto)}</Text>
                     </Pulsa>
                   </View>
                 ))}
@@ -104,11 +104,3 @@ export default function Cobros() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  chips: { flexDirection: 'row', gap: espacios.s },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, minHeight: 58 },
-  nombre: { fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
-  detalle: { fontSize: 12.5, color: neutros.gris },
-  monto: { fontSize: 15, fontFamily: fuentes.extra, color: colores.secundario },
-});

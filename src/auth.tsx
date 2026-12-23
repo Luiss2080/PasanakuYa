@@ -5,6 +5,7 @@ import {
   actualizarPerfil,
   cambiarClaveUsuario,
   crearUsuario,
+  guardarAvatar,
   guardarSesion,
   leerSesion,
   MENSAJE_USUARIO_EXISTE,
@@ -28,6 +29,8 @@ type Sesion = {
   salir: () => Promise<void>;
   cambiarClave: (actual: string, nueva: string) => Promise<Resultado>;
   guardarPerfil: (nombre: string, telefono: string) => Promise<Resultado>;
+  /** Guarda el avatar («icono:#color») o null para volver a la inicial. */
+  cambiarAvatar: (avatar: string | null) => Promise<void>;
   puede: (accion: Accion) => boolean;
   /** «Organizador» o «Participante». */
   nombreRol: string;
@@ -145,6 +148,15 @@ export function SesionProvider({ children }: { children: ReactNode }) {
     [db, usuario],
   );
 
+  const cambiarAvatar = useCallback<Sesion['cambiarAvatar']>(
+    async (avatar) => {
+      if (!usuario) return;
+      await guardarAvatar(db, usuario.id, avatar);
+      setUsuario({ ...usuario, avatar });
+    },
+    [db, usuario],
+  );
+
   const valor = useMemo<Sesion>(
     () => ({
       cargando,
@@ -154,10 +166,11 @@ export function SesionProvider({ children }: { children: ReactNode }) {
       salir,
       cambiarClave,
       guardarPerfil,
+      cambiarAvatar,
       puede: (accion) => puede(usuario?.rol, accion),
       nombreRol: usuario ? NOMBRE_ROL[usuario.rol] : '',
     }),
-    [cargando, usuario, entrar, registrar, salir, cambiarClave, guardarPerfil],
+    [cargando, usuario, entrar, registrar, salir, cambiarClave, guardarPerfil, cambiarAvatar],
   );
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

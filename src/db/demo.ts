@@ -47,7 +47,7 @@ export async function sembrarDemo(db: SQLiteDatabase, hoy = hoyISO()): Promise<v
       const pids: number[] = [];
       for (const [pi, p] of g.participantes.entries()) {
         const rp = await db.runAsync(
-          'INSERT INTO participantes (grupo_id, nombre, telefono, turno, cupos, usuario_id, token) VALUES (?, ?, ?, ?, ?, ?, ?)',
+          'INSERT INTO participantes (grupo_id, nombre, telefono, turno, cupos, usuario_id, token, token_creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
           grupoId,
           p.nombre,
           p.telefono,
@@ -55,6 +55,7 @@ export async function sembrarDemo(db: SQLiteDatabase, hoy = hoyISO()): Promise<v
           p.cupos ?? 1,
           p.cuenta ? ids[p.cuenta] : null,
           generarToken(azar),
+          hoy,
         );
         pids.push(rp.lastInsertRowId);
       }

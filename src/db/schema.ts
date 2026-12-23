@@ -44,6 +44,9 @@ CREATE TABLE IF NOT EXISTS favoritos (usuario_id INTEGER NOT NULL REFERENCES usu
 CREATE TABLE IF NOT EXISTS reclamos (id INTEGER PRIMARY KEY AUTOINCREMENT, participante_id INTEGER NOT NULL REFERENCES participantes(id) ON DELETE CASCADE, usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, tema TEXT NOT NULL, detalle TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'abierto' CHECK (estado IN ('abierto', 'en_revision', 'resuelto')), respuesta TEXT, creado_en TEXT NOT NULL, actualizado_en TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_reclamos_participante ON reclamos (participante_id);
 ALTER TABLE usuarios ADD COLUMN avatar TEXT;`,
+  // v4: el enlace de consulta vence (riesgo «un enlace compartido expone datos»): fecha de emisión.
+  `ALTER TABLE participantes ADD COLUMN token_creado TEXT;
+UPDATE participantes SET token_creado = date('now', 'localtime') WHERE token IS NOT NULL AND token_creado IS NULL;`,
 ];
 
 /** Tablas de datos de un organizador, en orden de inserción (respaldo y restauración). */

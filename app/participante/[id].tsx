@@ -10,8 +10,8 @@ import { useCarga } from '../../src/components/useCarga';
 import { darAcceso, fichaParticipante, nuevoEnlace, quitarAcceso } from '../../src/db/consultas';
 import { abrirWhatsapp, enlaceConsulta } from '../../src/lib/compartir';
 import { fechaMedia } from '../../src/lib/fechas';
-import { formatearMonto } from '../../src/lib/format';
-import { ESTADOS_APORTE, MENSAJES, textoRecordatorio } from '../../src/lib/pasanaku';
+import { formatearMonto, hoyISO } from '../../src/lib/format';
+import { enlaceVigente, ESTADOS_APORTE, MENSAJES, textoRecordatorio, venceEnlace } from '../../src/lib/pasanaku';
 import { CLAVE_MIN } from '../../src/lib/roles';
 import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
@@ -204,11 +204,18 @@ export default function FichaParticipante() {
             <Hoja style={{ gap: espacios.m }}>
               <TituloSeccion titulo="Enlace de consulta" subtitulo={MENSAJES.RP05} />
               {p.token ? (
-                <View style={estilos.enlace}>
-                  <Text style={estilos.enlaceTexto} selectable numberOfLines={1}>
-                    {enlaceConsulta(p.token)}
-                  </Text>
-                </View>
+                <>
+                  <View style={estilos.enlace}>
+                    <Text style={estilos.enlaceTexto} selectable numberOfLines={1}>
+                      {enlaceConsulta(p.token)}
+                    </Text>
+                  </View>
+                  {p.token_creado ? (
+                    <Text style={estilos.nota}>
+                      {enlaceVigente(p.token_creado, hoyISO()) ? `Vence el ${fechaMedia(venceEnlace(p.token_creado))}.` : 'Venció: genera uno nuevo y mándalo otra vez.'}
+                    </Text>
+                  ) : null}
+                </>
               ) : (
                 <Text style={estilos.nota}>Todavía no tiene enlace.</Text>
               )}

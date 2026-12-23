@@ -10,3 +10,14 @@ describe('migraciones', () => {
     for (const s of v3.filter((x) => /^CREATE/.test(x))) expect(s).toMatch(/IF NOT EXISTS/);
   });
 });
+
+import { enlaceVigente, venceEnlace } from '../pasanaku';
+
+describe('vencimiento del enlace de consulta', () => {
+  it('dura 90 días; sin fecha de emisión sigue vigente', () => {
+    expect(venceEnlace('2026-12-23')).toBe('2027-03-23');
+    expect(enlaceVigente('2026-12-23', '2027-03-23')).toBe(true);
+    expect(enlaceVigente('2026-12-23', '2027-03-24')).toBe(false);
+    expect(enlaceVigente(null, '2030-01-01')).toBe(true);
+  });
+});

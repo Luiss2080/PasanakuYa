@@ -5,6 +5,7 @@ import { hoyISO } from '../lib/format';
 import {
   cuotaDe,
   deudas,
+  enlaceVigente,
   esFrecuencia,
   estadoAporte,
   fechasRondas,
@@ -54,6 +55,7 @@ export type Participante = {
   usuario_id: number | null;
   token: string | null;
   nota: string | null;
+  token_creado?: string | null;
 };
 
 export type Ronda = { id: number; grupo_id: number; numero: number; beneficiario_id: number | null; fecha: string; entregada_en: string | null; monto_entregado: number | null };
@@ -209,7 +211,7 @@ export async function crearParticipante(db: SQLiteDatabase, grupoId: number, d: 
     if (calendarioBorrado) await db.runAsync('DELETE FROM rondas WHERE grupo_id = ?', grupoId);
     const turno = (await db.getFirstAsync<{ n: number }>('SELECT COALESCE(MAX(turno), 0) + 1 AS n FROM participantes WHERE grupo_id = ?', grupoId))?.n ?? 1;
     const r = await db.runAsync(
-      'INSERT INTO participantes (grupo_id, nombre, telefono, turno, cupos, token, nota) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO participantes (grupo_id, nombre, telefono, turno, cupos, token, nota, token_creado) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
       grupoId,
       d.nombre.trim(),
       d.telefono.trim() || null,
@@ -217,6 +219,7 @@ export async function crearParticipante(db: SQLiteDatabase, grupoId: number, d: 
       d.cupos,
       generarToken(),
       d.nota.trim() || null,
+      hoyISO(),
     );
     id = r.lastInsertRowId;
   });
@@ -271,7 +274,7 @@ export async function quitarAcceso(db: SQLiteDatabase, participanteId: number): 
 
 export async function nuevoEnlace(db: SQLiteDatabase, participanteId: number): Promise<string> {
   const token = generarToken();
-  await db.runAsync('UPDATE participantes SET token = ? WHERE id = ?', token, participanteId);
+  await db.runAsync('UPDATE participantes SET token = ?, token_creado = ? WHERE id = ?', token, hoyISO(), participanteId);
   return token;
 }
 
@@ -569,7 +572,9 @@ export async function miPasanaku(db: SQLiteDatabase, participanteId: number, usu
 export async function consultaPorToken(db: SQLiteDatabase, token: string, hoy = hoyISO()): Promise<MiPasanaku | null> {
   if (!/^[a-z2-9]{24}$/.test(token)) return null;
   const p = await db.getFirstAsync<Participante>('SELECT * FROM participantes WHERE token = ?', token);
-  return p ? miPasanakuDe(db, p, hoy) : null;
+  // Un enlace vencido ya no muestra datos: el organizador tiene que mandar uno nuevo.
+  if (!p || !enlaceVigente(p.token_creado, hoy)) return null;
+  return miPasanakuDe(db, p, hoy);
 }
 
 export type MiPago = { id: number; comprobante: string | null; grupo: string; ronda: number; monto: number; fecha: string; fecha_limite: string; metodo: string };

@@ -336,6 +336,15 @@ export function textoResumen(d: { grupo: string; monto: number; frecuencia: stri
 // ---------- Vista del participante y enlace (HU-05, RP-05) ----------
 
 /** Token aleatorio largo para el enlace de consulta. */
+/** Días que dura un enlace de consulta; después hay que mandar uno nuevo. */
+export const DIAS_ENLACE = 90;
+
+/** Fecha en que vence un enlace emitido en `creado` (AAAA-MM-DD). */
+export const venceEnlace = (creado: string) => sumarDias(creado.slice(0, 10), DIAS_ENLACE);
+
+/** true si el enlace sigue vigente hoy (sin fecha de emisión se considera vigente). */
+export const enlaceVigente = (creado: string | null | undefined, hoy: string) => !creado || venceEnlace(creado) >= hoy;
+
 export function generarToken(azar: () => number = Math.random): string {
   const letras = 'abcdefghijkmnpqrstuvwxyz23456789';
   let t = '';

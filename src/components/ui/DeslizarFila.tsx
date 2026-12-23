@@ -1,9 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState, type ReactNode } from 'react';
-import { Animated, PanResponder, Pressable, StyleSheet, View } from 'react-native';
+import { Animated, PanResponder, Pressable, View } from 'react-native';
 
 import { colores } from '../../theme';
-import { fuentes, radios } from '../../ui/tokens';
 import { Text } from '../Texto';
 
 export type AccionDeslizar = { texto: string; icono: keyof typeof Ionicons.glyphMap; color: string; onPress: () => void };
@@ -40,9 +39,9 @@ export function DeslizarFila({ children, acciones }: { children: ReactNode; acci
   const [{ pan, mover }] = useState(() => crearGestos(x, total, setMostrar));
 
   return (
-    <View style={estilos.contenedor}>
+    <View className="rounded-tarjeta overflow-hidden">
       {mostrar ? (
-        <View style={[estilos.acciones, { width: total }]}>
+        <View className="absolute right-0 top-0 bottom-0 flex-row" style={{ width: total }}>
           {acciones.map((a) => (
             <Pressable
               key={a.texto}
@@ -52,10 +51,10 @@ export function DeslizarFila({ children, acciones }: { children: ReactNode; acci
                 mover(0);
                 a.onPress();
               }}
-              style={[estilos.accion, { backgroundColor: a.color }]}
+              className="items-center justify-center gap-[4px]" style={{ width: ANCHO, backgroundColor: a.color }}
             >
               <Ionicons name={a.icono} size={22} color={colores.blanco} />
-              <Text style={estilos.texto}>{a.texto}</Text>
+              <Text className="text-white text-[12px] font-extra">{a.texto}</Text>
             </Pressable>
           ))}
         </View>
@@ -66,10 +65,3 @@ export function DeslizarFila({ children, acciones }: { children: ReactNode; acci
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  contenedor: { borderRadius: radios.tarjeta, overflow: 'hidden' },
-  acciones: { position: 'absolute', right: 0, top: 0, bottom: 0, flexDirection: 'row' },
-  accion: { width: ANCHO, alignItems: 'center', justifyContent: 'center', gap: 4 },
-  texto: { color: colores.blanco, fontSize: 12, fontFamily: fuentes.extra },
-});

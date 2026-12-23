@@ -13,7 +13,7 @@ import { hoyISO } from '../../src/lib/format';
 import { fechasRondas, MENSAJES, ordenCupos, sortearCupos, textoFrecuencia, validarCalendario, validarIntercambio } from '../../src/lib/pasanaku';
 import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 type Modo = 'lista' | 'sorteo';
 
@@ -129,7 +129,7 @@ export default function Calendario() {
         ) : (
           <>
             <Aparece>
-              <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+              <Hoja relleno={espacios.xl} curva className="gap-[12px]">
                 <Image source={modo === 'sorteo' ? imagenes.ilustraciones.sorteo : imagenes.ilustraciones.calendario} style={estilos.ilustracion} resizeMode="contain" accessibilityIgnoresInvertColors />
                 <TituloSeccion titulo="¿Cómo se ordenan los turnos?" subtitulo={`${ordenCupos(datos.participantes).length} rondas ${textoFrecuencia(datos.grupo.frecuencia).toLowerCase()}es desde el ${fechaMedia(datos.grupo.fecha_inicio)}`} />
                 <Chips<Modo>
@@ -146,21 +146,21 @@ export default function Calendario() {
               </Hoja>
             </Aparece>
             {previa ? (
-              <Aparece indice={1} style={{ gap: espacios.m }}>
+              <Aparece indice={1} className="gap-[12px]">
                 <TituloSeccion titulo="Vista previa" subtitulo="Revísala antes de guardar" />
                 <Hoja relleno={espacios.m}>
                   {previa.map((pid, i) => (
                     <View key={i}>
                       {i > 0 ? <Separador /> : null}
-                      <View style={estilos.fila}>
-                        <View style={estilos.numero}>
-                          <Text style={estilos.numeroTexto}>{i + 1}</Text>
+                      <View className="flex-row items-center gap-[12px] py-[8px] px-[4px] min-h-[56px] rounded-boton">
+                        <View className="w-[32px] h-[32px] rounded-campo bg-crema items-center justify-center">
+                          <Text className="font-extra text-marca text-[14px]">{i + 1}</Text>
                         </View>
                         <Avatar nombre={nombre(pid)} tamano={38} />
-                        <Text style={estilos.nombre} numberOfLines={1}>
+                        <Text className="flex-1 text-[15px] font-extra text-tinta" numberOfLines={1}>
                           {nombre(pid)}
                         </Text>
-                        <Text style={estilos.fecha}>{fechaMedia(fechas[i])}</Text>
+                        <Text className="text-[12.5px] text-gris">{fechaMedia(fechas[i])}</Text>
                       </View>
                     </View>
                   ))}
@@ -172,9 +172,9 @@ export default function Calendario() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.s }}>
+            <Hoja relleno={espacios.xl} curva className="gap-[8px]">
               <TituloSeccion titulo={`${datos.rondas.length} rondas · ${textoFrecuencia(datos.grupo.frecuencia)}`} subtitulo={elegida ? `Elegiste la ronda ${elegida.numero}: toca con cuál intercambiar` : 'Para intercambiar, toca dos rondas pendientes'} />
-              <Text style={estilos.nota}>{MENSAJES.RP02}</Text>
+              <Text className="text-[12.5px] text-gris">{MENSAJES.RP02}</Text>
             </Hoja>
           </Aparece>
           <Aparece indice={1}>
@@ -185,16 +185,16 @@ export default function Calendario() {
                 return (
                   <View key={r.id}>
                     {i > 0 ? <Separador /> : null}
-                    <Pulsa onPress={() => tocarRonda(r)} accessibilityLabel={`Ronda ${r.numero}, ${nombre(r.beneficiario_id)}, ${fechaMedia(r.fecha)}`} accessibilityState={{ selected: seleccionada }} style={[estilos.fila, seleccionada && estilos.seleccionada]}>
-                      <View style={[estilos.numero, r.entregada_en ? estilos.numeroHecho : null]}>
-                        <Text style={[estilos.numeroTexto, r.entregada_en ? { color: colores.exito } : null]}>{r.numero}</Text>
+                    <Pulsa onPress={() => tocarRonda(r)} accessibilityLabel={`Ronda ${r.numero}, ${nombre(r.beneficiario_id)}, ${fechaMedia(r.fecha)}`} accessibilityState={{ selected: seleccionada }} className={`flex-row items-center gap-[12px] py-[8px] px-[4px] min-h-[56px] rounded-boton ${seleccionada ? 'bg-crema' : ''}`}>
+                      <View className={`w-[32px] h-[32px] rounded-campo items-center justify-center ${r.entregada_en ? 'bg-[#DCFCE7]' : 'bg-crema'}`}>
+                        <Text className="font-extra text-marca text-[14px]" style={r.entregada_en ? { color: colores.exito } : null}>{r.numero}</Text>
                       </View>
                       <Avatar nombre={nombre(r.beneficiario_id)} tamano={38} />
-                      <View style={{ flex: 1 }}>
-                        <Text style={estilos.nombre} numberOfLines={1}>
+                      <View className="flex-1">
+                        <Text className="flex-1 text-[15px] font-extra text-tinta" numberOfLines={1}>
                           {nombre(r.beneficiario_id)}
                         </Text>
-                        <Text style={estilos.fecha}>
+                        <Text className="text-[12.5px] text-gris">
                           {fechaMedia(r.fecha)} · {cuando(r.fecha, hoy)}
                         </Text>
                       </View>
@@ -213,12 +213,4 @@ export default function Calendario() {
 
 const estilos = StyleSheet.create({
   ilustracion: { width: '100%', height: 150 },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, paddingHorizontal: espacios.xs, minHeight: 56, borderRadius: radios.boton },
-  seleccionada: { backgroundColor: colores.crema },
-  numero: { width: 32, height: 32, borderRadius: 16, backgroundColor: colores.crema, alignItems: 'center', justifyContent: 'center' },
-  numeroHecho: { backgroundColor: '#DCFCE7' },
-  numeroTexto: { fontFamily: fuentes.extra, color: colores.secundario, fontSize: 14 },
-  nombre: { flex: 1, fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
-  fecha: { fontSize: 12.5, color: neutros.gris },
-  nota: { fontSize: 12.5, color: neutros.gris },
 });

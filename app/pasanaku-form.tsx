@@ -13,7 +13,7 @@ import { formatearMonto, hoyISO } from '../src/lib/format';
 import { FRECUENCIAS, REGLAS_SUGERIDAS, validarGrupo, type ErroresGrupo, type Frecuencia } from '../src/lib/pasanaku';
 import { colores } from '../src/theme';
 import { CATEGORIAS } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 /** Alta y edición de un pasanaku (F1-T4): nombre, categoría, aporte, frecuencia, inicio, descripción y reglas. */
 export default function FormPasanaku() {
@@ -92,19 +92,19 @@ export default function FormPasanaku() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
+            <Hoja relleno={espacios.xl} className="gap-[16px]">
               <TituloSeccion titulo="Datos del grupo" />
               <Campo etiqueta="Nombre del pasanaku" icono="albums" placeholder="Por ejemplo, Feria del Sábado" value={nombre} onChangeText={setNombre} error={errores.nombre} maxLength={60} autoCapitalize="sentences" />
-              <View style={{ gap: espacios.s }}>
-                <Text style={estilos.etiqueta}>Categoría</Text>
-                <View style={estilos.categorias} accessibilityRole="radiogroup" accessibilityLabel="Categoría">
+              <View className="gap-[8px]">
+                <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Categoría</Text>
+                <View className="flex-row flex-wrap gap-[8px]" accessibilityRole="radiogroup" accessibilityLabel="Categoría">
                   {CATEGORIAS.map((c) => {
                     const activa = c.valor === categoria;
                     return (
-                      <Pulsa key={c.valor} accessibilityRole="radio" accessibilityState={{ selected: activa }} accessibilityLabel={`${c.texto}, ${c.detalle}`} onPress={() => setCategoria(c.valor)} style={[estilos.categoria, activa && estilos.categoriaActiva]}>
+                      <Pulsa key={c.valor} accessibilityRole="radio" accessibilityState={{ selected: activa }} accessibilityLabel={`${c.texto}, ${c.detalle}`} onPress={() => setCategoria(c.valor)} className={`w-[31%] grow items-center rounded-boton border-[1.5px] py-[8px] ${activa ? 'border-primario bg-crema' : 'border-linea bg-white'}`}>
                         <Image source={c.imagen} style={estilos.categoriaImagen} accessibilityIgnoresInvertColors />
-                        <Text style={[estilos.categoriaTexto, activa && { color: colores.secundario }]}>{c.texto}</Text>
-                        <Text style={estilos.categoriaDetalle} numberOfLines={1}>
+                        <Text className="text-[13.5px] font-extra text-tinta" style={activa && { color: colores.secundario }}>{c.texto}</Text>
+                        <Text className="text-[11px] text-gris" numberOfLines={1}>
                           {c.detalle}
                         </Text>
                       </Pulsa>
@@ -117,23 +117,23 @@ export default function FormPasanaku() {
           </Aparece>
 
           <Aparece indice={1}>
-            <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
+            <Hoja relleno={espacios.xl} className="gap-[16px]">
               <TituloSeccion titulo="Aporte y calendario" subtitulo={bloqueado ? 'Ya hay aportes: estos datos no se pueden cambiar' : 'Cada participante aporta esto por cupo y por ronda'} />
               <Campo etiqueta="Aporte por ronda" icono="cash" placeholder="200" sufijo="Bs" value={monto} onChangeText={setMonto} error={errores.monto} keyboardType="decimal-pad" editable={!bloqueado} />
-              <View style={{ gap: espacios.s }}>
-                <Text style={estilos.etiqueta}>Frecuencia</Text>
+              <View className="gap-[8px]">
+                <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Frecuencia</Text>
                 <Chips<Frecuencia>
                   etiqueta="Frecuencia"
                   valor={frecuencia}
                   onCambiar={(f) => !bloqueado && setFrecuencia(f)}
                   opciones={FRECUENCIAS.map((f) => ({ valor: f.valor, texto: f.texto, icono: f.valor === 'semanal' ? 'calendar-outline' : f.valor === 'quincenal' ? 'calendar-number-outline' : 'calendar-clear-outline' }))}
                 />
-                <Text style={estilos.ayuda}>Se paga {FRECUENCIAS.find((f) => f.valor === frecuencia)?.cada}; el día de la ronda cuenta a tiempo.</Text>
+                <Text className="text-[12.5px] text-gris ml-[4px]">Se paga {FRECUENCIAS.find((f) => f.valor === frecuencia)?.cada}; el día de la ronda cuenta a tiempo.</Text>
               </View>
               {bloqueado ? null : <CampoFecha etiqueta="Fecha de la primera ronda" valor={inicio} onCambiar={setInicio} error={errores.fechaInicio} atajos="futuro" />}
               {montoNumero > 0 ? (
-                <View style={estilos.previa}>
-                  <Text style={estilos.previaTexto}>Con 10 cupos, el pozo de cada ronda sería de {formatearMonto(montoNumero * 10)}.</Text>
+                <View className="bg-crema rounded-campo p-[12px]">
+                  <Text className="text-marca text-[13.5px] font-negrita">Con 10 cupos, el pozo de cada ronda sería de {formatearMonto(montoNumero * 10)}.</Text>
                 </View>
               ) : null}
             </Hoja>
@@ -141,7 +141,7 @@ export default function FormPasanaku() {
 
           {editando ? null : (
             <Aparece indice={2}>
-              <Hoja relleno={espacios.xl} style={{ gap: espacios.l }}>
+              <Hoja relleno={espacios.xl} className="gap-[16px]">
                 <TituloSeccion titulo="Reglas del grupo" subtitulo="Cada participante las acepta; si cambian, se vuelve a pedir" accion="Usar sugeridas" onAccion={() => setReglas(REGLAS_SUGERIDAS)} />
                 <Campo etiqueta="Reglas (opcional)" icono="document-text" placeholder="Cuándo se paga, dónde se entrega el pozo…" value={reglas} onChangeText={setReglas} error={errores.reglas} multiline />
               </Hoja>
@@ -154,14 +154,5 @@ export default function FormPasanaku() {
 }
 
 const estilos = StyleSheet.create({
-  etiqueta: { fontSize: 13, fontFamily: fuentes.negrita, color: neutros.tinta, marginLeft: 4 },
-  ayuda: { fontSize: 12.5, color: neutros.gris, marginLeft: 4 },
-  categorias: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s },
-  categoria: { width: '31%', flexGrow: 1, alignItems: 'center', borderRadius: radios.boton, borderWidth: 1.5, borderColor: neutros.linea, paddingVertical: espacios.s, backgroundColor: neutros.blanco },
-  categoriaActiva: { borderColor: colores.primario, backgroundColor: colores.crema },
   categoriaImagen: { width: 54, height: 54 },
-  categoriaTexto: { fontSize: 13.5, fontFamily: fuentes.extra, color: neutros.tinta },
-  categoriaDetalle: { fontSize: 11, color: neutros.gris },
-  previa: { backgroundColor: colores.crema, borderRadius: radios.campo, padding: espacios.m },
-  previaTexto: { color: colores.secundario, fontSize: 13.5, fontFamily: fuentes.negrita },
 });

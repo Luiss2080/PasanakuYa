@@ -160,5 +160,13 @@ export function recordatoriosParticipante(lista: PasanakuParaAvisos[], hoy: stri
   return res.sort((a, b) => a.fecha.localeCompare(b.fecha));
 }
 
+/** Recordatorios del organizador: la mañana del día límite de cada ronda en curso que no está completa. */
+export function recordatoriosOrganizador(grupos: GrupoParaAvisos[], hoy: string): Recordatorio[] {
+  return grupos
+    .filter((g) => g.actual && !g.actual.completa && diasEntre(hoy, g.actual.fecha) > 0)
+    .map((g) => ({ id: `ronda-${g.actual!.id}`, titulo: `Hoy vence la ronda ${g.actual!.numero} de ${g.nombre}`, mensaje: 'Revisá quién falta pagar y mandá los recordatorios.', fecha: g.actual!.fecha }))
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+}
+
 /** Cuántos avisos sin leer hay. */
 export const sinLeer = (avisos: { leido_en: string | null }[]) => avisos.filter((a) => !a.leido_en).length;

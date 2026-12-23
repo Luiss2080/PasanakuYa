@@ -1,4 +1,4 @@
-import { avisosOrganizador, avisosParticipante, avisosReclamos, recordatoriosParticipante, sinLeer, type PasanakuParaAvisos } from '../avisos';
+import { avisosOrganizador, avisosParticipante, avisosReclamos, recordatoriosOrganizador, recordatoriosParticipante, sinLeer, type PasanakuParaAvisos } from '../avisos';
 
 const hoy = '2026-12-23';
 
@@ -16,6 +16,17 @@ describe('avisos del organizador', () => {
     expect(lista.map((a) => a.clave)).toEqual(['vencido:g1:2', 'por_vencer:r10', 'entrega:r20']);
     expect(lista[0].mensaje).toContain('Bs 200,00');
     expect(lista[1].titulo).toContain('mañana');
+  });
+  it('recordatorio la mañana del día límite, solo si falta y es futuro', () => {
+    const r = recordatoriosOrganizador(
+      [
+        { grupoId: 1, nombre: 'Feria', actual: { id: 10, numero: 3, fecha: '2026-12-24', faltan: 2, completa: false }, deudores: [] },
+        { grupoId: 2, nombre: 'Hoy', actual: { id: 11, numero: 1, fecha: hoy, faltan: 2, completa: false }, deudores: [] },
+        { grupoId: 3, nombre: 'Lista', actual: { id: 12, numero: 1, fecha: '2026-12-28', faltan: 0, completa: true }, deudores: [] },
+      ],
+      hoy,
+    );
+    expect(r.map((x) => x.id)).toEqual(['ronda-10']);
   });
   it('la clave del atraso cambia solo si hay más aportes vencidos', () => {
     const g = { grupoId: 1, nombre: 'F', actual: null, deudores: [{ nombre: 'A', rondas: [1], monto: 50 }] };

@@ -1,15 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, View, type ImageSourcePropType } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colores } from '../../theme';
 import { imagenes } from '../../ui/imagenes';
-import { degradados, espacios, fuentes } from '../../ui/tokens';
+import { degradados, espacios } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { FondoDegradado } from './FondoDegradado';
 import { ImagenFondo } from './ImagenFondo';
-import { ANCHO_MAXIMO } from './responsive';
 
 type BotonRedondoProps = {
   icono: keyof typeof Ionicons.glyphMap;
@@ -27,12 +26,12 @@ export function BotonRedondo({ icono, etiqueta, onPress, contador }: BotonRedond
       accessibilityLabel={contador ? `${etiqueta}, ${contador} pendientes` : etiqueta}
       onPress={onPress}
       hitSlop={6}
-      style={({ pressed }) => [estilos.redondo, pressed && { opacity: 0.8 }]}
+      className="w-[46px] h-[46px] rounded-[23px] bg-[rgba(15,23,42,0.55)] border border-[rgba(255,255,255,0.25)] items-center justify-center active:opacity-80"
     >
       <Ionicons name={icono} size={22} color={colores.blanco} />
       {contador ? (
-        <View style={estilos.globo}>
-          <Text style={estilos.textoGlobo}>{contador > 9 ? '9+' : contador}</Text>
+        <View className="absolute -top-[2px] -right-[2px] min-w-[18px] h-[18px] rounded-[9px] px-[4px] bg-peligro items-center justify-center border-[2px] border-white">
+          <Text className="text-white text-[10px] font-extra">{contador > 9 ? '9+' : contador}</Text>
         </View>
       ) : null}
     </Pressable>
@@ -58,61 +57,37 @@ type Props = {
 };
 
 /** Cabecera de marca: foto del mercado con velo degradado, título blanco y botones redondos. */
+/** Sombra del texto blanco sobre la foto (NativeWind no tiene text-shadow en el teléfono). */
+const SOMBRA_TEXTO = { textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 6 } as const;
+
 export function EncabezadoApp({ titulo, subtitulo, imagen = imagenes.cabeceraInicio, izquierda, acciones, onAtras, children, solape = 30, altoMinimo = 120 }: Props) {
   const { top } = useSafeAreaInsets();
   return (
-    <View style={[estilos.cabecera, { paddingTop: top + espacios.m, paddingBottom: solape + espacios.l, minHeight: top + altoMinimo + solape }]}>
+    <View className="px-[20px] overflow-hidden bg-marca" style={{ paddingTop: top + espacios.m, paddingBottom: solape + espacios.l, minHeight: top + altoMinimo + solape }}>
       <FondoDegradado colores={degradados.boton} />
       <ImagenFondo source={imagen} />
       <FondoDegradado colores={degradados.velo} direccion="vertical" />
-      <View style={estilos.fila}>
+      <View className="flex-row items-center w-full max-w-[920px] self-center">
         {onAtras ? <BotonRedondo icono="chevron-back" etiqueta="Volver" onPress={onAtras} /> : null}
         {izquierda}
-        <View style={estilos.textos}>
+        <View className="flex-1 mx-[12px]">
           {subtitulo && izquierda ? (
-            <Text style={estilos.subtitulo} numberOfLines={1}>
+            <Text className="text-[rgba(255,255,255,0.9)] text-[14px] font-negrita mt-[2px]" style={SOMBRA_TEXTO} numberOfLines={1}>
               {subtitulo}
             </Text>
           ) : null}
-          <Text accessibilityRole="header" style={[estilos.titulo, izquierda ? estilos.tituloGrande : null]} numberOfLines={1}>
+          <Text accessibilityRole="header" className={`text-white font-extra ${izquierda ? 'text-[28px]' : 'text-[22px]'}`} style={SOMBRA_TEXTO} numberOfLines={1}>
             {titulo}
           </Text>
           {subtitulo && !izquierda ? (
-            <Text style={estilos.subtitulo} numberOfLines={1}>
+            <Text className="text-[rgba(255,255,255,0.9)] text-[14px] font-negrita mt-[2px]" style={SOMBRA_TEXTO} numberOfLines={1}>
               {subtitulo}
             </Text>
           ) : null}
         </View>
-        {acciones ? <View style={estilos.acciones}>{acciones}</View> : null}
+        {acciones ? <View className="flex-row gap-[8px]">{acciones}</View> : null}
       </View>
       {children}
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  cabecera: { paddingHorizontal: espacios.xl, overflow: 'hidden', backgroundColor: colores.secundario },
-  // Centrada con el mismo ancho máximo del contenido en tablet.
-  fila: { flexDirection: 'row', alignItems: 'center', width: '100%', maxWidth: ANCHO_MAXIMO, alignSelf: 'center' },
-  textos: { flex: 1, marginHorizontal: espacios.m },
-  titulo: { color: colores.blanco, fontSize: 22, fontFamily: fuentes.extra, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 6 },
-  tituloGrande: { fontSize: 28 },
-  subtitulo: { color: 'rgba(255,255,255,0.9)', fontSize: 14, fontFamily: fuentes.negrita, marginTop: 2, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 6 },
-  acciones: { flexDirection: 'row', gap: espacios.s },
-  redondo: { width: 46, height: 46, borderRadius: 23, backgroundColor: 'rgba(15,23,42,0.55)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)', alignItems: 'center', justifyContent: 'center' },
-  globo: {
-    position: 'absolute',
-    top: -2,
-    right: -2,
-    minWidth: 18,
-    height: 18,
-    borderRadius: 9,
-    paddingHorizontal: 4,
-    backgroundColor: colores.peligro,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 2,
-    borderColor: colores.blanco,
-  },
-  textoGlobo: { color: colores.blanco, fontSize: 10, fontFamily: fuentes.extra },
-});

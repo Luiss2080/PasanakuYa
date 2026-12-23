@@ -7,7 +7,7 @@ import { formatearMonto, hoyISO } from '../lib/format';
 import { ESTADOS_GRUPO, textoFrecuencia, type Resumen } from '../lib/pasanaku';
 import { colores } from '../theme';
 import { categoria } from '../ui/imagenes';
-import { degradados, espacios, fuentes, neutros, radios } from '../ui/tokens';
+import { degradados, fuentes, neutros, radios } from '../ui/tokens';
 import { Text } from './Texto';
 import { Campo, Chips, FondoDegradado, Insignia, Pulsa, useProgreso } from './ui';
 
@@ -85,7 +85,7 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
     <Pulsa onPress={onPress} accessibilityLabel={`${nombre}, ${estado.texto}, ${detalleRonda}`} className="bg-white rounded-tarjeta p-[16px] gap-[12px] shadow-hoja">
       <View className="flex-row items-center gap-[12px]">
         <ImagenCategoria valor={cat} />
-        <View style={{ flex: 1, gap: 2 }}>
+        <View className="flex-1 gap-[2px]">
           <Text className="text-[17px] font-extra text-tinta" numberOfLines={1}>
             {nombre}
           </Text>
@@ -94,10 +94,10 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
           </Text>
         </View>
         <Insignia texto={estado.texto} tono={estado.tono} />
-        {onFavorito ? <View style={{ width: 26 }} /> : null}
+        {onFavorito ? <View className="w-[26px]" /> : null}
       </View>
       <View className="flex-row items-center gap-[8px]">
-        <View style={{ flex: 1 }}>
+        <View className="flex-1">
           <Text className="text-[12px] text-gris">Pozo por ronda</Text>
           <Text className="text-[22px] font-extra text-marca">{formatearMonto(r.pozo)}</Text>
         </View>
@@ -141,7 +141,7 @@ export function CampoFecha({ etiqueta, valor, onCambiar, error, atajos = 'pasado
         ];
   const valida = esFechaValida(valor);
   return (
-    <View style={{ gap: espacios.s }}>
+    <View className="gap-[8px]">
       <Campo
         etiqueta={etiqueta}
         icono="calendar"
@@ -164,7 +164,7 @@ export function DatoChip({ icono, etiqueta, valor, tono }: { icono: keyof typeof
   return (
     <View className="flex-1 flex-row items-center gap-[8px] bg-fondo-claro rounded-pildora py-[10px] px-[14px]" accessible accessibilityLabel={`${etiqueta}: ${valor}`}>
       <Ionicons name={icono} size={20} color={color} />
-      <View style={{ flexShrink: 1 }}>
+      <View className="shrink">
         <Text className="text-[12px] text-gris" numberOfLines={1}>
           {etiqueta}
         </Text>

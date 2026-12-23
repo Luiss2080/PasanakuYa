@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import { Avatar } from '../../src/components/pasanaku';
 import { Text } from '../../src/components/Texto';
-import { Aparece, Aviso, BotonDegradado, BotonRedondo, Campo, Cargando, EncabezadoApp, FilaDato, Hoja, HojaApp, Insignia, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, BotonRedondo, Campo, Cargando, EncabezadoApp, FilaCampos, FilaDato, Hoja, HojaApp, Insignia, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../../src/components/ui';
 import { useCarga } from '../../src/components/useCarga';
 import { darAcceso, fichaParticipante, nuevoEnlace, quitarAcceso } from '../../src/db/consultas';
 import { abrirWhatsapp, enlaceConsulta } from '../../src/lib/compartir';
@@ -234,8 +234,10 @@ export default function FichaParticipante() {
       <HojaApp visible={!!acceso} titulo="Dar acceso" subtitulo={p ? `${p.nombre} entra como participante` : undefined} onCerrar={() => setAcceso(null)}>
         {acceso ? (
           <View className="gap-[16px] pt-[16px]">
-            <Campo etiqueta="Usuario" icono="at" value={acceso.usuario} onChangeText={(t) => setAcceso({ ...acceso, usuario: t })} error={erroresAcceso.usuario} autoCapitalize="none" ayuda="Si ya tiene cuenta de participante, se vincula sin cambiar su contraseña" />
-            <Campo etiqueta="Contraseña" icono="lock-closed" placeholder={`Al menos ${CLAVE_MIN} caracteres`} secreto value={acceso.clave} onChangeText={(t) => setAcceso({ ...acceso, clave: t })} error={erroresAcceso.clave} />
+            <FilaCampos>
+              <Campo etiqueta="Usuario" icono="at" value={acceso.usuario} onChangeText={(t) => setAcceso({ ...acceso, usuario: t })} error={erroresAcceso.usuario} autoCapitalize="none" ayuda="Si ya tiene cuenta de participante, se vincula sin cambiar su contraseña" />
+              <Campo etiqueta="Contraseña" icono="lock-closed" placeholder={`Al menos ${CLAVE_MIN} caracteres`} secreto value={acceso.clave} onChangeText={(t) => setAcceso({ ...acceso, clave: t })} error={erroresAcceso.clave} />
+            </FilaCampos>
             <BotonDegradado texto="Crear acceso" icono="key-outline" onPress={guardarAcceso} cargando={guardando} />
           </View>
         ) : null}

@@ -33,10 +33,10 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
   return (
     <>
       <Aparece>
-        <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+        <Hoja relleno={espacios.xl} curva className="gap-[12px]">
           <View className="flex-row items-center gap-[12px]">
             <ImagenCategoria valor={g.categoria} tamano={56} />
-            <View style={{ flex: 1 }}>
+            <View className="flex-1">
               <Text className="text-[19px] font-extra text-tinta" numberOfLines={2}>
                 {g.nombre}
               </Text>
@@ -83,7 +83,7 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
         </Aparece>
       ) : null}
 
-      <Aparece indice={2} style={{ gap: espacios.m }}>
+      <Aparece indice={2} className="gap-[12px]">
         <TituloSeccion titulo="Calendario" subtitulo="Quién recibe cada ronda y cómo vas tú" />
         <Hoja relleno={espacios.m}>
           {v.calendario.length === 0 ? (
@@ -98,7 +98,7 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
                     <View className={`w-[32px] h-[32px] rounded-campo items-center justify-center ${c.entregada ? 'bg-[#DCFCE7]' : 'bg-crema'}`}>
                       <Text className="font-extra text-marca text-[14px]" style={c.entregada && { color: colores.exito }}>{c.numero}</Text>
                     </View>
-                    <View style={{ flex: 1 }}>
+                    <View className="flex-1">
                       <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
                         {c.esYo ? 'Tú' : c.beneficiario}
                       </Text>
@@ -115,7 +115,7 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
         </Hoja>
       </Aparece>
 
-      <Aparece indice={3} style={{ gap: espacios.m }}>
+      <Aparece indice={3} className="gap-[12px]">
         <TituloSeccion titulo={`El grupo · ${v.companeros.length} personas`} subtitulo={MENSAJES.RP05} />
         <Hoja>
           <View className="flex-row flex-wrap gap-[12px]">

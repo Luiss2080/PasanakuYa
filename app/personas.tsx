@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Avatar } from '../src/components/pasanaku';
@@ -12,7 +12,7 @@ import { listarPersonas, type Persona } from '../src/db/consultas';
 import { formatearMonto } from '../src/lib/format';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 type Orden = 'nombre' | 'puntualidad' | 'deuda';
 const sinTildes = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -43,7 +43,7 @@ export default function Personas() {
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Personas" subtitulo={datos ? `${datos.length} en tus pasanakus` : 'Cargando…'} />} barra="personas" refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}>
       <Aparece>
-        <Hoja style={{ gap: espacios.m }}>
+        <Hoja className="gap-[12px]">
           <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder="Buscar persona" />
           <Chips<Orden>
             etiqueta="Ordenar"
@@ -71,13 +71,13 @@ export default function Personas() {
             {visibles.map((p, i) => (
               <View key={p.clave}>
                 {i > 0 ? <Separador /> : null}
-                <Pulsa onPress={() => abrir(p)} accessibilityLabel={`${p.nombre}, ${p.puntualidad.calificacion}`} style={estilos.fila}>
+                <Pulsa onPress={() => abrir(p)} accessibilityLabel={`${p.nombre}, ${p.puntualidad.calificacion}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
                   <Avatar nombre={p.nombre} tamano={42} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={estilos.nombre} numberOfLines={1}>
+                  <View className="flex-1">
+                    <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
                       {p.nombre}
                     </Text>
-                    <Text style={estilos.detalle} numberOfLines={1}>
+                    <Text className="text-[12.5px] text-gris" numberOfLines={1}>
                       {p.grupos.length} {p.grupos.length === 1 ? 'pasanaku' : 'pasanakus'} · {p.puntualidad.porcentaje == null ? 'sin historial' : `${p.puntualidad.porcentaje} % a tiempo`}
                       {p.deuda > 0 ? ` · debe ${formatearMonto(p.deuda)}` : ''}
                     </Text>
@@ -92,9 +92,3 @@ export default function Personas() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, minHeight: 58 },
-  nombre: { fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
-  detalle: { fontSize: 12.5, color: neutros.gris },
-});

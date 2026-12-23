@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useRef, useState } from 'react';
-import { Animated, Image, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
+import { Animated, Image, useWindowDimensions, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '../src/components/Texto';
@@ -9,7 +9,7 @@ import { BotonDegradado, Pulsa, useReducirMovimiento } from '../src/components/u
 import { marcarBienvenida } from '../src/db/extras';
 import { colores, NOMBRE } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 const PASOS = [
   { titulo: 'Junta el pozo entre todos', texto: 'Cada ronda todos ponen la misma cuota y uno, por turno, se lleva el pozo completo. Sin cuaderno y sin enredos.' },
@@ -42,12 +42,12 @@ export default function Bienvenida() {
   }
 
   return (
-    <View style={[estilos.raiz, { paddingTop: top + espacios.m, paddingBottom: bottom + espacios.l }]}>
-      <View style={[estilos.arriba, { width: ancho }]}>
-        <Text style={estilos.marca}>{NOMBRE}</Text>
+    <View className="flex-1 bg-crema items-center justify-between" style={{ paddingTop: top + espacios.m, paddingBottom: bottom + espacios.l }}>
+      <View className="flex-row items-center justify-between px-[20px] min-h-[44px]" style={{ width: ancho }}>
+        <Text className="text-[20px] font-extra text-marca">{NOMBRE}</Text>
         {!ultima ? (
-          <Pulsa onPress={terminar} accessibilityLabel="Saltar la bienvenida" style={estilos.saltar}>
-            <Text style={estilos.saltarTexto}>Saltar</Text>
+          <Pulsa onPress={terminar} accessibilityLabel="Saltar la bienvenida" className="px-[14px] py-[8px] rounded-pildora bg-white">
+            <Text className="text-[14.5px] font-extra text-marca">Saltar</Text>
           </Pulsa>
         ) : null}
       </View>
@@ -65,7 +65,7 @@ export default function Bienvenida() {
         {PASOS.map((p, i) => {
           const rango = [(i - 1) * ancho, i * ancho, (i + 1) * ancho];
           return (
-            <View key={p.titulo} style={[estilos.pagina, { width: ancho }]} accessibilityLabel={`Paso ${i + 1} de ${PASOS.length}: ${p.titulo}. ${p.texto}`}>
+            <View key={p.titulo} className="items-center px-[16px] gap-[12px]" style={{ width: ancho }} accessibilityLabel={`Paso ${i + 1} de ${PASOS.length}: ${p.titulo}. ${p.texto}`}>
               <Animated.View
                 style={{
                   opacity: reducir ? 1 : x.interpolate({ inputRange: rango, outputRange: [0.2, 1, 0.2], extrapolate: 'clamp' }),
@@ -74,25 +74,22 @@ export default function Bienvenida() {
               >
                 <Image source={imagenes.ilustraciones.onboarding[i]} style={{ width: ancho - 32, height: (ancho - 32) * 0.625 }} resizeMode="contain" accessibilityIgnoresInvertColors />
               </Animated.View>
-              <Text style={estilos.titulo}>{p.titulo}</Text>
-              <Text style={estilos.texto}>{p.texto}</Text>
+              <Text className="text-[26px] font-extra text-tinta text-center mt-[16px] px-[16px]">{p.titulo}</Text>
+              <Text className="text-[16px] text-gris text-center leading-[23px] px-[20px]">{p.texto}</Text>
             </View>
           );
         })}
       </Animated.ScrollView>
 
-      <View style={[estilos.abajo, { width: ancho }]}>
-        <View style={estilos.puntos} accessibilityLabel={`Paso ${pagina + 1} de ${PASOS.length}`}>
+      <View className="px-[20px] gap-[20px]" style={{ width: ancho }}>
+        <View className="flex-row justify-center gap-[8px]" accessibilityLabel={`Paso ${pagina + 1} de ${PASOS.length}`}>
           {PASOS.map((p, i) => (
             <Animated.View
               key={p.titulo}
-              style={[
-                estilos.punto,
-                {
+              className="h-[8px] rounded-[4px]" style={{
                   width: x.interpolate({ inputRange: [(i - 1) * ancho, i * ancho, (i + 1) * ancho], outputRange: [8, 26, 8], extrapolate: 'clamp' }),
                   backgroundColor: x.interpolate({ inputRange: [(i - 1) * ancho, i * ancho, (i + 1) * ancho], outputRange: [colores.claro, colores.secundario, colores.claro], extrapolate: 'clamp' }),
-                },
-              ]}
+                }}
             />
           ))}
         </View>
@@ -101,17 +98,3 @@ export default function Bienvenida() {
     </View>
   );
 }
-
-const estilos = StyleSheet.create({
-  raiz: { flex: 1, backgroundColor: colores.crema, alignItems: 'center', justifyContent: 'space-between' },
-  arriba: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: espacios.xl, minHeight: 44 },
-  marca: { fontSize: 20, fontFamily: fuentes.extra, color: colores.secundario },
-  saltar: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: neutros.blanco },
-  saltarTexto: { fontSize: 14.5, fontFamily: fuentes.extra, color: colores.secundario },
-  pagina: { alignItems: 'center', paddingHorizontal: espacios.l, gap: espacios.m },
-  titulo: { fontSize: 26, fontFamily: fuentes.extra, color: neutros.tinta, textAlign: 'center', marginTop: espacios.l, paddingHorizontal: espacios.l },
-  texto: { fontSize: 16, color: neutros.gris, textAlign: 'center', lineHeight: 23, paddingHorizontal: espacios.xl },
-  abajo: { paddingHorizontal: espacios.xl, gap: espacios.xl },
-  puntos: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
-  punto: { height: 8, borderRadius: 4 },
-});

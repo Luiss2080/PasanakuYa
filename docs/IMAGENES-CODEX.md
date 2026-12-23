@@ -82,6 +82,10 @@ como color dominante.
 | `vacios/vacio-busqueda.png` | Búsqueda sin resultados |
 | `vacios/vacio-comprobantes.png` | Mis pagos vacío |
 | `vacios/vacio-enlace.png` | Consulta con enlace inválido |
+| `ilustraciones/onboarding-1.png`, `onboarding-2.png`, `onboarding-3.png` | Bienvenida guiada de 3 pasos (`app/bienvenida.tsx`) |
+| `vacios/vacio-notificaciones.png` | Avisos sin novedades |
+| `vacios/vacio-favoritos.png` | Sin pasanakus favoritos |
+| `vacios/vacio-ayuda.png` | Ayuda: sin consultas enviadas |
 | `categorias/feria.png`, `familia.png`, `trabajo.png`, `amigos.png`, `colegio.png`, `barrio.png` | Catálogo de categorías del pasanaku (formulario, tarjetas, detalle) |
 
 ---
@@ -255,6 +259,23 @@ Ilustración plana con volumen suave, estilo vectorial moderno de app fintech am
 | `amigos` | Dos tazas de api humeantes chocando, violeta y dorada, con destellos. |
 | `colegio` | Una mochila escolar violeta con un lápiz dorado (padres de familia del curso). |
 | `barrio` | Una calle con tres casitas en la ladera y un nevado pequeño detrás (vecinos del barrio). |
+
+
+## 12. Bienvenida guiada y estados vacíos nuevos
+
+Para el recorrido de 3 pasos de la primera vez y los vacíos de Avisos, Favoritos y Ayuda.
+
+- **Onboarding:** `assets/images/ilustraciones/onboarding-<n>.png` · Generación 1536×1024 · Final 800×500 · Fondo transparente · Estilo común de la sección 9.
+- **Vacíos:** `assets/images/vacios/<nombre>.png` · Generación 1024×1024 · Final 600×600 · Fondo transparente · Estilo común de la sección 10.
+
+| Nombre | Sujeto |
+|---|---|
+| `onboarding-1` | Un grupo de cinco figuras pequeñas de espaldas, en ronda alrededor de una tinaja violeta con monedas doradas, con una flecha circular dorada que los rodea (juntar el pozo entre todos). |
+| `onboarding-2` | Un teléfono violeta con una lista de filas lavanda con checks verdes suaves y una moneda dorada que entra en la pantalla; un recibo dentado al lado (registrar cada aporte). |
+| `onboarding-3` | Una campana violeta con una chispa dorada, un calendario pequeño con un círculo marcado y un regalo dorado con lazo violeta (avisos y tu turno de cobrar). |
+| `vacio-notificaciones` | Una campana violeta en reposo con una pequeña luna dorada al lado (sin avisos). |
+| `vacio-favoritos` | Una estrella violeta grande con contorno punteado dorado, vacía por dentro. |
+| `vacio-ayuda` | Un salvavidas violeta y blanco con un globo de diálogo lavanda vacío encima. |
 
 ---
 

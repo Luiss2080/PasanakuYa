@@ -2,24 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, type Href } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
-import {
-  Aparece,
-  Aviso,
-  BotonRedondo,
-  Cargando,
-  Chips,
-  DeslizarFila,
-  EncabezadoApp,
-  Hoja,
-  Pantalla,
-  Pulsa,
-  Rejilla,
-  useDialogos,
-} from '../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Cargando, Chips, DeslizarFila, EncabezadoApp, Hoja, Pantalla, Pulsa, Rejilla, useDialogos } from '../src/components/ui';
 import { useAvisos } from '../src/components/useAvisos';
 import { volver } from '../src/components/useCarga';
 import { archivarAviso, marcarAviso, marcarTodosLeidos, type FilaAviso } from '../src/db/extras';
@@ -29,7 +16,7 @@ import { hoyISO } from '../src/lib/format';
 import { agruparPorFecha } from '../src/lib/historial';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros, radios, sombra } from '../src/ui/tokens';
+import { espacios, fuentes, neutros, sombra } from '../src/ui/tokens';
 
 type Filtro = 'todos' | 'sin_leer' | TipoAviso;
 
@@ -183,8 +170,8 @@ export default function Notificaciones() {
         />
       ) : (
         grupos.map((g, gi) => (
-          <View key={g.titulo} style={{ gap: espacios.s }}>
-            <Text style={estilos.grupo}>{g.titulo}</Text>
+          <View key={g.titulo} className="gap-[8px]">
+            <Text className="text-[13px] font-extra text-gris uppercase tracking-[0.6px] mt-[4px] ml-[4px]">{g.titulo}</Text>
             <Rejilla gap={espacios.s}>
               {g.items.map((a, i) => {
                 const t = TIPOS_AVISO[a.tipo as TipoAviso] ?? TIPOS_AVISO.reglas;
@@ -212,29 +199,29 @@ export default function Notificaciones() {
                         onLongPress={() => menu(a)}
                         accessibilityLabel={`${a.leido_en ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`}
                         accessibilityHint="Mantén presionado para más opciones"
-                        style={[estilos.fila, !a.leido_en && estilos.sinLeer]}
+                        className={`flex-row items-start gap-[12px] pr-[36px] bg-white rounded-tarjeta p-[16px] shadow-hoja ${!a.leido_en ? 'border-[1.5px] border-claro' : ''}`}
                       >
-                        <View style={[estilos.icono, { backgroundColor: fondo }]}>
+                        <View className="w-[46px] h-[46px] rounded-[15px] items-center justify-center" style={{ backgroundColor: fondo }}>
                           <Ionicons
                             name={t.icono as keyof typeof Ionicons.glyphMap}
                             size={22}
                             color={color}
                           />
                         </View>
-                        <View style={{ flex: 1, gap: 2 }}>
+                        <View className="flex-1 gap-[2px]">
                           <Text
-                            style={[estilos.titulo, a.leido_en && { fontFamily: fuentes.negrita }]}
+                            className="text-[15px] font-extra text-tinta" style={a.leido_en && { fontFamily: fuentes.negrita }}
                             numberOfLines={2}
                           >
                             {a.titulo}
                           </Text>
-                          <Text style={estilos.mensaje} numberOfLines={3}>
+                          <Text className="text-[13.5px] text-gris leading-[19px]" numberOfLines={3}>
                             {a.mensaje}
                           </Text>
-                          <Text style={estilos.hora}>{cuando(a.creado_en.slice(0, 10), hoy)}</Text>
+                          <Text className="text-[12px] text-marca font-negrita mt-[2px]">{cuando(a.creado_en.slice(0, 10), hoy)}</Text>
                         </View>
                         {!a.leido_en ? (
-                          <View style={estilos.punto} accessibilityElementsHidden />
+                          <View className="w-[10px] h-[10px] rounded-[5px] bg-primario mt-[6px]" accessibilityElementsHidden />
                         ) : null}
                       </Pulsa>
                       {/* Fuera de la fila: un botón no puede contener otro. */}
@@ -242,7 +229,7 @@ export default function Notificaciones() {
                         onPress={() => menu(a)}
                         accessibilityLabel={`Opciones de ${a.titulo}`}
                         hitSlop={10}
-                        style={estilos.mas}
+                        className="absolute bottom-[12px] right-[10px] p-[4px]"
                       >
                         <Ionicons name="ellipsis-vertical" size={18} color={neutros.gris} />
                       </Pulsa>
@@ -255,50 +242,8 @@ export default function Notificaciones() {
         ))
       )}
       {datos && datos.length ? (
-        <Text style={estilos.ayuda}>Desliza un aviso a la izquierda para archivarlo.</Text>
+        <Text className="text-center text-[12.5px] text-gris">Desliza un aviso a la izquierda para archivarlo.</Text>
       ) : null}
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  grupo: {
-    fontSize: 13,
-    fontFamily: fuentes.extra,
-    color: neutros.gris,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    marginTop: espacios.xs,
-    marginLeft: espacios.xs,
-  },
-  fila: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: espacios.m,
-    paddingRight: 36,
-    backgroundColor: neutros.blanco,
-    borderRadius: radios.tarjeta,
-    padding: espacios.l,
-    ...sombra,
-  },
-  sinLeer: { borderWidth: 1.5, borderColor: colores.claro },
-  icono: {
-    width: 46,
-    height: 46,
-    borderRadius: 15,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  titulo: { fontSize: 15, fontFamily: fuentes.extra, color: neutros.tinta },
-  mensaje: { fontSize: 13.5, color: neutros.gris, lineHeight: 19 },
-  hora: { fontSize: 12, color: colores.secundario, fontFamily: fuentes.negrita, marginTop: 2 },
-  punto: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: colores.primario,
-    marginTop: 6,
-  },
-  mas: { position: 'absolute', bottom: 12, right: 10, padding: 4 },
-  ayuda: { textAlign: 'center', fontSize: 12.5, color: neutros.gris },
-});

@@ -9,11 +9,13 @@ import { colores } from '../theme';
 import { categoria } from '../ui/imagenes';
 import { degradados, espacios, fuentes, neutros, radios, sombra } from '../ui/tokens';
 import { Text } from './Texto';
-import { Campo, Chips, FondoDegradado, Insignia, Pulsa } from './ui';
+import { Campo, Chips, FondoDegradado, Insignia, Pulsa, useProgreso } from './ui';
 
 /** Barra de avance con degradado de marca. */
 export function Progreso({ valor, alto = 10, claro }: { valor: number; alto?: number; claro?: boolean }) {
   const pct = Math.max(0, Math.min(1, valor));
+  // La barra crece desde cero al aparecer.
+  const crece = useProgreso({ duracion: 850, clave: pct });
   return (
     <View
       style={[estilos.pista, { height: alto, borderRadius: alto / 2 }, claro && { backgroundColor: 'rgba(255,255,255,0.25)' }]}
@@ -21,7 +23,7 @@ export function Progreso({ valor, alto = 10, claro }: { valor: number; alto?: nu
       accessibilityValue={{ min: 0, max: 100, now: Math.round(pct * 100) }}
     >
       {pct > 0 ? (
-        <View style={{ width: `${Math.max(4, pct * 100)}%`, height: alto, borderRadius: alto / 2, overflow: 'hidden' }}>
+        <View style={{ width: `${Math.max(4, pct * 100) * crece}%`, height: alto, borderRadius: alto / 2, overflow: 'hidden' }}>
           <FondoDegradado colores={claro ? degradados.dorado : degradados.icono} direccion="horizontal" />
         </View>
       ) : null}
@@ -64,10 +66,13 @@ type TarjetaProps = {
   participantes: number;
   resumen: Resumen;
   onPress: () => void;
+  /** Si se indica, muestra la estrella para marcar o quitar de favoritos. */
+  favorito?: boolean;
+  onFavorito?: () => void;
 };
 
 /** Tarjeta de un pasanaku: categoría, estado, pozo, ronda actual y avance. */
-export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, participantes, resumen: r, onPress }: TarjetaProps) {
+export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, participantes, resumen: r, onPress, favorito, onFavorito }: TarjetaProps) {
   const estado = ESTADOS_GRUPO[r.estado];
   const hoy = hoyISO();
   const detalleRonda =
@@ -89,6 +94,11 @@ export function TarjetaPasanaku({ nombre, categoria: cat, monto, frecuencia, par
           </Text>
         </View>
         <Insignia texto={estado.texto} tono={estado.tono} />
+        {onFavorito ? (
+          <Pulsa onPress={onFavorito} hitSlop={10} accessibilityLabel={favorito ? `Quitar ${nombre} de favoritos` : `Marcar ${nombre} como favorito`} accessibilityState={{ selected: !!favorito }}>
+            <Ionicons name={favorito ? 'star' : 'star-outline'} size={22} color={favorito ? colores.dorado : neutros.gris} />
+          </Pulsa>
+        ) : null}
       </View>
       <View style={estilos.tarjetaPozo}>
         <View style={{ flex: 1 }}>

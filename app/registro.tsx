@@ -39,14 +39,14 @@ export default function Registro() {
         <Hoja relleno={espacios.xl} style={{ gap: espacios.l }} curva>
           <TituloSeccion titulo="Tus datos" subtitulo="Quedan guardados solo en este teléfono" />
           <Campo etiqueta="Nombre y apellido" icono="person" placeholder="Por ejemplo, Carmen Quispe" value={nombre} onChangeText={setNombre} error={errores.nombre} autoCapitalize="words" />
-          <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={telefono} onChangeText={setTelefono} error={errores.telefono} keyboardType="phone-pad" ayuda="Se usa en los comprobantes que compartís" />
+          <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={telefono} onChangeText={setTelefono} error={errores.telefono} keyboardType="phone-pad" ayuda="Se usa en los comprobantes que compartes" />
           <Campo etiqueta="Usuario" icono="at" placeholder="carmen.q" value={usuario} onChangeText={setUsuario} error={errores.usuario} autoCapitalize="none" ayuda="Sin espacios ni tildes" />
           <Campo etiqueta="Contraseña" icono="lock-closed" placeholder={`Al menos ${CLAVE_MIN} caracteres`} secreto value={clave} onChangeText={setClave} error={errores.clave} />
-          <Campo etiqueta="Repetir contraseña" icono="lock-closed" placeholder="Escribila otra vez" secreto value={repetir} onChangeText={setRepetir} error={errores.repetir} onSubmitEditing={enviar} />
+          <Campo etiqueta="Repetir contraseña" icono="lock-closed" placeholder="Escríbela otra vez" secreto value={repetir} onChangeText={setRepetir} error={errores.repetir} onSubmitEditing={enviar} />
           {errores.general ? <Text style={estilos.error}>{errores.general}</Text> : null}
           <BotonDegradado texto="Crear cuenta" icono="person-add-outline" onPress={enviar} cargando={enviando} />
           <View style={estilos.nota}>
-            <Text style={estilos.notaTexto}>Los participantes no se registran: vos les das acceso desde su ficha para que vean su turno y sus aportes.</Text>
+            <Text style={estilos.notaTexto}>Los participantes no se registran: tú les das acceso desde su ficha para que vean su turno y sus aportes.</Text>
           </View>
         </Hoja>
       </Aparece>

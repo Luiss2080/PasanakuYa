@@ -52,7 +52,7 @@ export default function DetallePasanaku() {
     if (!datos) return;
     const ok = await confirmar({
       titulo: 'Borrar pasanaku',
-      mensaje: `¿Seguro que querés borrarlo? Se borran ${datos.participantes.length} participantes, ${datos.rondas.length} rondas y ${datos.aportes.length} aportes. Esta acción no se puede deshacer.`,
+      mensaje: `¿Seguro que quieres borrarlo? Se borran ${datos.participantes.length} participantes, ${datos.rondas.length} rondas y ${datos.aportes.length} aportes. Esta acción no se puede deshacer.`,
       icono: 'trash-outline',
       textoAceptar: 'Borrar',
       peligro: true,
@@ -62,7 +62,7 @@ export default function DetallePasanaku() {
       await borrarGrupo(db, grupoId);
       router.replace('/pasanakus');
     } catch {
-      void avisar({ titulo: 'No se pudo borrar. Intentá de nuevo.', tipo: 'error' });
+      void avisar({ titulo: 'No se pudo borrar. Intenta de nuevo.', tipo: 'error' });
     }
   }
 
@@ -90,7 +90,7 @@ export default function DetallePasanaku() {
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
     >
       {error ? (
-        <Aviso titulo="No se pudo cargar" mensaje="Intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
+        <Aviso titulo="No se pudo cargar" mensaje="Intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
       ) : !datos || !g || !r ? (
         <Cargando filas={4} />
       ) : (
@@ -130,8 +130,8 @@ export default function DetallePasanaku() {
           {r.estado === 'por_iniciar' ? (
             <Aparece indice={2}>
               <Aviso
-                titulo={datos.participantes.length < 2 ? 'Sumá a los participantes' : 'Generá el calendario de turnos'}
-                mensaje={datos.participantes.length < 2 ? 'Se necesitan al menos 2 personas para empezar.' : 'Elegí el orden de la lista o hacé el sorteo delante del grupo.'}
+                titulo={datos.participantes.length < 2 ? 'Suma a los participantes' : 'Genera el calendario de turnos'}
+                mensaje={datos.participantes.length < 2 ? 'Se necesitan al menos 2 personas para empezar.' : 'Elige el orden de la lista o haz el sorteo delante del grupo.'}
                 imagen={datos.participantes.length < 2 ? imagenes.vacios.participantes : imagenes.ilustraciones.calendario}
                 accion={datos.participantes.length < 2 ? 'Sumar participantes' : 'Generar calendario'}
                 iconoAccion={datos.participantes.length < 2 ? 'person-add-outline' : 'shuffle'}
@@ -183,7 +183,7 @@ export default function DetallePasanaku() {
                         detalle={`Debe ${d.rondas.length === 1 ? 'la ronda' : 'las rondas'} ${d.rondas.join(', ')} · ${formatearMonto(d.monto)}`}
                         onPress={() =>
                           opciones(d.nombre, [
-                            { icono: 'logo-whatsapp', texto: 'Recordar por WhatsApp', detalle: p?.telefono ? `Al ${p.telefono}` : 'Sin teléfono: elegís el chat', onPress: () => void abrirWhatsapp(p?.telefono, textoRecordatorio({ nombre: d.nombre, grupo: g.nombre, rondas: d.rondas, monto: d.monto })) },
+                            { icono: 'logo-whatsapp', texto: 'Recordar por WhatsApp', detalle: p?.telefono ? `Al ${p.telefono}` : 'Sin teléfono: eliges el chat', onPress: () => void abrirWhatsapp(p?.telefono, textoRecordatorio({ nombre: d.nombre, grupo: g.nombre, rondas: d.rondas, monto: d.monto })) },
                             { icono: 'cash-outline', texto: `Cobrar la ronda ${d.rondas[0]}`, onPress: () => router.push(`/ronda/${datos.rondas.find((x) => x.numero === d.rondas[0])?.id}`) },
                             { icono: 'person-outline', texto: 'Ver ficha y puntualidad', onPress: () => router.push(`/participante/${d.participanteId}`) },
                           ])

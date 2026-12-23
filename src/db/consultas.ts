@@ -254,7 +254,7 @@ export async function darAcceso(db: SQLiteDatabase, participanteId: number, d: {
   if (eu) return { ok: false, campo: 'usuario', error: eu };
   const existente = await buscarUsuario(db, d.usuario);
   if (existente) {
-    if (existente.rol !== 'participante') return { ok: false, campo: 'usuario', error: 'Ese usuario es de un organizador. Elegí otro' };
+    if (existente.rol !== 'participante') return { ok: false, campo: 'usuario', error: 'Ese usuario es de un organizador. Elige otro' };
     await db.runAsync('UPDATE participantes SET usuario_id = ? WHERE id = ?', existente.id, participanteId);
     return { ok: true, vinculado: true };
   }
@@ -286,7 +286,7 @@ export async function usuarioDeAcceso(db: SQLiteDatabase, usuarioId: number | nu
 export async function guardarCalendario(db: SQLiteDatabase, grupoId: number, beneficiarios: number[]): Promise<void> {
   const d = await cargarGrupo(db, grupoId);
   if (!d) throw new Error('El pasanaku ya no existe');
-  if (d.aportes.length || d.rondas.some((r) => r.entregada_en)) throw new Error('El pasanaku ya tiene aportes: para cambiar turnos usá el intercambio');
+  if (d.aportes.length || d.rondas.some((r) => r.entregada_en)) throw new Error('El pasanaku ya tiene aportes: para cambiar turnos usa el intercambio');
   const error = validarCalendario(beneficiarios, d.participantes);
   if (error) throw new Error(error);
   const fechas = fechasRondas(d.grupo.fecha_inicio, d.grupo.frecuencia, beneficiarios.length);

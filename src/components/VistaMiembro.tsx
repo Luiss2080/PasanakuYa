@@ -46,7 +46,7 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
             </View>
           </View>
           <View style={estilos.estado}>
-            <Text style={estilos.detalle}>{v.debo > 0 ? `Debés ${v.rondasDebo.length === 1 ? 'la ronda' : 'las rondas'} ${v.rondasDebo.join(', ')}` : 'Estás al día'}</Text>
+            <Text style={estilos.detalle}>{v.debo > 0 ? `Debes ${v.rondasDebo.length === 1 ? 'la ronda' : 'las rondas'} ${v.rondasDebo.join(', ')}` : 'Estás al día'}</Text>
             <Text style={[estilos.grande, { color: v.debo > 0 ? colores.peligro : colores.exito }]}>{v.debo > 0 ? formatearMonto(v.debo) : '¡Al día!'}</Text>
           </View>
           <View style={estilos.chips}>
@@ -84,7 +84,7 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
       ) : null}
 
       <Aparece indice={2} style={{ gap: espacios.m }}>
-        <TituloSeccion titulo="Calendario" subtitulo="Quién recibe cada ronda y cómo vas vos" />
+        <TituloSeccion titulo="Calendario" subtitulo="Quién recibe cada ronda y cómo vas tú" />
         <Hoja relleno={espacios.m}>
           {v.calendario.length === 0 ? (
             <Text style={estilos.detalle}>El organizador todavía no generó el calendario.</Text>
@@ -94,7 +94,7 @@ export function VistaMiembro({ m, onAceptar, aceptando }: Props) {
               return (
                 <View key={c.numero}>
                   {i > 0 ? <Separador /> : null}
-                  <View style={[estilos.ronda, c.esYo && estilos.rondaMia]} accessible accessibilityLabel={`Ronda ${c.numero}, ${fechaMedia(c.fecha)}, recibe ${c.esYo ? 'vos' : c.beneficiario}, tu aporte: ${e.texto}`}>
+                  <View style={[estilos.ronda, c.esYo && estilos.rondaMia]} accessible accessibilityLabel={`Ronda ${c.numero}, ${fechaMedia(c.fecha)}, recibe ${c.esYo ? 'tú' : c.beneficiario}, tu aporte: ${e.texto}`}>
                     <View style={[estilos.numero, c.entregada && estilos.numeroHecho]}>
                       <Text style={[estilos.numeroTexto, c.entregada && { color: colores.exito }]}>{c.numero}</Text>
                     </View>

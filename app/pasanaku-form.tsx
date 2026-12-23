@@ -69,12 +69,12 @@ export default function FormPasanaku() {
         router.back();
       } else {
         const nuevo = await crearGrupo(db, usuario!.id, { ...datos, reglas });
-        await avisar({ titulo: 'Pasanaku creado', mensaje: 'Ahora sumá a los participantes y generá el calendario de turnos.', tipo: 'exito', textoAceptar: 'Sumar participantes' });
+        await avisar({ titulo: 'Pasanaku creado', mensaje: 'Ahora suma a los participantes y genera el calendario de turnos.', tipo: 'exito', textoAceptar: 'Sumar participantes' });
         router.replace(`/pasanaku/${nuevo}`);
         router.push(`/participantes/${nuevo}`);
       }
     } catch (e) {
-      void avisar({ titulo: 'No se pudo guardar. Intentá de nuevo.', mensaje: e instanceof Error ? e.message : undefined, tipo: 'error' });
+      void avisar({ titulo: 'No se pudo guardar. Intenta de nuevo.', mensaje: e instanceof Error ? e.message : undefined, tipo: 'error' });
     } finally {
       setGuardando(false);
     }

@@ -42,7 +42,7 @@ export default function Ayuda() {
       </Aparece>
 
       <Aparece indice={1} style={{ gap: espacios.m }}>
-        <TituloSeccion titulo="Preguntas frecuentes" subtitulo="Tocá una para ver la respuesta" />
+        <TituloSeccion titulo="Preguntas frecuentes" subtitulo="Toca una para ver la respuesta" />
         {preguntas.length ? (
           preguntas.map((p, i) => (
             <Acordeon key={p.id} titulo={p.pregunta} icono={p.icono as keyof typeof Ionicons.glyphMap} variante={i % 2 ? 'oscuro' : 'marca'} abierto={abierta === p.id} onAlternar={() => setAbierta(abierta === p.id ? null : p.id)}>
@@ -50,14 +50,14 @@ export default function Ayuda() {
             </Acordeon>
           ))
         ) : (
-          <Aviso titulo="Sin resultados" mensaje="Probá con otra palabra o mandá un reclamo." imagen={imagenes.vacios.ayuda} />
+          <Aviso titulo="Sin resultados" mensaje="Prueba con otra palabra o manda un reclamo." imagen={imagenes.vacios.ayuda} />
         )}
       </Aparece>
 
       <Aparece indice={2} style={{ gap: espacios.m }}>
-        <TituloSeccion titulo="¿Aún necesitás ayuda?" subtitulo={rol === 'organizador' ? 'Atendé lo que te consultan' : 'Contale al organizador qué pasó'} />
+        <TituloSeccion titulo="¿Aún necesitas ayuda?" subtitulo={rol === 'organizador' ? 'Atiende lo que te consultan' : 'Contale al organizador qué pasó'} />
         <Hoja relleno={espacios.m}>
-          <OpcionHoja icono="chatbubbles" texto={rol === 'organizador' ? 'Reclamos de participantes' : 'Mis reclamos'} detalle={rol === 'organizador' ? 'Revisalos y respondé' : 'Mandá uno nuevo y seguí su estado'} onPress={() => router.push('/reclamos')} />
+          <OpcionHoja icono="chatbubbles" texto={rol === 'organizador' ? 'Reclamos de participantes' : 'Mis reclamos'} detalle={rol === 'organizador' ? 'Revísalos y responde' : 'Manda uno nuevo y sigue su estado'} onPress={() => router.push('/reclamos')} />
           <Separador />
           <OpcionHoja icono="play-circle" texto="Ver la bienvenida otra vez" detalle="Los 3 pasos de cómo funciona" onPress={() => router.push('/bienvenida?repetir=1')} />
           <Separador />

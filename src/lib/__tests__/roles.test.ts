@@ -8,7 +8,7 @@ describe('roles', () => {
     expect(puede(null, 'aceptar_reglas')).toBe(false);
   });
   it('valida usuario y contraseña', () => {
-    expect(validarUsuario('')).toBe('Completá este campo');
+    expect(validarUsuario('')).toBe('Completa este campo');
     expect(validarUsuario('ab')).toMatch(/3 caracteres/);
     expect(validarUsuario('josé')).toMatch(/sin espacios/);
     expect(validarUsuario('carmen.q')).toBeNull();

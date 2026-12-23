@@ -23,6 +23,6 @@ table{width:100%;border-collapse:collapse;margin:16px 0}td{padding:10px 24px;bor
 <div class="monto">${escapar(formatearMonto(c.monto))}</div>
 <div class="estado">${c.aTiempo ? 'Pagado a tiempo' : 'Pagado fuera de fecha'}</div>
 <table>${fila('Pasanaku', c.grupo)}${fila('Ronda', String(c.ronda))}${fila('Participante', c.participante)}${fila('Fecha de pago', fechaCorta(c.fecha))}${fila('Fecha límite', fechaCorta(c.fechaLimite))}${fila('Método', textoMetodo(c.metodo))}${fila('Recibió', c.organizador)}${c.nota ? fila('Nota', c.nota) : ''}</table>
-<div class="pie">Comprobante generado sin conexión. Guardalo como respaldo de tu aporte.</div>
+<div class="pie">Comprobante generado sin conexión. Guárdalo como respaldo de tu aporte.</div>
 </div></body></html>`;
 }

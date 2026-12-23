@@ -12,9 +12,9 @@ import { imagenes } from '../src/ui/imagenes';
 import { espacios, fuentes, neutros } from '../src/ui/tokens';
 
 const PASOS = [
-  { titulo: 'Juntá el pozo entre todos', texto: 'Cada ronda todos ponen la misma cuota y uno, por turno, se lleva el pozo completo. Sin cuaderno y sin enredos.' },
-  { titulo: 'Registrá cada aporte', texto: 'Anotá quién pagó, cuándo y cómo. Cada aporte genera su comprobante para mandar por WhatsApp.' },
-  { titulo: 'Avisos a tiempo', texto: 'Te recordamos el aporte que vence y el día de tu turno de cobrar. Vos elegís cuántos días antes.' },
+  { titulo: 'Junta el pozo entre todos', texto: 'Cada ronda todos ponen la misma cuota y uno, por turno, se lleva el pozo completo. Sin cuaderno y sin enredos.' },
+  { titulo: 'Registra cada aporte', texto: 'Anota quién pagó, cuándo y cómo. Cada aporte genera su comprobante para mandar por WhatsApp.' },
+  { titulo: 'Avisos a tiempo', texto: 'Te recordamos el aporte que vence y el día de tu turno de cobrar. Vos eliges cuántos días antes.' },
 ];
 
 /** Bienvenida guiada de 3 pasos: la primera vez que se abre la app (o desde Ayuda). */

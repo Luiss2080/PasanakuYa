@@ -74,11 +74,11 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
     >
       {error ? (
-        <Aviso titulo="No se pudo cargar" mensaje="Intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
+        <Aviso titulo="No se pudo cargar" mensaje="Intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
       ) : !datos ? (
         <Cargando filas={4} />
       ) : !datos.length ? (
-        <Aviso titulo="Todavía no hay datos" mensaje="Creá un pasanaku y registrá aportes para ver tus estadísticas." imagen={imagenes.vacios.pasanakus} accion="Crear pasanaku" onAccion={() => router.push('/pasanaku-form')} />
+        <Aviso titulo="Todavía no hay datos" mensaje="Crea un pasanaku y registra aportes para ver tus estadísticas." imagen={imagenes.vacios.pasanakus} accion="Crear pasanaku" onAccion={() => router.push('/pasanaku-form')} />
       ) : (
         <>
           <Aparece>
@@ -187,7 +187,7 @@ function DelParticipante({ usuarioId }: { usuarioId: number }) {
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
     >
       {error ? (
-        <Aviso titulo="No se pudo cargar" mensaje="Intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
+        <Aviso titulo="No se pudo cargar" mensaje="Intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
       ) : !datos ? (
         <Cargando filas={4} />
       ) : !datos.mios.length ? (
@@ -207,7 +207,7 @@ function DelParticipante({ usuarioId }: { usuarioId: number }) {
             <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>
               <View style={estilos.filaDatos}>
                 <Dato icono="gift" valor={datos.recibido} texto="recibido en pozos" />
-                <Dato icono="alert-circle" valor={debo} texto="debés hoy" variante="oscuro" />
+                <Dato icono="alert-circle" valor={debo} texto="debes hoy" variante="oscuro" />
               </View>
             </Hoja>
           </Aparece>

@@ -49,8 +49,8 @@ export default function Login() {
 
   async function enviar() {
     const nuevos: typeof errores = {};
-    if (!usuario.trim()) nuevos.usuario = 'Completá este campo';
-    if (!clave) nuevos.clave = 'Completá este campo';
+    if (!usuario.trim()) nuevos.usuario = 'Completa este campo';
+    if (!clave) nuevos.clave = 'Completa este campo';
     setErrores(nuevos);
     if (Object.keys(nuevos).length) return;
     setEnviando(true);
@@ -64,7 +64,7 @@ export default function Login() {
       titulo: '¿Olvidaste tu contraseña?',
       icono: 'key-outline',
       mensaje:
-        'PasanakuYa guarda las cuentas solo en este teléfono, sin servidor.\n\n• Si sos participante: pedile al organizador que te dé un acceso nuevo desde tu ficha.\n• Si sos organizador: creá una cuenta nueva y, si tenés un respaldo, restauralo desde Ajustes → Respaldo.',
+        'PasanakuYa guarda las cuentas solo en este teléfono, sin servidor.\n\n• Si eres participante: pídele al organizador que te dé un acceso nuevo desde tu ficha.\n• Si eres organizador: crea una cuenta nueva y, si tienes un respaldo, restauralo desde Ajustes → Respaldo.',
       textoAceptar: 'Entendido',
     });
   }
@@ -85,7 +85,7 @@ export default function Login() {
 
         <Aparece style={estilos.contenedorHoja}>
           <Hoja relleno={espacios.xl} style={estilos.hoja}>
-            <TituloSeccion titulo="Iniciar sesión" subtitulo="Entrá para ver tus pasanakus, turnos y aportes" />
+            <TituloSeccion titulo="Iniciar sesión" subtitulo="Entra para ver tus pasanakus, turnos y aportes" />
             <Campo
               etiqueta="Usuario"
               icono="person"
@@ -144,7 +144,7 @@ export default function Login() {
             <BotonDegradado texto="Iniciar sesión" icono="log-in-outline" onPress={enviar} cargando={enviando} />
 
             <View style={estilos.registro}>
-              <Text style={estilos.registroTexto}>¿Organizás un pasanaku?</Text>
+              <Text style={estilos.registroTexto}>¿Organizas un pasanaku?</Text>
               <Pressable accessibilityRole="link" onPress={() => router.push('/registro')} hitSlop={8}>
                 <Text style={estilos.enlaceTexto}>Crear cuenta</Text>
               </Pressable>

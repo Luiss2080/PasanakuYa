@@ -34,7 +34,7 @@ export default function Participantes() {
 
   function abrir(p?: Participante) {
     if (datos?.empezado && !p) {
-      void avisar({ titulo: 'El pasanaku ya empezó', mensaje: 'Con aportes registrados ya no se pueden sumar personas. Creá un pasanaku nuevo para la próxima vuelta.', tipo: 'aviso' });
+      void avisar({ titulo: 'El pasanaku ya empezó', mensaje: 'Con aportes registrados ya no se pueden sumar personas. Crea un pasanaku nuevo para la próxima vuelta.', tipo: 'aviso' });
       return;
     }
     setErrores({});
@@ -42,7 +42,7 @@ export default function Participantes() {
   }
 
   async function avisarCalendario(borrado: boolean) {
-    if (borrado) await avisar({ titulo: 'Calendario reiniciado', mensaje: 'Cambió la cantidad de cupos: volvé a generar el calendario de turnos.', tipo: 'aviso' });
+    if (borrado) await avisar({ titulo: 'Calendario reiniciado', mensaje: 'Cambió la cantidad de cupos: vuelve a generar el calendario de turnos.', tipo: 'aviso' });
   }
 
   async function guardar() {
@@ -51,7 +51,7 @@ export default function Participantes() {
     const e = validarParticipante({ nombre: form.nombre, telefono: form.telefono, cupos: form.cupos, nombresUsados: usados });
     setErrores(e);
     if (Object.keys(e).length) return;
-    if (!form.id && datos.rondas.length && !(await confirmar({ titulo: 'Volver a generar el calendario', mensaje: 'El calendario ya está armado. Si sumás a alguien, se borra y hay que generarlo otra vez.', icono: 'calendar-outline', textoAceptar: 'Sumar igual' }))) return;
+    if (!form.id && datos.rondas.length && !(await confirmar({ titulo: 'Volver a generar el calendario', mensaje: 'El calendario ya está armado. Si sumas a alguien, se borra y hay que generarlo otra vez.', icono: 'calendar-outline', textoAceptar: 'Sumar igual' }))) return;
     setGuardando(true);
     try {
       const r = form.id ? await actualizarParticipante(db, form.id, form) : await crearParticipante(db, gid, form);
@@ -59,7 +59,7 @@ export default function Participantes() {
       await recargar();
       await avisarCalendario(r.calendarioBorrado);
     } catch (err) {
-      void avisar({ titulo: 'No se pudo guardar. Intentá de nuevo.', mensaje: err instanceof Error ? err.message : undefined, tipo: 'error' });
+      void avisar({ titulo: 'No se pudo guardar. Intenta de nuevo.', mensaje: err instanceof Error ? err.message : undefined, tipo: 'error' });
     } finally {
       setGuardando(false);
     }
@@ -70,7 +70,7 @@ export default function Participantes() {
       void avisar({ titulo: 'No se puede quitar', mensaje: 'El pasanaku ya tiene aportes: quitar a alguien cambiaría el pozo de todos.', tipo: 'aviso' });
       return;
     }
-    const ok = await confirmar({ titulo: `Quitar a ${p.nombre}`, mensaje: `¿Seguro que querés borrarlo? Esta acción no se puede deshacer.${datos?.rondas.length ? ' El calendario se vuelve a generar.' : ''}`, icono: 'person-remove-outline', textoAceptar: 'Quitar', peligro: true });
+    const ok = await confirmar({ titulo: `Quitar a ${p.nombre}`, mensaje: `¿Seguro que quieres borrarlo? Esta acción no se puede deshacer.${datos?.rondas.length ? ' El calendario se vuelve a generar.' : ''}`, icono: 'person-remove-outline', textoAceptar: 'Quitar', peligro: true });
     if (!ok) return;
     try {
       const r = await borrarParticipante(db, p.id);
@@ -120,7 +120,7 @@ export default function Participantes() {
           </Aparece>
           {datos.participantes.length === 0 ? (
             <Aparece indice={1}>
-              <Aviso titulo="Todavía no hay participantes" mensaje="Sumá a cada persona con su celular para mandarle recordatorios y comprobantes." imagen={imagenes.vacios.participantes} accion="Sumar participante" iconoAccion="person-add-outline" onAccion={() => abrir()} />
+              <Aviso titulo="Todavía no hay participantes" mensaje="Suma a cada persona con su celular para mandarle recordatorios y comprobantes." imagen={imagenes.vacios.participantes} accion="Sumar participante" iconoAccion="person-add-outline" onAccion={() => abrir()} />
             </Aparece>
           ) : (
             <Aparece indice={1}>

@@ -50,8 +50,8 @@ export default function Ajustes() {
 
   async function guardarClave() {
     const e: typeof erroresClave = {};
-    if (!actual) e.actual = 'Completá este campo';
-    if (nueva.length < CLAVE_MIN) e.nueva = `Usá al menos ${CLAVE_MIN} caracteres`;
+    if (!actual) e.actual = 'Completa este campo';
+    if (nueva.length < CLAVE_MIN) e.nueva = `Usa al menos ${CLAVE_MIN} caracteres`;
     if (repetir !== nueva) e.repetir = 'Las contraseñas no coinciden';
     setErroresClave(e);
     if (Object.keys(e).length) return;
@@ -66,7 +66,7 @@ export default function Ajustes() {
     setActual('');
     setNueva('');
     setRepetir('');
-    void avisar({ titulo: 'Contraseña cambiada', mensaje: 'La próxima vez entrá con la contraseña nueva.', tipo: 'exito' });
+    void avisar({ titulo: 'Contraseña cambiada', mensaje: 'La próxima vez entra con la contraseña nueva.', tipo: 'exito' });
   }
 
   async function guardarElAvatar(a: Avatar | null) {
@@ -161,7 +161,7 @@ export default function Ajustes() {
         <Text style={estilos.pie}>PasanakuYa {Constants.expoConfig?.version ?? ''} · Funciona sin internet. Los datos se guardan solo en este teléfono.</Text>
       </Aparece>
 
-      <HojaApp visible={!!hojaAvatar} titulo="Tu avatar" subtitulo="Elegí un ícono y un color" onCerrar={() => setHojaAvatar(null)}>
+      <HojaApp visible={!!hojaAvatar} titulo="Tu avatar" subtitulo="Elige un ícono y un color" onCerrar={() => setHojaAvatar(null)}>
         {hojaAvatar ? (
           <View style={{ gap: espacios.l, paddingTop: espacios.m }}>
             <View style={{ alignItems: 'center' }}>
@@ -201,7 +201,7 @@ export default function Ajustes() {
         <View style={{ gap: espacios.l, paddingTop: espacios.m }}>
           <Campo etiqueta="Contraseña actual" icono="lock-closed" placeholder="Tu contraseña" value={actual} onChangeText={setActual} error={erroresClave.actual} secreto />
           <Campo etiqueta="Contraseña nueva" icono="key" placeholder="Nueva contraseña" value={nueva} onChangeText={setNueva} error={erroresClave.nueva} secreto />
-          <Campo etiqueta="Repetí la contraseña nueva" icono="key" placeholder="Repetir" value={repetir} onChangeText={setRepetir} error={erroresClave.repetir} secreto />
+          <Campo etiqueta="Repite la contraseña nueva" icono="key" placeholder="Repetir" value={repetir} onChangeText={setRepetir} error={erroresClave.repetir} secreto />
           <BotonDegradado texto="Cambiar contraseña" icono="checkmark" onPress={guardarClave} cargando={guardandoClave} />
         </View>
       </HojaApp>

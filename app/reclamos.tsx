@@ -223,7 +223,7 @@ export default function Reclamos() {
             datos
               ? organizador
                 ? `${contar('abierto')} sin revisar`
-                : 'Seguí el estado de cada uno'
+                : 'Sigue el estado de cada uno'
               : 'Cargando…'
           }
           onAtras={volver(router)}
@@ -265,7 +265,7 @@ export default function Reclamos() {
       {error ? (
         <Aviso
           titulo="No se pudo cargar"
-          mensaje="Intentá de nuevo."
+          mensaje="Intenta de nuevo."
           icono="alert-circle-outline"
           accion="Reintentar"
           onAccion={recargar}
@@ -284,7 +284,7 @@ export default function Reclamos() {
           mensaje={
             organizador
               ? 'Cuando un participante reclame un pago, el monto o su turno, lo vas a ver acá.'
-              : '¿Un pago no figura o el monto está mal? Contáselo al organizador.'
+              : '¿Un pago no figura o el monto está mal? Cuéntaselo al organizador.'
           }
           imagen={imagenes.vacios.ayuda}
           accion={!organizador && datos.pasanakus.length ? 'Nuevo reclamo' : undefined}
@@ -327,7 +327,7 @@ export default function Reclamos() {
                   </View>
                 ) : null}
                 {organizador && r.estado !== 'resuelto' ? (
-                  <Text style={estilos.accion}>Tocá para atenderlo →</Text>
+                  <Text style={estilos.accion}>Toca para atenderlo →</Text>
                 ) : null}
               </Pulsa>
             </Aparece>
@@ -415,7 +415,7 @@ export default function Reclamos() {
                 <Campo
                   etiqueta="Respuesta para el participante"
                   icono="chatbubble-ellipses"
-                  placeholder="Por ejemplo: ya lo registré, revisá tus pagos"
+                  placeholder="Por ejemplo: ya lo registré, revisa tus pagos"
                   value={atender.respuesta}
                   onChangeText={(t) => setAtender({ ...atender, respuesta: t, error: undefined })}
                   error={atender.error}

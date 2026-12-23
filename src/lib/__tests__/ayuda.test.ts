@@ -8,7 +8,7 @@ describe('ayuda y reclamos', () => {
     expect(preguntasPara('organizador').some((p) => p.id === 'aporte')).toBe(true);
   });
   it('valida el reclamo', () => {
-    expect(validarReclamo({ participanteId: null, tema: 'x', detalle: 'corto' })).toEqual({ pasanaku: 'Elegí el pasanaku', tema: 'Elegí un tema', detalle: expect.stringMatching(/10 caracteres/) });
+    expect(validarReclamo({ participanteId: null, tema: 'x', detalle: 'corto' })).toEqual({ pasanaku: 'Elige el pasanaku', tema: 'Elige un tema', detalle: expect.stringMatching(/10 caracteres/) });
     expect(validarReclamo({ participanteId: 1, tema: 'pago', detalle: 'Pagué el lunes en efectivo' })).toEqual({});
   });
   it('el estado solo avanza y resolver pide respuesta', () => {

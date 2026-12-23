@@ -113,7 +113,7 @@ export default function Historial() {
       </Aparece>
 
       {error ? (
-        <Aviso titulo="No se pudo cargar" mensaje="Intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
+        <Aviso titulo="No se pudo cargar" mensaje="Intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
       ) : !datos ? (
         <Cargando filas={5} />
       ) : !datos.length ? (
@@ -139,7 +139,7 @@ export default function Historial() {
                 {s.items.map((m, i) => (
                   <View key={m.id}>
                     {i > 0 ? <Separador /> : null}
-                    <Pulsa onPress={() => abrir(m)} onLongPress={() => menuFila(m)} accessibilityLabel={`${m.titulo}, ${m.grupo}, ${formatearMonto(m.monto)}, ${fechaMedia(m.fecha)}`} accessibilityHint="Mantené presionado para más opciones" style={estilos.fila}>
+                    <Pulsa onPress={() => abrir(m)} onLongPress={() => menuFila(m)} accessibilityLabel={`${m.titulo}, ${m.grupo}, ${formatearMonto(m.monto)}, ${fechaMedia(m.fecha)}`} accessibilityHint="Mantén presionado para más opciones" style={estilos.fila}>
                       <View style={[estilos.icono, m.tipo === 'entrega' && { backgroundColor: '#DCFCE7' }]}>
                         <Ionicons name={m.tipo === 'entrega' ? 'gift' : 'arrow-down-circle'} size={22} color={m.tipo === 'entrega' ? colores.exito : colores.secundario} />
                       </View>

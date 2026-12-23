@@ -161,7 +161,7 @@ export default function Notificaciones() {
       {error ? (
         <Aviso
           titulo="No se pudo cargar"
-          mensaje="Intentá de nuevo."
+          mensaje="Intenta de nuevo."
           icono="alert-circle-outline"
           accion="Reintentar"
           onAccion={recargar}
@@ -173,7 +173,7 @@ export default function Notificaciones() {
           titulo={datos.length ? 'Nada con ese filtro' : 'Sin avisos por ahora'}
           mensaje={
             datos.length
-              ? 'Probá con «Todos».'
+              ? 'Prueba con «Todos».'
               : 'Cuando haya un aporte por vencer, un atraso o se acerque un turno, te avisamos acá.'
           }
           imagen={imagenes.vacios.notificaciones}
@@ -209,7 +209,7 @@ export default function Notificaciones() {
                       onPress={() => void abrir(a)}
                       onLongPress={() => menu(a)}
                       accessibilityLabel={`${a.leido_en ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`}
-                      accessibilityHint="Mantené presionado para más opciones"
+                      accessibilityHint="Mantén presionado para más opciones"
                       style={[estilos.fila, !a.leido_en && estilos.sinLeer]}
                     >
                       <View style={[estilos.icono, { backgroundColor: fondo }]}>
@@ -251,7 +251,7 @@ export default function Notificaciones() {
         ))
       )}
       {datos && datos.length ? (
-        <Text style={estilos.ayuda}>Deslizá un aviso a la izquierda para archivarlo.</Text>
+        <Text style={estilos.ayuda}>Desliza un aviso a la izquierda para archivarlo.</Text>
       ) : null}
     </Pantalla>
   );

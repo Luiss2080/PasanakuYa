@@ -52,7 +52,7 @@ export default function FichaParticipante() {
     await recargar();
     void avisar({
       titulo: r.vinculado ? 'Cuenta vinculada' : 'Acceso creado',
-      mensaje: r.vinculado ? 'La persona ya tenía cuenta de participante: ahora también ve este pasanaku.' : `Pasale su usuario «${acceso.usuario}» y la contraseña. Entra como participante y ve todo en solo lectura.`,
+      mensaje: r.vinculado ? 'La persona ya tenía cuenta de participante: ahora también ve este pasanaku.' : `Pásale su usuario «${acceso.usuario}» y la contraseña. Entra como participante y ve todo en solo lectura.`,
       tipo: 'exito',
     });
   }
@@ -135,7 +135,7 @@ export default function FichaParticipante() {
           </Aparece>
 
           <Aparece indice={2} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo="Historial de aportes" subtitulo="Tocá un aporte para ver su comprobante" />
+            <TituloSeccion titulo="Historial de aportes" subtitulo="Toca un aporte para ver su comprobante" />
             {datos.historial.length === 0 ? (
               <Aviso titulo="Todavía no hay rondas" mensaje="Cuando se genere el calendario vas a ver acá cada aporte." imagen={imagenes.vacios.aportes} />
             ) : (

@@ -19,7 +19,7 @@ export const PREGUNTAS: Pregunta[] = [
     id: 'aporte',
     icono: 'cash',
     pregunta: '¿Cómo registro un aporte?',
-    respuesta: 'Entrá a la ronda, tocá a la persona y elegí «Registrar aporte» con la fecha y el método (efectivo, QR o transferencia). Se genera un comprobante que podés mandar por WhatsApp.',
+    respuesta: 'Entra a la ronda, toca a la persona y elige «Registrar aporte» con la fecha y el método (efectivo, QR o transferencia). Se genera un comprobante que puedes mandar por WhatsApp.',
     rol: 'organizador',
   },
   {
@@ -44,7 +44,7 @@ export const PREGUNTAS: Pregunta[] = [
     id: 'reclamo',
     icono: 'chatbubbles',
     pregunta: '¿Y si un pago no figura?',
-    respuesta: 'Mandá un reclamo desde esta pantalla: le llega al organizador del pasanaku, que lo revisa y te responde. Podés seguir su estado acá mismo.',
+    respuesta: 'Manda un reclamo desde esta pantalla: le llega al organizador del pasanaku, que lo revisa y te responde. Puedes seguir su estado acá mismo.',
   },
 ];
 
@@ -76,10 +76,10 @@ export const DETALLE_MAX = 500;
 
 export function validarReclamo(d: { participanteId: number | null; tema: string; detalle: string }): Partial<Record<'pasanaku' | 'tema' | 'detalle', string>> {
   const e: Partial<Record<'pasanaku' | 'tema' | 'detalle', string>> = {};
-  if (d.participanteId == null) e.pasanaku = 'Elegí el pasanaku';
-  if (!TEMAS_RECLAMO.some((t) => t.valor === d.tema)) e.tema = 'Elegí un tema';
+  if (d.participanteId == null) e.pasanaku = 'Elige el pasanaku';
+  if (!TEMAS_RECLAMO.some((t) => t.valor === d.tema)) e.tema = 'Elige un tema';
   const largo = d.detalle.trim().length;
-  if (largo < DETALLE_MIN) e.detalle = `Contá qué pasó (al menos ${DETALLE_MIN} caracteres)`;
+  if (largo < DETALLE_MIN) e.detalle = `Cuenta qué pasó (al menos ${DETALLE_MIN} caracteres)`;
   else if (largo > DETALLE_MAX) e.detalle = `Máximo ${DETALLE_MAX} caracteres`;
   return e;
 }
@@ -87,6 +87,6 @@ export function validarReclamo(d: { participanteId: number | null; tema: string;
 /** El organizador solo avanza el estado: abierto → en revisión → resuelto. Resolver pide una respuesta. */
 export function validarCambioEstado(actual: EstadoReclamo, nuevo: EstadoReclamo, respuesta: string): string | null {
   if (ESTADOS_RECLAMO[nuevo].paso <= ESTADOS_RECLAMO[actual].paso) return 'El reclamo ya está en ese estado';
-  if (nuevo === 'resuelto' && respuesta.trim().length < 3) return 'Escribí la respuesta para el participante';
+  if (nuevo === 'resuelto' && respuesta.trim().length < 3) return 'Escribe la respuesta para el participante';
   return null;
 }

@@ -28,7 +28,7 @@ export default function MiPasanaku() {
       await recargar();
       void avisar({ titulo: 'Reglas aceptadas', mensaje: `Quedó registrada la fecha de hoy para la versión ${datos.regla.version}.`, tipo: 'exito' });
     } catch {
-      void avisar({ titulo: 'No se pudo guardar. Intentá de nuevo.', tipo: 'error' });
+      void avisar({ titulo: 'No se pudo guardar. Intenta de nuevo.', tipo: 'error' });
     } finally {
       setAceptando(false);
     }

@@ -57,7 +57,7 @@ export default function Reglas() {
           : { titulo: 'Sin cambios', mensaje: 'El texto es el mismo: no hace falta volver a pedir aceptación.', tipo: 'info' },
       );
     } catch {
-      setErrorTexto('No se pudo guardar. Intentá de nuevo.');
+      setErrorTexto('No se pudo guardar. Intenta de nuevo.');
     } finally {
       setGuardando(false);
     }
@@ -79,8 +79,8 @@ export default function Reglas() {
       {
         icono: 'logo-whatsapp',
         texto: 'Pedir por WhatsApp',
-        detalle: p?.telefono ?? 'Sin celular: elegís el chat',
-        onPress: () => void abrirWhatsapp(p?.telefono, `Hola ${nombre.split(' ')[0]} 👋, estas son las reglas del pasanaku «${datos.grupo.nombre}» (versión ${datos.regla!.version}):\n\n${datos.regla!.texto}\n\n¿Las aceptás? Respondé «Acepto».`),
+        detalle: p?.telefono ?? 'Sin celular: eliges el chat',
+        onPress: () => void abrirWhatsapp(p?.telefono, `Hola ${nombre.split(' ')[0]} 👋, estas son las reglas del pasanaku «${datos.grupo.nombre}» (versión ${datos.regla!.version}):\n\n${datos.regla!.texto}\n\n¿Las aceptas? Responde «Acepto».`),
       },
     ]);
   }
@@ -101,7 +101,7 @@ export default function Reglas() {
       ) : !datos ? (
         <Cargando />
       ) : !datos.regla ? (
-        <Aviso titulo="Todavía no hay reglas" mensaje="Escribí cuándo se paga, dónde se entrega el pozo y qué pasa si alguien se atrasa. Así nadie dice que no sabía." imagen={imagenes.ilustraciones.reglas} accion="Escribir reglas" iconoAccion="create-outline" onAccion={() => { setErrorTexto(null); setTexto(REGLAS_SUGERIDAS); }} />
+        <Aviso titulo="Todavía no hay reglas" mensaje="Escribe cuándo se paga, dónde se entrega el pozo y qué pasa si alguien se atrasa. Así nadie dice que no sabía." imagen={imagenes.ilustraciones.reglas} accion="Escribir reglas" iconoAccion="create-outline" onAccion={() => { setErrorTexto(null); setTexto(REGLAS_SUGERIDAS); }} />
       ) : (
         <>
           <Aparece>
@@ -128,7 +128,7 @@ export default function Reglas() {
             </Hoja>
           </Aparece>
           <Aparece indice={1} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo="Aceptación" subtitulo={pendientes.length ? `Faltan ${pendientes.length}: tocá para registrar o pedir` : 'Todos aceptaron la versión vigente'} />
+            <TituloSeccion titulo="Aceptación" subtitulo={pendientes.length ? `Faltan ${pendientes.length}: toca para registrar o pedir` : 'Todos aceptaron la versión vigente'} />
             {datos.aceptaciones.length === 0 ? (
               <Aviso titulo="Sin participantes" imagen={imagenes.vacios.participantes} />
             ) : (
@@ -157,7 +157,7 @@ export default function Reglas() {
         </>
       )}
 
-      <HojaApp visible={texto != null} titulo={datos?.regla ? 'Editar reglas' : 'Escribir reglas'} subtitulo={datos?.regla ? 'Si cambiás el texto, se crea una versión nueva' : 'Una regla por línea'} onCerrar={() => setTexto(null)}>
+      <HojaApp visible={texto != null} titulo={datos?.regla ? 'Editar reglas' : 'Escribir reglas'} subtitulo={datos?.regla ? 'Si cambias el texto, se crea una versión nueva' : 'Una regla por línea'} onCerrar={() => setTexto(null)}>
         {texto != null ? (
           <View style={{ gap: espacios.l, paddingTop: espacios.l }}>
             <Campo etiqueta="Reglas" icono="document-text" value={texto} onChangeText={setTexto} error={errorTexto} multiline />

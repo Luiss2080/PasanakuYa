@@ -75,7 +75,7 @@ export function sortearCupos(cupos: number[], azar: () => number = Math.random):
 
 /** Verifica que cada participante reciba exactamente tantas veces como cupos tiene (RP-02). */
 export function validarCalendario(beneficiarios: number[], participantes: ConCupos[]): string | null {
-  if (!participantes.length) return 'Agregá participantes antes de generar el calendario';
+  if (!participantes.length) return 'Agrega participantes antes de generar el calendario';
   if (participantes.length < 2) return 'Un pasanaku necesita al menos 2 participantes';
   const cupos = new Map(participantes.map((p) => [p.id, Math.max(1, p.cupos)]));
   const veces = new Map<number, number>();
@@ -90,7 +90,7 @@ export function validarCalendario(beneficiarios: number[], participantes: ConCup
 
 /** Intercambia los beneficiarios de dos rondas que todavía no se entregaron. */
 export function validarIntercambio(a: { numero: number; entregada: boolean }, b: { numero: number; entregada: boolean }): string | null {
-  if (a.numero === b.numero) return 'Elegí dos rondas distintas';
+  if (a.numero === b.numero) return 'Elige dos rondas distintas';
   if (a.entregada || b.entregada) return 'Una ronda ya entregada no se puede cambiar';
   return null;
 }
@@ -117,8 +117,8 @@ export const ESTADOS_APORTE: Record<EstadoAporte, { texto: string; tono: 'exito'
 
 export function validarAporte(d: { yaExiste: boolean; fecha: string; hoy: string; inicio?: string }): string | null {
   if (d.yaExiste) return MENSAJES.RP03;
-  if (!d.fecha) return 'Completá este campo';
-  if (!esFechaValida(d.fecha)) return 'Usá una fecha como 2026-12-31';
+  if (!d.fecha) return 'Completa este campo';
+  if (!esFechaValida(d.fecha)) return 'Usa una fecha como 2026-12-31';
   if (d.fecha > d.hoy) return 'La fecha del aporte no puede ser futura';
   if (d.inicio && d.fecha < sumarDias(d.inicio, -31)) return 'La fecha es muy anterior al inicio del pasanaku';
   return null;
@@ -207,8 +207,8 @@ export function resumenGrupo(d: { monto: number; participantes: ParticipanteDato
 /** Impide entregar el pozo a quien ya recibió todas las veces que le corresponden. */
 export function validarEntrega(d: { entregada: boolean; beneficiarioId: number | null; recibidas: number; cupos: number; anteriorSinEntregar: boolean }): string | null {
   if (d.entregada) return 'Este pozo ya se entregó';
-  if (d.beneficiarioId == null) return 'La ronda no tiene beneficiario: generá el calendario';
-  if (d.anteriorSinEntregar) return 'Primero entregá el pozo de la ronda anterior';
+  if (d.beneficiarioId == null) return 'La ronda no tiene beneficiario: genera el calendario';
+  if (d.anteriorSinEntregar) return 'Primero entrega el pozo de la ronda anterior';
   if (d.recibidas >= Math.max(1, d.cupos)) return MENSAJES.RP02;
   return null;
 }
@@ -247,8 +247,8 @@ export const REGLAS_SUGERIDAS = [
 
 export function validarReglas(texto: string): string | null {
   const limpio = texto.trim();
-  if (!limpio) return 'Completá este campo';
-  if (limpio.length < 20) return 'Escribí las reglas con un poco más de detalle (al menos 20 caracteres)';
+  if (!limpio) return 'Completa este campo';
+  if (limpio.length < 20) return 'Escribe las reglas con un poco más de detalle (al menos 20 caracteres)';
   return null;
 }
 
@@ -275,9 +275,9 @@ export function validarTelefono(telefono: string): string | null {
   const t = telefono.trim();
   if (!t) return null;
   const digitos = t.replace(/[\s()+-]/g, '');
-  if (!/^\d+$/.test(digitos)) return 'Usá solo números, espacios o el signo +';
+  if (!/^\d+$/.test(digitos)) return 'Usa solo números, espacios o el signo +';
   if (/^[67]\d{7}$/.test(digitos) || /^591[67]\d{7}$/.test(digitos)) return null;
-  return 'Escribí un celular de 8 dígitos (por ejemplo 71234567)';
+  return 'Escribe un celular de 8 dígitos (por ejemplo 71234567)';
 }
 
 export function enlaceWhatsapp(telefono: string | null | undefined, texto: string): string {
@@ -394,14 +394,14 @@ export type ErroresGrupo = Partial<Record<'nombre' | 'monto' | 'fechaInicio' | '
 export function validarGrupo(d: { nombre: string; monto: string; fechaInicio: string; reglas?: string }): { errores: ErroresGrupo; monto: number } {
   const errores: ErroresGrupo = {};
   const nombre = d.nombre.trim();
-  if (!nombre) errores.nombre = 'Completá este campo';
-  else if (nombre.length > 60) errores.nombre = 'Usá como máximo 60 caracteres';
+  if (!nombre) errores.nombre = 'Completa este campo';
+  else if (nombre.length > 60) errores.nombre = 'Usa como máximo 60 caracteres';
   const monto = Number(d.monto.replace(/\./g, '').replace(',', '.'));
-  if (!d.monto.trim()) errores.monto = 'Completá este campo';
-  else if (!Number.isFinite(monto) || monto <= 0) errores.monto = 'Escribí un monto mayor a cero';
+  if (!d.monto.trim()) errores.monto = 'Completa este campo';
+  else if (!Number.isFinite(monto) || monto <= 0) errores.monto = 'Escribe un monto mayor a cero';
   else if (monto > 100000) errores.monto = 'El aporte parece demasiado alto';
-  if (!d.fechaInicio.trim()) errores.fechaInicio = 'Completá este campo';
-  else if (!esFechaValida(d.fechaInicio.trim())) errores.fechaInicio = 'Usá una fecha como 2026-12-31';
+  if (!d.fechaInicio.trim()) errores.fechaInicio = 'Completa este campo';
+  else if (!esFechaValida(d.fechaInicio.trim())) errores.fechaInicio = 'Usa una fecha como 2026-12-31';
   if (d.reglas !== undefined && d.reglas.trim()) {
     const e = validarReglas(d.reglas);
     if (e) errores.reglas = e;
@@ -414,11 +414,11 @@ export type ErroresParticipante = Partial<Record<'nombre' | 'telefono' | 'cupos'
 export function validarParticipante(d: { nombre: string; telefono: string; cupos: number; nombresUsados: string[] }): ErroresParticipante {
   const errores: ErroresParticipante = {};
   const nombre = d.nombre.trim();
-  if (!nombre) errores.nombre = 'Completá este campo';
-  else if (nombre.length > 50) errores.nombre = 'Usá como máximo 50 caracteres';
-  else if (d.nombresUsados.some((n) => n.trim().toLowerCase() === nombre.toLowerCase())) errores.nombre = 'Ya hay alguien con ese nombre en el grupo: agregá el apellido';
+  if (!nombre) errores.nombre = 'Completa este campo';
+  else if (nombre.length > 50) errores.nombre = 'Usa como máximo 50 caracteres';
+  else if (d.nombresUsados.some((n) => n.trim().toLowerCase() === nombre.toLowerCase())) errores.nombre = 'Ya hay alguien con ese nombre en el grupo: agrega el apellido';
   const tel = validarTelefono(d.telefono);
   if (tel) errores.telefono = tel;
-  if (!Number.isInteger(d.cupos) || d.cupos < 1 || d.cupos > 3) errores.cupos = 'Elegí entre 1 y 3 cupos';
+  if (!Number.isInteger(d.cupos) || d.cupos < 1 || d.cupos > 3) errores.cupos = 'Elige entre 1 y 3 cupos';
   return errores;
 }

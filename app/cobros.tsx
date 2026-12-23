@@ -35,7 +35,7 @@ export default function Cobros() {
       {
         icono: 'logo-whatsapp',
         texto: 'Recordar por WhatsApp',
-        detalle: c.telefono ?? 'Sin celular: elegís el chat',
+        detalle: c.telefono ?? 'Sin celular: eliges el chat',
         onPress: () => void abrirWhatsapp(c.telefono, c.vencido ? textoRecordatorio({ nombre: c.nombre, grupo: c.grupo, rondas: c.rondas, monto: c.monto }) : `Hola ${c.nombre.split(' ')[0]} 👋, te recordamos tu aporte de ${formatearMonto(c.monto)} de la ronda ${c.rondas[0]} del pasanaku «${c.grupo}». ¡Gracias!`),
       },
       { icono: 'person-outline', texto: 'Ver ficha', onPress: () => router.push(`/participante/${c.participanteId}`) },
@@ -77,7 +77,7 @@ export default function Cobros() {
             </Aparece>
           ) : (
             <Aparece indice={1} style={{ gap: espacios.m }}>
-              <TituloSeccion titulo={vista === 'vencidos' ? 'Con rondas vencidas' : 'Falta pagar en la ronda en curso'} subtitulo="Tocá para cobrar o mandar un recordatorio" />
+              <TituloSeccion titulo={vista === 'vencidos' ? 'Con rondas vencidas' : 'Falta pagar en la ronda en curso'} subtitulo="Toca para cobrar o mandar un recordatorio" />
               <Hoja relleno={espacios.m}>
                 {lista.map((c, i) => (
                   <View key={`${c.grupoId}-${c.participanteId}`}>

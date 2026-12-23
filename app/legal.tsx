@@ -48,13 +48,13 @@ const TEXTOS: Record<Exclude<Seccion, 'acerca'>, { titulo: string; parrafos: str
     {
       titulo: 'Contraseñas y respaldo',
       parrafos: [
-        'Las contraseñas se guardan cifradas con sal. El respaldo es un archivo que vos elegís dónde guardar; tratalo como un documento privado.',
+        'Las contraseñas se guardan cifradas con sal. El respaldo es un archivo que tú eliges dónde guardar; trátalo como un documento privado.',
       ],
     },
     {
       titulo: 'Notificaciones',
       parrafos: [
-        'Los recordatorios se programan en el propio teléfono. Podés apagarlos en Preferencias cuando quieras.',
+        'Los recordatorios se programan en el propio teléfono. Puedes apagarlos en Preferencias cuando quieras.',
       ],
     },
   ],

@@ -28,7 +28,7 @@ export default function Inicio() {
   if (!usuario) return null;
 
   async function confirmarSalida() {
-    if (await confirmar({ titulo: 'Cerrar sesión', mensaje: '¿Querés salir de PasanakuYa? Tus datos quedan guardados en el teléfono.', icono: 'log-out-outline', textoAceptar: 'Salir' })) void salir();
+    if (await confirmar({ titulo: 'Cerrar sesión', mensaje: '¿Quieres salir de PasanakuYa? Tus datos quedan guardados en el teléfono.', icono: 'log-out-outline', textoAceptar: 'Salir' })) void salir();
   }
 
   const encabezado = () => (
@@ -81,7 +81,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
     >
       {error ? (
-        <Aviso titulo="No se pudo cargar" mensaje="Revisá el espacio del teléfono e intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" iconoAccion="refresh" onAccion={recargar} />
+        <Aviso titulo="No se pudo cargar" mensaje="Revisa el espacio del teléfono e intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" iconoAccion="refresh" onAccion={recargar} />
       ) : !datos ? (
         <Cargando filas={3} />
       ) : datos.grupos.length === 0 ? (
@@ -90,7 +90,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
             <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
               <Image source={imagenes.ilustraciones.bienvenida} style={estilos.bienvenida} resizeMode="contain" accessibilityIgnoresInvertColors />
               <Text style={estilos.bienvenidaTitulo}>¡Te damos la bienvenida!</Text>
-              <Text style={estilos.bienvenidaTexto}>Organizá tu pasanaku sin cuaderno: quién pone, a quién le toca y quién debe, ronda tras ronda.</Text>
+              <Text style={estilos.bienvenidaTexto}>Organiza tu pasanaku sin cuaderno: quién pone, a quién le toca y quién debe, ronda tras ronda.</Text>
               <Pasos />
               <BotonDegradado texto="Crear mi primer pasanaku" icono="add-circle-outline" onPress={() => router.push('/pasanaku-form')} />
             </Hoja>
@@ -163,7 +163,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
           ) : null}
 
           <Aparece indice={3} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo="Tus pasanakus" subtitulo="Tocá la estrella para tenerlo a mano" accion="Ver todos" onAccion={() => router.push('/pasanakus')} />
+            <TituloSeccion titulo="Tus pasanakus" subtitulo="Toca la estrella para tenerlo a mano" accion="Ver todos" onAccion={() => router.push('/pasanakus')} />
             <Chips<'favoritos' | 'recientes'>
               etiqueta="Mostrar"
               valor={vista}
@@ -176,7 +176,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
             {(() => {
               const lista = vista === 'favoritos' ? datos.grupos.filter((g) => datos.favoritos.includes(g.grupo.id)) : datos.grupos.slice(0, 3);
               if (!lista.length)
-                return <Aviso titulo="Sin favoritos todavía" mensaje="Marcá con la estrella los pasanakus que más usás y aparecen acá." imagen={imagenes.vacios.favoritos} accion="Ver recientes" onAccion={() => setVista('recientes')} />;
+                return <Aviso titulo="Sin favoritos todavía" mensaje="Marca con la estrella los pasanakus que más usas y aparecen acá." imagen={imagenes.vacios.favoritos} accion="Ver recientes" onAccion={() => setVista('recientes')} />;
               return lista.map((g, i) => {
                 const fav = datos.favoritos.includes(g.grupo.id);
                 return (
@@ -209,9 +209,9 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
 
 function Pasos() {
   const pasos: [keyof typeof Ionicons.glyphMap, string][] = [
-    ['add-circle', 'Creá el pasanaku con el monto y la frecuencia'],
-    ['people', 'Sumá a los participantes y sus cupos'],
-    ['shuffle', 'Sorteá los turnos y registrá cada aporte'],
+    ['add-circle', 'Crea el pasanaku con el monto y la frecuencia'],
+    ['people', 'Suma a los participantes y sus cupos'],
+    ['shuffle', 'Sortea los turnos y registra cada aporte'],
   ];
   return (
     <View style={{ gap: espacios.s }}>
@@ -243,7 +243,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
   return (
     <Pantalla encabezado={encabezado()} solape={36} barra="inicio" refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}>
       {error ? (
-        <Aviso titulo="No se pudo cargar" mensaje="Intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
+        <Aviso titulo="No se pudo cargar" mensaje="Intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
       ) : !datos ? (
         <Cargando filas={3} />
       ) : datos.length === 0 ? (
@@ -255,7 +255,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
               <View style={estilos.resumenTop}>
                 <Image source={imagenes.logo} style={estilos.logo} accessibilityIgnoresInvertColors />
                 <View style={{ flex: 1 }}>
-                  <Text style={estilos.marca}>{debo > 0 ? 'Tenés aportes vencidos' : 'Estás al día'}</Text>
+                  <Text style={estilos.marca}>{debo > 0 ? 'Tienes aportes vencidos' : 'Estás al día'}</Text>
                   <Text style={estilos.marcaSub}>
                     {debo > 0
                       ? `En ${conDeuda} de tus ${datos.length} ${datos.length === 1 ? 'pasanaku' : 'pasanakus'}`
@@ -297,7 +297,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
           ) : null}
 
           <Aparece indice={2} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo="Mis pasanakus" subtitulo="Tocá uno para ver el calendario" />
+            <TituloSeccion titulo="Mis pasanakus" subtitulo="Toca uno para ver el calendario" />
             {datos.map((m) => {
               const actual = m.vista.calendario.find((c) => !c.entregada);
               const estado = actual ? ESTADOS_APORTE[actual.miEstado] : null;
@@ -317,11 +317,11 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                   <View style={estilos.filaInsignias}>
                     <Insignia texto={`Tu turno: ronda ${m.vista.misTurnos.join(' y ') || '—'}`} icono="gift" />
                     {actual && estado ? <Insignia texto={`Ronda ${actual.numero}: ${estado.texto}`} tono={estado.tono} /> : <Insignia texto="Terminado" tono="exito" />}
-                    {m.vista.debo > 0 ? <Insignia texto={`Debés ${formatearMonto(m.vista.debo)}`} tono="peligro" icono="alert-circle" /> : null}
+                    {m.vista.debo > 0 ? <Insignia texto={`Debes ${formatearMonto(m.vista.debo)}`} tono="peligro" icono="alert-circle" /> : null}
                   </View>
                   {actual ? (
                     <Text style={estilos.marcaSub}>
-                      Ronda {actual.numero} · {fechaMedia(actual.fecha)} ({cuando(actual.fecha, hoy)}) · recibe {actual.esYo ? 'vos 🎉' : actual.beneficiario}
+                      Ronda {actual.numero} · {fechaMedia(actual.fecha)} ({cuando(actual.fecha, hoy)}) · recibe {actual.esYo ? 'tú 🎉' : actual.beneficiario}
                     </Text>
                   ) : null}
                 </Pulsa>

@@ -29,11 +29,11 @@ export default function Consulta() {
       }
     >
       {error ? (
-        <Aviso titulo="Sin conexión con los datos" mensaje="Intentá de nuevo." accion="Reintentar" onAccion={recargar} />
+        <Aviso titulo="Sin conexión con los datos" mensaje="Intenta de nuevo." accion="Reintentar" onAccion={recargar} />
       ) : datos === undefined ? (
         <Cargando />
       ) : datos === null ? (
-        <Aviso titulo="Enlace no válido" mensaje="El enlace se cambió o ya no existe. Pedile uno nuevo al organizador." imagen={imagenes.vacios.enlace} accion={usuario ? 'Ir al inicio' : 'Iniciar sesión'} onAccion={() => router.replace(usuario ? '/' : '/login')} />
+        <Aviso titulo="Enlace no válido" mensaje="El enlace se cambió o ya no existe. Pídele uno nuevo al organizador." imagen={imagenes.vacios.enlace} accion={usuario ? 'Ir al inicio' : 'Iniciar sesión'} onAccion={() => router.replace(usuario ? '/' : '/login')} />
       ) : (
         <VistaMiembro m={datos} />
       )}

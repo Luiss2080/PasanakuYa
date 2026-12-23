@@ -97,7 +97,7 @@ describe('calendario (RP-02)', () => {
   it('avisa si falta asignar un cupo o hay pocos participantes', () => {
     expect(validarCalendario([2, 1, 3], participantes)).toMatch(/falta asignar/);
     expect(validarCalendario([1], [participantes[0]])).toMatch(/al menos 2/);
-    expect(validarCalendario([], [])).toMatch(/Agregá participantes/);
+    expect(validarCalendario([], [])).toMatch(/Agrega participantes/);
   });
   it('no intercambia rondas entregadas ni la misma ronda', () => {
     expect(validarIntercambio({ numero: 1, entregada: true }, { numero: 3, entregada: false })).toMatch(/entregada/);
@@ -120,7 +120,7 @@ describe('aportes (RP-03 y RP-04)', () => {
     expect(validarAporte({ yaExiste: true, fecha: '2026-12-10', hoy: '2026-12-10' })).toBe(MENSAJES.RP03);
   });
   it('valida la fecha', () => {
-    expect(validarAporte({ yaExiste: false, fecha: '', hoy: '2026-12-10' })).toBe('Completá este campo');
+    expect(validarAporte({ yaExiste: false, fecha: '', hoy: '2026-12-10' })).toBe('Completa este campo');
     expect(validarAporte({ yaExiste: false, fecha: '2026-13-01', hoy: '2026-12-10' })).toMatch(/fecha como/);
     expect(validarAporte({ yaExiste: false, fecha: '2026-12-11', hoy: '2026-12-10' })).toMatch(/futura/);
     expect(validarAporte({ yaExiste: false, fecha: '2026-12-10', hoy: '2026-12-10' })).toBeNull();
@@ -205,7 +205,7 @@ describe('reglas (RP-01)', () => {
     expect(necesitaAceptar(null, null)).toBe(false);
   });
   it('valida el texto', () => {
-    expect(validarReglas('  ')).toBe('Completá este campo');
+    expect(validarReglas('  ')).toBe('Completa este campo');
     expect(validarReglas('corto')).toMatch(/20 caracteres/);
     expect(validarReglas('Se paga cada lunes hasta las 20:00')).toBeNull();
   });
@@ -269,15 +269,15 @@ describe('vista del participante (HU-05, RP-05)', () => {
 
 describe('formularios', () => {
   it('valida el pasanaku', () => {
-    expect(validarGrupo({ nombre: '', monto: '', fechaInicio: '' }).errores).toEqual({ nombre: 'Completá este campo', monto: 'Completá este campo', fechaInicio: 'Completá este campo' });
-    expect(validarGrupo({ nombre: 'Feria', monto: '0', fechaInicio: '2026-02-30' }).errores).toEqual({ monto: 'Escribí un monto mayor a cero', fechaInicio: 'Usá una fecha como 2026-12-31' });
+    expect(validarGrupo({ nombre: '', monto: '', fechaInicio: '' }).errores).toEqual({ nombre: 'Completa este campo', monto: 'Completa este campo', fechaInicio: 'Completa este campo' });
+    expect(validarGrupo({ nombre: 'Feria', monto: '0', fechaInicio: '2026-02-30' }).errores).toEqual({ monto: 'Escribe un monto mayor a cero', fechaInicio: 'Usa una fecha como 2026-12-31' });
     const ok = validarGrupo({ nombre: 'Feria', monto: '150,50', fechaInicio: '2026-12-01' });
     expect(ok.errores).toEqual({});
     expect(ok.monto).toBe(150.5);
   });
   it('valida el participante y los nombres repetidos', () => {
     expect(validarParticipante({ nombre: 'ana quispe', telefono: '', cupos: 1, nombresUsados: ['Ana Quispe'] }).nombre).toMatch(/Ya hay alguien/);
-    expect(validarParticipante({ nombre: 'Dora', telefono: '123', cupos: 4, nombresUsados: [] })).toEqual({ telefono: expect.stringMatching(/8 dígitos/), cupos: 'Elegí entre 1 y 3 cupos' });
+    expect(validarParticipante({ nombre: 'Dora', telefono: '123', cupos: 4, nombresUsados: [] })).toEqual({ telefono: expect.stringMatching(/8 dígitos/), cupos: 'Elige entre 1 y 3 cupos' });
     expect(validarParticipante({ nombre: 'Dora', telefono: '', cupos: 1, nombresUsados: [] })).toEqual({});
   });
 });

@@ -65,7 +65,7 @@ export default function Calendario() {
       await recargar();
       void avisar({ titulo: 'Calendario guardado', mensaje: `${previa.length} rondas ${textoFrecuencia(datos.grupo.frecuencia).toLowerCase()}es desde el ${fechaMedia(datos.grupo.fecha_inicio)}. ${MENSAJES.RP02}`, tipo: 'exito' });
     } catch (err) {
-      void avisar({ titulo: 'No se pudo guardar. Intentá de nuevo.', mensaje: err instanceof Error ? err.message : undefined, tipo: 'error' });
+      void avisar({ titulo: 'No se pudo guardar. Intenta de nuevo.', mensaje: err instanceof Error ? err.message : undefined, tipo: 'error' });
     } finally {
       setGuardando(false);
     }
@@ -147,7 +147,7 @@ export default function Calendario() {
             </Aparece>
             {previa ? (
               <Aparece indice={1} style={{ gap: espacios.m }}>
-                <TituloSeccion titulo="Vista previa" subtitulo="Revisala antes de guardar" />
+                <TituloSeccion titulo="Vista previa" subtitulo="Revísala antes de guardar" />
                 <Hoja relleno={espacios.m}>
                   {previa.map((pid, i) => (
                     <View key={i}>
@@ -173,7 +173,7 @@ export default function Calendario() {
         <>
           <Aparece>
             <Hoja relleno={espacios.xl} curva style={{ gap: espacios.s }}>
-              <TituloSeccion titulo={`${datos.rondas.length} rondas · ${textoFrecuencia(datos.grupo.frecuencia)}`} subtitulo={elegida ? `Elegiste la ronda ${elegida.numero}: tocá con cuál intercambiar` : 'Para intercambiar, tocá dos rondas pendientes'} />
+              <TituloSeccion titulo={`${datos.rondas.length} rondas · ${textoFrecuencia(datos.grupo.frecuencia)}`} subtitulo={elegida ? `Elegiste la ronda ${elegida.numero}: toca con cuál intercambiar` : 'Para intercambiar, toca dos rondas pendientes'} />
               <Text style={estilos.nota}>{MENSAJES.RP02}</Text>
             </Hoja>
           </Aparece>

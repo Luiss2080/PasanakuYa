@@ -71,7 +71,7 @@ export default function RondaDetalle() {
       const ver = await confirmar({ titulo: 'Guardado correctamente.', mensaje: `Aporte de ${form.participante.nombre} registrado. Se generó su comprobante para compartir.`, icono: 'receipt-outline', textoAceptar: 'Ver comprobante', textoCancelar: 'Seguir cobrando' });
       if (ver) router.push(`/comprobante/${nuevo}`);
     } catch (err) {
-      setErrorForm(err instanceof Error ? err.message : 'No se pudo guardar. Intentá de nuevo.');
+      setErrorForm(err instanceof Error ? err.message : 'No se pudo guardar. Intenta de nuevo.');
     } finally {
       setGuardando(false);
     }
@@ -129,7 +129,7 @@ export default function RondaDetalle() {
           </Aparece>
 
           <Aparece indice={1} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo={`Aportes · ${aportes.length} de ${datos.participantes.length}`} subtitulo={faltan.length ? 'Tocá a quien falta para registrar su aporte' : 'Todos aportaron en esta ronda 🎉'} />
+            <TituloSeccion titulo={`Aportes · ${aportes.length} de ${datos.participantes.length}`} subtitulo={faltan.length ? 'Toca a quien falta para registrar su aporte' : 'Todos aportaron en esta ronda 🎉'} />
             {aportes.length === 0 && faltan.length === 0 ? (
               <Aviso titulo="Sin participantes" imagen={imagenes.vacios.aportes} />
             ) : (

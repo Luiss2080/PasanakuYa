@@ -43,7 +43,7 @@ export default function MisPagos() {
             </Hoja>
           </Aparece>
           <Aparece indice={1} style={{ gap: espacios.m }}>
-            <TituloSeccion titulo="Comprobantes" subtitulo="Tocá uno para compartirlo" />
+            <TituloSeccion titulo="Comprobantes" subtitulo="Toca uno para compartirlo" />
             <Hoja relleno={espacios.m}>
               {datos.map((p, i) => {
                 const ok = esPuntual(p.fecha, p.fecha_limite);

@@ -43,7 +43,7 @@ export default function Preferencias() {
       const lista = await calcularRecordatorios(db, usuario.id, usuario.rol, siguiente.diasAviso);
       const r = await programarRecordatorios(lista, siguiente.notificaciones);
       setEstado(r === 'programados' ? `${Math.min(lista.length, 40)} recordatorios programados` : r === 'sin_permiso' ? 'El teléfono no dio permiso para notificaciones' : r === 'no_disponible' ? 'En el navegador no se programan: en el teléfono sí' : 'Recordatorios apagados');
-      if (r === 'sin_permiso') void avisar({ titulo: 'Sin permiso', mensaje: 'Activá las notificaciones de PasanakuYa en los ajustes del teléfono.', tipo: 'aviso' });
+      if (r === 'sin_permiso') void avisar({ titulo: 'Sin permiso', mensaje: 'Activa las notificaciones de PasanakuYa en los ajustes del teléfono.', tipo: 'aviso' });
     }
   }
 
@@ -52,7 +52,7 @@ export default function Preferencias() {
   }
 
   return (
-    <Pantalla encabezado={<EncabezadoApp titulo="Preferencias" subtitulo="Ajustá la app a tu gusto" onAtras={volver(router)} />}>
+    <Pantalla encabezado={<EncabezadoApp titulo="Preferencias" subtitulo="Ajusta la app a tu gusto" onAtras={volver(router)} />}>
       <Aparece style={{ gap: espacios.m }}>
         <TituloSeccion titulo="Recordatorios" subtitulo="Notificaciones del teléfono" />
         <Hoja relleno={espacios.l} style={{ gap: espacios.l }}>

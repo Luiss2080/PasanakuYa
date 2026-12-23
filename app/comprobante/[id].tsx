@@ -67,7 +67,7 @@ export default function Comprobante() {
       void avisar({ titulo: 'No se puede anular', mensaje: 'El pozo de esa ronda ya se entregó.', tipo: 'aviso' });
       return;
     }
-    const ok = await confirmar({ titulo: 'Anular aporte', mensaje: `¿Seguro que querés anular el aporte de ${datos.participante}? Esta acción no se puede deshacer y el comprobante deja de valer.`, icono: 'trash-outline', textoAceptar: 'Anular', peligro: true });
+    const ok = await confirmar({ titulo: 'Anular aporte', mensaje: `¿Seguro que quieres anular el aporte de ${datos.participante}? Esta acción no se puede deshacer y el comprobante deja de valer.`, icono: 'trash-outline', textoAceptar: 'Anular', peligro: true });
     if (!ok) return;
     try {
       await anularAporte(db, aid);

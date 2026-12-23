@@ -99,13 +99,13 @@ export default function Pasanakus() {
         </Hoja>
       </Aparece>
       {error ? (
-        <Aviso titulo="No se pudo cargar" mensaje="Intentá de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
+        <Aviso titulo="No se pudo cargar" mensaje="Intenta de nuevo." icono="alert-circle-outline" accion="Reintentar" onAccion={recargar} />
       ) : !datos ? (
         <Cargando />
       ) : datos.length === 0 ? (
-        <Aviso titulo="Todavía no hay pasanakus" mensaje="Creá el primero: nombre, aporte, frecuencia y fecha de inicio." imagen={imagenes.vacios.pasanakus} accion="Crear pasanaku" iconoAccion="add-circle-outline" onAccion={() => router.push('/pasanaku-form')} />
+        <Aviso titulo="Todavía no hay pasanakus" mensaje="Crea el primero: nombre, aporte, frecuencia y fecha de inicio." imagen={imagenes.vacios.pasanakus} accion="Crear pasanaku" iconoAccion="add-circle-outline" onAccion={() => router.push('/pasanaku-form')} />
       ) : visibles.length === 0 && filtro === 'favoritos' && !busqueda.trim() ? (
-        <Aviso titulo="Sin favoritos todavía" mensaje="Tocá la estrella de un pasanaku para tenerlo a mano." imagen={imagenes.vacios.favoritos} accion="Ver todos" onAccion={() => setFiltro('todos')} />
+        <Aviso titulo="Sin favoritos todavía" mensaje="Toca la estrella de un pasanaku para tenerlo a mano." imagen={imagenes.vacios.favoritos} accion="Ver todos" onAccion={() => setFiltro('todos')} />
       ) : visibles.length === 0 ? (
         <Aviso titulo="Sin resultados" mensaje="No hay pasanakus con ese nombre o estado." imagen={imagenes.vacios.busqueda} accion="Ver todos" onAccion={() => { setBusqueda(''); setFiltro('todos'); }} />
       ) : (

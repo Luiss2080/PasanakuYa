@@ -62,7 +62,7 @@ export default function Personas() {
       ) : !datos ? (
         <Cargando />
       ) : datos.length === 0 ? (
-        <Aviso titulo="Todavía no hay personas" mensaje="Aparecen cuando sumás participantes a tus pasanakus." imagen={imagenes.vacios.participantes} accion="Ir a pasanakus" onAccion={() => router.navigate('/pasanakus')} />
+        <Aviso titulo="Todavía no hay personas" mensaje="Aparecen cuando sumas participantes a tus pasanakus." imagen={imagenes.vacios.participantes} accion="Ir a pasanakus" onAccion={() => router.navigate('/pasanakus')} />
       ) : visibles.length === 0 ? (
         <Aviso titulo="Sin resultados" mensaje="No hay nadie con ese nombre." imagen={imagenes.vacios.busqueda} />
       ) : (

@@ -47,7 +47,7 @@ export function avisosOrganizador(grupos: GrupoParaAvisos[], hoy: string, diasAn
     if (!a) continue;
     const dias = diasEntre(hoy, a.fecha);
     if (a.completa) {
-      lista.push({ clave: `entrega:r${a.id}`, tipo: 'entrega', titulo: `Pozo listo en ${g.nombre}`, mensaje: `La ronda ${a.numero} ya juntó todos los aportes: podés entregar el pozo.`, ruta: `/ronda/${a.id}` });
+      lista.push({ clave: `entrega:r${a.id}`, tipo: 'entrega', titulo: `Pozo listo en ${g.nombre}`, mensaje: `La ronda ${a.numero} ya juntó todos los aportes: puedes entregar el pozo.`, ruta: `/ronda/${a.id}` });
     } else if (a.faltan > 0 && dias >= 0 && dias <= diasAntes) {
       lista.push({
         clave: `por_vencer:r${a.id}`,
@@ -80,8 +80,8 @@ export function avisosParticipante(lista: PasanakuParaAvisos[], hoy: string, dia
       avisos.push({
         clave: `vencido:p${m.participanteId}:${m.rondasDebo.join('-')}`,
         tipo: 'vencido',
-        titulo: `Debés ${formatearMonto(m.cuota * m.rondasDebo.length)} en ${m.grupo}`,
-        mensaje: `${m.rondasDebo.length === 1 ? 'La ronda' : 'Las rondas'} ${m.rondasDebo.join(', ')} ya ${m.rondasDebo.length === 1 ? 'venció' : 'vencieron'}. Pagale al organizador.`,
+        titulo: `Debes ${formatearMonto(m.cuota * m.rondasDebo.length)} en ${m.grupo}`,
+        mensaje: `${m.rondasDebo.length === 1 ? 'La ronda' : 'Las rondas'} ${m.rondasDebo.join(', ')} ya ${m.rondasDebo.length === 1 ? 'venció' : 'vencieron'}. Págale al organizador.`,
         ruta,
       });
     }
@@ -106,13 +106,13 @@ export function avisosParticipante(lista: PasanakuParaAvisos[], hoy: string, dia
           clave: `turno:p${m.participanteId}:r${turno.numero}`,
           tipo: 'turno',
           titulo: `¡Se acerca tu turno en ${m.grupo}!`,
-          mensaje: `Recibís el pozo en la ronda ${turno.numero}, el ${fechaMedia(turno.fecha)}.`,
+          mensaje: `Recibes el pozo en la ronda ${turno.numero}, el ${fechaMedia(turno.fecha)}.`,
           ruta,
         });
       }
     }
     if (m.reglasPendientes != null) {
-      avisos.push({ clave: `reglas:p${m.participanteId}:v${m.reglasPendientes}`, tipo: 'reglas', titulo: `Reglas nuevas en ${m.grupo}`, mensaje: 'El organizador actualizó las reglas: leelas y aceptalas.', ruta });
+      avisos.push({ clave: `reglas:p${m.participanteId}:v${m.reglasPendientes}`, tipo: 'reglas', titulo: `Reglas nuevas en ${m.grupo}`, mensaje: 'El organizador actualizó las reglas: léelas y aceptalas.', ruta });
     }
   }
   return avisos;
@@ -153,7 +153,7 @@ export function recordatoriosParticipante(lista: PasanakuParaAvisos[], hoy: stri
         if (diasEntre(hoy, dia) > 0) res.push({ id: `aporte-${m.participanteId}-${c.numero}`, titulo: `Tu aporte de ${m.grupo}`, mensaje: `Ronda ${c.numero}: ${formatearMonto(m.cuota)} vence el ${fechaMedia(c.fecha)}.`, fecha: dia });
       }
       if (c.esYo && !c.entregada && diasEntre(hoy, c.fecha) > 0) {
-        res.push({ id: `turno-${m.participanteId}-${c.numero}`, titulo: `¡Hoy te toca el pozo de ${m.grupo}!`, mensaje: `Ronda ${c.numero}. Coordiná la entrega con el organizador.`, fecha: c.fecha });
+        res.push({ id: `turno-${m.participanteId}-${c.numero}`, titulo: `¡Hoy te toca el pozo de ${m.grupo}!`, mensaje: `Ronda ${c.numero}. Coordina la entrega con el organizador.`, fecha: c.fecha });
       }
     }
   }
@@ -164,7 +164,7 @@ export function recordatoriosParticipante(lista: PasanakuParaAvisos[], hoy: stri
 export function recordatoriosOrganizador(grupos: GrupoParaAvisos[], hoy: string): Recordatorio[] {
   return grupos
     .filter((g) => g.actual && !g.actual.completa && diasEntre(hoy, g.actual.fecha) > 0)
-    .map((g) => ({ id: `ronda-${g.actual!.id}`, titulo: `Hoy vence la ronda ${g.actual!.numero} de ${g.nombre}`, mensaje: 'Revisá quién falta pagar y mandá los recordatorios.', fecha: g.actual!.fecha }))
+    .map((g) => ({ id: `ronda-${g.actual!.id}`, titulo: `Hoy vence la ronda ${g.actual!.numero} de ${g.nombre}`, mensaje: 'Revisa quién falta pagar y manda los recordatorios.', fecha: g.actual!.fecha }))
     .sort((a, b) => a.fecha.localeCompare(b.fecha));
 }
 

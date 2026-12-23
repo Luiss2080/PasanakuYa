@@ -45,7 +45,7 @@ export function leerRespaldo(texto: string): Respaldo {
   }
   const r = datos as Partial<Respaldo>;
   if (!r || typeof r !== 'object' || r.formato !== FORMATO || typeof r.tablas !== 'object' || !r.tablas) throw new Error(MENSAJE_ARCHIVO_INVALIDO);
-  if (typeof r.version !== 'number' || r.version > VERSION_RESPALDO) throw new Error('El respaldo es de una versión más nueva de la app. Actualizá PasanakuYa');
+  if (typeof r.version !== 'number' || r.version > VERSION_RESPALDO) throw new Error('El respaldo es de una versión más nueva de la app. Actualiza PasanakuYa');
   for (const t of TABLAS) {
     const filas = (r.tablas as Record<string, unknown>)[t];
     if (!Array.isArray(filas) || filas.some((f) => !f || typeof f !== 'object' || Array.isArray(f) || typeof (f as FilaJson).id !== 'number')) throw new Error(MENSAJE_ARCHIVO_INVALIDO);

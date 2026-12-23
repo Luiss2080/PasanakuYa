@@ -2,7 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, View, type DimensionValue } from 'react-native';
 
-import { espacios, neutros } from '../../ui/tokens';
+import { neutros } from '../../ui/tokens';
 import { Hoja } from './Hoja';
 import { useReducirMovimiento } from './movimiento';
 
@@ -32,11 +32,11 @@ export function Esqueleto({ ancho = '100%', alto = 13, radio = 7 }: { ancho?: Di
 export function Cargando({ filas = 4 }: { filas?: number }) {
   return (
     <Hoja>
-      <View style={{ gap: espacios.l }} accessibilityLabel="Cargando" accessibilityRole="progressbar">
+      <View className="gap-[16px]" accessibilityLabel="Cargando" accessibilityRole="progressbar">
         {Array.from({ length: filas }, (_, i) => (
           <View key={i} className="flex-row items-center gap-[12px]">
             <Esqueleto ancho={44} alto={44} radio={14} />
-            <View style={{ flex: 1, gap: 8 }}>
+            <View className="flex-1 gap-[8px]">
               <Esqueleto ancho="62%" />
               <Esqueleto ancho="36%" alto={10} />
             </View>

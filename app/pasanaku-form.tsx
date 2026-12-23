@@ -6,7 +6,7 @@ import { Image, StyleSheet, View } from 'react-native';
 import { useSesion } from '../src/auth';
 import { CampoFecha } from '../src/components/pasanaku';
 import { Text } from '../src/components/Texto';
-import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
+import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Pulsa, Rejilla, TituloSeccion, useDialogos } from '../src/components/ui';
 import { actividadGrupo, actualizarGrupo, cargarGrupo, crearGrupo } from '../src/db/consultas';
 import { sumarDias } from '../src/lib/fechas';
 import { formatearMonto, hoyISO } from '../src/lib/format';
@@ -91,53 +91,56 @@ export default function FormPasanaku() {
         <Cargando filas={4} />
       ) : (
         <>
-          <Aparece>
-            <Hoja relleno={espacios.xl} className="gap-[16px]">
-              <TituloSeccion titulo="Datos del grupo" />
-              <Campo etiqueta="Nombre del pasanaku" icono="albums" placeholder="Por ejemplo, Feria del Sábado" value={nombre} onChangeText={setNombre} error={errores.nombre} maxLength={60} autoCapitalize="sentences" />
-              <View className="gap-[8px]">
-                <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Categoría</Text>
-                <View className="flex-row flex-wrap gap-[8px]" accessibilityRole="radiogroup" accessibilityLabel="Categoría">
-                  {CATEGORIAS.map((c) => {
-                    const activa = c.valor === categoria;
-                    return (
-                      <Pulsa key={c.valor} accessibilityRole="radio" accessibilityState={{ selected: activa }} accessibilityLabel={`${c.texto}, ${c.detalle}`} onPress={() => setCategoria(c.valor)} className={`w-[31%] grow items-center rounded-boton border-[1.5px] py-[8px] ${activa ? 'border-primario bg-crema' : 'border-linea bg-white'}`}>
-                        <Image source={c.imagen} style={estilos.categoriaImagen} accessibilityIgnoresInvertColors />
-                        <Text className="text-[13.5px] font-extra text-tinta" style={activa && { color: colores.secundario }}>{c.texto}</Text>
-                        <Text className="text-[11px] text-gris" numberOfLines={1}>
-                          {c.detalle}
-                        </Text>
-                      </Pulsa>
-                    );
-                  })}
+          {/* En tablet, los datos del grupo y el aporte van lado a lado. */}
+          <Rejilla gap={espacios.l}>
+            <Aparece>
+              <Hoja relleno={espacios.xl} className="gap-[16px]">
+                <TituloSeccion titulo="Datos del grupo" />
+                <Campo etiqueta="Nombre del pasanaku" icono="albums" placeholder="Por ejemplo, Feria del Sábado" value={nombre} onChangeText={setNombre} error={errores.nombre} maxLength={60} autoCapitalize="sentences" />
+                <View className="gap-[8px]">
+                  <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Categoría</Text>
+                  <View className="flex-row flex-wrap gap-[8px]" accessibilityRole="radiogroup" accessibilityLabel="Categoría">
+                    {CATEGORIAS.map((c) => {
+                      const activa = c.valor === categoria;
+                      return (
+                        <Pulsa key={c.valor} accessibilityRole="radio" accessibilityState={{ selected: activa }} accessibilityLabel={`${c.texto}, ${c.detalle}`} onPress={() => setCategoria(c.valor)} className={`w-[31%] grow items-center rounded-boton border-[1.5px] py-[8px] ${activa ? 'border-primario bg-crema' : 'border-linea bg-white'}`}>
+                          <Image source={c.imagen} style={estilos.categoriaImagen} accessibilityIgnoresInvertColors />
+                          <Text className="text-[13.5px] font-extra text-tinta" style={activa && { color: colores.secundario }}>{c.texto}</Text>
+                          <Text className="text-[11px] text-gris" numberOfLines={1}>
+                            {c.detalle}
+                          </Text>
+                        </Pulsa>
+                      );
+                    })}
+                  </View>
                 </View>
-              </View>
-              <Campo etiqueta="Descripción (opcional)" icono="chatbubble-ellipses" placeholder="Dónde y cómo se cobra" value={descripcion} onChangeText={setDescripcion} multiline maxLength={200} />
-            </Hoja>
-          </Aparece>
-
-          <Aparece indice={1}>
-            <Hoja relleno={espacios.xl} className="gap-[16px]">
-              <TituloSeccion titulo="Aporte y calendario" subtitulo={bloqueado ? 'Ya hay aportes: estos datos no se pueden cambiar' : 'Cada participante aporta esto por cupo y por ronda'} />
-              <Campo etiqueta="Aporte por ronda" icono="cash" placeholder="200" sufijo="Bs" value={monto} onChangeText={setMonto} error={errores.monto} keyboardType="decimal-pad" editable={!bloqueado} />
-              <View className="gap-[8px]">
-                <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Frecuencia</Text>
-                <Chips<Frecuencia>
-                  etiqueta="Frecuencia"
-                  valor={frecuencia}
-                  onCambiar={(f) => !bloqueado && setFrecuencia(f)}
-                  opciones={FRECUENCIAS.map((f) => ({ valor: f.valor, texto: f.texto, icono: f.valor === 'semanal' ? 'calendar-outline' : f.valor === 'quincenal' ? 'calendar-number-outline' : 'calendar-clear-outline' }))}
-                />
-                <Text className="text-[12.5px] text-gris ml-[4px]">Se paga {FRECUENCIAS.find((f) => f.valor === frecuencia)?.cada}; el día de la ronda cuenta a tiempo.</Text>
-              </View>
-              {bloqueado ? null : <CampoFecha etiqueta="Fecha de la primera ronda" valor={inicio} onCambiar={setInicio} error={errores.fechaInicio} atajos="futuro" />}
-              {montoNumero > 0 ? (
-                <View className="bg-crema rounded-campo p-[12px]">
-                  <Text className="text-marca text-[13.5px] font-negrita">Con 10 cupos, el pozo de cada ronda sería de {formatearMonto(montoNumero * 10)}.</Text>
+                <Campo etiqueta="Descripción (opcional)" icono="chatbubble-ellipses" placeholder="Dónde y cómo se cobra" value={descripcion} onChangeText={setDescripcion} multiline maxLength={200} />
+              </Hoja>
+            </Aparece>
+  
+            <Aparece indice={1}>
+              <Hoja relleno={espacios.xl} className="gap-[16px]">
+                <TituloSeccion titulo="Aporte y calendario" subtitulo={bloqueado ? 'Ya hay aportes: estos datos no se pueden cambiar' : 'Cada participante aporta esto por cupo y por ronda'} />
+                <Campo etiqueta="Aporte por ronda" icono="cash" placeholder="200" sufijo="Bs" value={monto} onChangeText={setMonto} error={errores.monto} keyboardType="decimal-pad" editable={!bloqueado} />
+                <View className="gap-[8px]">
+                  <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Frecuencia</Text>
+                  <Chips<Frecuencia>
+                    etiqueta="Frecuencia"
+                    valor={frecuencia}
+                    onCambiar={(f) => !bloqueado && setFrecuencia(f)}
+                    opciones={FRECUENCIAS.map((f) => ({ valor: f.valor, texto: f.texto, icono: f.valor === 'semanal' ? 'calendar-outline' : f.valor === 'quincenal' ? 'calendar-number-outline' : 'calendar-clear-outline' }))}
+                  />
+                  <Text className="text-[12.5px] text-gris ml-[4px]">Se paga {FRECUENCIAS.find((f) => f.valor === frecuencia)?.cada}; el día de la ronda cuenta a tiempo.</Text>
                 </View>
-              ) : null}
-            </Hoja>
-          </Aparece>
+                {bloqueado ? null : <CampoFecha etiqueta="Fecha de la primera ronda" valor={inicio} onCambiar={setInicio} error={errores.fechaInicio} atajos="futuro" />}
+                {montoNumero > 0 ? (
+                  <View className="bg-crema rounded-campo p-[12px]">
+                    <Text className="text-marca text-[13.5px] font-negrita">Con 10 cupos, el pozo de cada ronda sería de {formatearMonto(montoNumero * 10)}.</Text>
+                  </View>
+                ) : null}
+              </Hoja>
+            </Aparece>
+          </Rejilla>
 
           {editando ? null : (
             <Aparece indice={2}>

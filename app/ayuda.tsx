@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Redes } from '../src/components/Redes';
@@ -11,7 +11,7 @@ import { volver } from '../src/components/useCarga';
 import { preguntasPara } from '../src/lib/ayuda';
 import { sinTildes } from '../src/lib/historial';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
 
 /** Centro de ayuda: preguntas frecuentes en acordeón, reclamos con seguimiento y redes. */
 export default function Ayuda() {
@@ -26,27 +26,27 @@ export default function Ayuda() {
   return (
     <Pantalla encabezado={<EncabezadoApp titulo="Centro de ayuda" subtitulo="Respuestas rápidas para usar PasanakuYa" onAtras={volver(router)} />}>
       <Aparece>
-        <Hoja relleno={espacios.l} curva style={{ gap: espacios.m }}>
-          <View style={estilos.chips}>
-            <View style={estilos.chip}>
+        <Hoja relleno={espacios.l} curva className="gap-[12px]">
+          <View className="flex-row flex-wrap gap-[8px]">
+            <View className="flex-row items-center gap-[6px] border-[1.5px] border-claro bg-crema rounded-pildora px-[12px] py-[7px]">
               <Ionicons name="help-buoy" size={16} color="#6d28d9" />
-              <Text style={estilos.chipTexto}>{todas.length} preguntas</Text>
+              <Text className="text-[13.5px] font-extra text-tinta">{todas.length} preguntas</Text>
             </View>
-            <View style={estilos.chip}>
+            <View className="flex-row items-center gap-[6px] border-[1.5px] border-claro bg-crema rounded-pildora px-[12px] py-[7px]">
               <Ionicons name="chatbubbles" size={16} color="#6d28d9" />
-              <Text style={estilos.chipTexto}>{rol === 'organizador' ? 'Reclamos de tu grupo' : 'Reclamos al organizador'}</Text>
+              <Text className="text-[13.5px] font-extra text-tinta">{rol === 'organizador' ? 'Reclamos de tu grupo' : 'Reclamos al organizador'}</Text>
             </View>
           </View>
           <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder="Buscar en la ayuda" />
         </Hoja>
       </Aparece>
 
-      <Aparece indice={1} style={{ gap: espacios.m }}>
+      <Aparece indice={1} className="gap-[12px]">
         <TituloSeccion titulo="Preguntas frecuentes" subtitulo="Toca una para ver la respuesta" />
         {preguntas.length ? (
           preguntas.map((p, i) => (
             <Acordeon key={p.id} titulo={p.pregunta} icono={p.icono as keyof typeof Ionicons.glyphMap} variante={i % 2 ? 'oscuro' : 'marca'} abierto={abierta === p.id} onAlternar={() => setAbierta(abierta === p.id ? null : p.id)}>
-              <Text style={estilos.respuesta}>{p.respuesta}</Text>
+              <Text className="text-[14.5px] text-gris leading-[21px]">{p.respuesta}</Text>
             </Acordeon>
           ))
         ) : (
@@ -54,7 +54,7 @@ export default function Ayuda() {
         )}
       </Aparece>
 
-      <Aparece indice={2} style={{ gap: espacios.m }}>
+      <Aparece indice={2} className="gap-[12px]">
         <TituloSeccion titulo="¿Aún necesitas ayuda?" subtitulo={rol === 'organizador' ? 'Atiende lo que te consultan' : 'Contale al organizador qué pasó'} />
         <Hoja relleno={espacios.m}>
           <OpcionHoja icono="chatbubbles" texto={rol === 'organizador' ? 'Reclamos de participantes' : 'Mis reclamos'} detalle={rol === 'organizador' ? 'Revísalos y responde' : 'Manda uno nuevo y sigue su estado'} onPress={() => router.push('/reclamos')} />
@@ -68,10 +68,3 @@ export default function Ayuda() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espacios.s },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderWidth: 1.5, borderColor: '#ddd6fe', backgroundColor: '#f5f3ff', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
-  chipTexto: { fontSize: 13.5, fontFamily: fuentes.extra, color: neutros.tinta },
-  respuesta: { fontSize: 14.5, color: neutros.gris, lineHeight: 21 },
-});

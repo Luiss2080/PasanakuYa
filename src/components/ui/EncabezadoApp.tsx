@@ -9,6 +9,7 @@ import { degradados, espacios, fuentes } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { FondoDegradado } from './FondoDegradado';
 import { ImagenFondo } from './ImagenFondo';
+import { ANCHO_MAXIMO } from './responsive';
 
 type BotonRedondoProps = {
   icono: keyof typeof Ionicons.glyphMap;
@@ -91,7 +92,8 @@ export function EncabezadoApp({ titulo, subtitulo, imagen = imagenes.cabeceraIni
 
 const estilos = StyleSheet.create({
   cabecera: { paddingHorizontal: espacios.xl, overflow: 'hidden', backgroundColor: colores.secundario },
-  fila: { flexDirection: 'row', alignItems: 'center' },
+  // Centrada con el mismo ancho máximo del contenido en tablet.
+  fila: { flexDirection: 'row', alignItems: 'center', width: '100%', maxWidth: ANCHO_MAXIMO, alignSelf: 'center' },
   textos: { flex: 1, marginHorizontal: espacios.m },
   titulo: { color: colores.blanco, fontSize: 22, fontFamily: fuentes.extra, textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 6 },
   tituloGrande: { fontSize: 28 },

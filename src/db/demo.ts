@@ -105,3 +105,25 @@ export async function sembrarDemo(db: SQLiteDatabase, hoy = hoyISO()): Promise<v
     await db.runAsync('INSERT INTO sesion (clave, valor) VALUES (?, ?)', MARCA, hoy);
   });
 }
+
+const MARCA_RECLAMOS = 'demo_reclamos';
+
+/** Un reclamo de ejemplo de Jorge, ya en revisión, para ver el seguimiento en Ayuda (una sola vez). */
+export async function sembrarReclamosDemo(db: SQLiteDatabase, hoy = hoyISO()): Promise<void> {
+  if (await db.getFirstAsync('SELECT valor FROM sesion WHERE clave = ?', MARCA_RECLAMOS)) return;
+  const p = await db.getFirstAsync<{ id: number; usuario_id: number }>("SELECT p.id, p.usuario_id FROM participantes p JOIN usuarios u ON u.id = p.usuario_id WHERE u.usuario = 'jorge' ORDER BY p.id LIMIT 1");
+  await db.withTransactionAsync(async () => {
+    if (p) {
+      const creado = `${sumarDias(hoy, -3)}T14:00:00.000Z`;
+      await db.runAsync(
+        "INSERT INTO reclamos (participante_id, usuario_id, tema, detalle, estado, respuesta, creado_en, actualizado_en) VALUES (?, ?, 'pago', ?, 'en_revision', NULL, ?, ?)",
+        p.id,
+        p.usuario_id,
+        'Pagué la ronda en efectivo en la feria y todavía no figura en mis pagos.',
+        creado,
+        `${sumarDias(hoy, -2)}T09:30:00.000Z`,
+      );
+    }
+    await db.runAsync('INSERT INTO sesion (clave, valor) VALUES (?, ?)', MARCA_RECLAMOS, hoy);
+  });
+}

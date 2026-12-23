@@ -37,12 +37,12 @@ CREATE TABLE reglas (id INTEGER PRIMARY KEY AUTOINCREMENT, grupo_id INTEGER NOT 
 CREATE TABLE aceptaciones (id INTEGER PRIMARY KEY AUTOINCREMENT, participante_id INTEGER NOT NULL REFERENCES participantes(id) ON DELETE CASCADE, regla_id INTEGER NOT NULL REFERENCES reglas(id) ON DELETE CASCADE, fecha TEXT NOT NULL, UNIQUE (participante_id, regla_id));`,
   // v3: avisos con leído y archivado, preferencias por cuenta, favoritos, reclamos al organizador con
   // estado y respuesta, y avatar del perfil.
-  `CREATE TABLE avisos (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, clave TEXT NOT NULL, tipo TEXT NOT NULL, titulo TEXT NOT NULL, mensaje TEXT NOT NULL, ruta TEXT, creado_en TEXT NOT NULL, leido_en TEXT, archivado INTEGER NOT NULL DEFAULT 0, UNIQUE (usuario_id, clave));
-CREATE INDEX idx_avisos_usuario ON avisos (usuario_id, archivado, creado_en);
-CREATE TABLE preferencias (usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, clave TEXT NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (usuario_id, clave));
-CREATE TABLE favoritos (usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, grupo_id INTEGER NOT NULL REFERENCES grupos(id) ON DELETE CASCADE, creado_en TEXT NOT NULL, PRIMARY KEY (usuario_id, grupo_id));
-CREATE TABLE reclamos (id INTEGER PRIMARY KEY AUTOINCREMENT, participante_id INTEGER NOT NULL REFERENCES participantes(id) ON DELETE CASCADE, usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, tema TEXT NOT NULL, detalle TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'abierto' CHECK (estado IN ('abierto', 'en_revision', 'resuelto')), respuesta TEXT, creado_en TEXT NOT NULL, actualizado_en TEXT NOT NULL);
-CREATE INDEX idx_reclamos_participante ON reclamos (participante_id);
+  `CREATE TABLE IF NOT EXISTS avisos (id INTEGER PRIMARY KEY AUTOINCREMENT, usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, clave TEXT NOT NULL, tipo TEXT NOT NULL, titulo TEXT NOT NULL, mensaje TEXT NOT NULL, ruta TEXT, creado_en TEXT NOT NULL, leido_en TEXT, archivado INTEGER NOT NULL DEFAULT 0, UNIQUE (usuario_id, clave));
+CREATE INDEX IF NOT EXISTS idx_avisos_usuario ON avisos (usuario_id, archivado, creado_en);
+CREATE TABLE IF NOT EXISTS preferencias (usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, clave TEXT NOT NULL, valor TEXT NOT NULL, PRIMARY KEY (usuario_id, clave));
+CREATE TABLE IF NOT EXISTS favoritos (usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, grupo_id INTEGER NOT NULL REFERENCES grupos(id) ON DELETE CASCADE, creado_en TEXT NOT NULL, PRIMARY KEY (usuario_id, grupo_id));
+CREATE TABLE IF NOT EXISTS reclamos (id INTEGER PRIMARY KEY AUTOINCREMENT, participante_id INTEGER NOT NULL REFERENCES participantes(id) ON DELETE CASCADE, usuario_id INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE, tema TEXT NOT NULL, detalle TEXT NOT NULL, estado TEXT NOT NULL DEFAULT 'abierto' CHECK (estado IN ('abierto', 'en_revision', 'resuelto')), respuesta TEXT, creado_en TEXT NOT NULL, actualizado_en TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_reclamos_participante ON reclamos (participante_id);
 ALTER TABLE usuarios ADD COLUMN avatar TEXT;`,
 ];
 

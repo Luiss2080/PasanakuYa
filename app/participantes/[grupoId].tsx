@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Avatar, DatoChip } from '../../src/components/pasanaku';
 import { Text } from '../../src/components/Texto';
@@ -11,9 +11,8 @@ import { actualizarParticipante, borrarParticipante, cargarGrupo, crearParticipa
 import { abrirWhatsapp } from '../../src/lib/compartir';
 import { formatearMonto } from '../../src/lib/format';
 import { cuotaDe, validarParticipante, type ErroresParticipante } from '../../src/lib/pasanaku';
-import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
 
 type Form = { id: number | null; nombre: string; telefono: string; cupos: number; nota: string };
 const VACIO: Form = { id: null, nombre: '', telefono: '', cupos: 1, nota: '' };
@@ -110,9 +109,9 @@ export default function Participantes() {
       ) : (
         <>
           <Aparece>
-            <Hoja relleno={espacios.xl} curva style={{ gap: espacios.m }}>
+            <Hoja relleno={espacios.xl} curva className="gap-[12px]">
               <TituloSeccion titulo={`${datos.participantes.length} ${datos.participantes.length === 1 ? 'persona' : 'personas'} · ${datos.resumen.cupos} cupos`} subtitulo={datos.empezado ? 'El pasanaku ya empezó: la lista queda fija' : 'Cada cupo es una ronda: quien tiene 2 cupos cobra 2 veces y aporta el doble'} />
-              <View style={estilos.chips}>
+              <View className="flex-row gap-[8px]">
                 <DatoChip icono="cash" etiqueta="Aporte por cupo" valor={formatearMonto(datos.grupo.monto_aporte)} />
                 <DatoChip icono="gift" etiqueta="Pozo" valor={formatearMonto(datos.resumen.pozo)} />
               </View>
@@ -128,17 +127,17 @@ export default function Participantes() {
                 {datos.participantes.map((p, i) => (
                   <View key={p.id}>
                     {i > 0 ? <Separador /> : null}
-                    <Pulsa onPress={() => menu(p)} accessibilityLabel={`${p.nombre}, ${p.cupos} ${p.cupos === 1 ? 'cupo' : 'cupos'}`} style={estilos.fila}>
+                    <Pulsa onPress={() => menu(p)} accessibilityLabel={`${p.nombre}, ${p.cupos} ${p.cupos === 1 ? 'cupo' : 'cupos'}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[60px]">
                       <Avatar nombre={p.nombre} />
-                      <View style={{ flex: 1 }}>
-                        <Text style={estilos.nombre} numberOfLines={1}>
+                      <View className="flex-1">
+                        <Text className="text-[15.5px] font-extra text-tinta" numberOfLines={1}>
                           {p.nombre}
                         </Text>
-                        <Text style={estilos.detalle} numberOfLines={1}>
+                        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
                           {[p.turno ? `Turno ${p.turno}` : 'Sin turno', p.telefono ?? 'Sin celular', `cuota ${formatearMonto(cuotaDe(datos.grupo.monto_aporte, p.cupos))}`].join(' · ')}
                         </Text>
                       </View>
-                      <View style={{ alignItems: 'flex-end', gap: 4 }}>
+                      <View className="items-end gap-[4px]">
                         {p.cupos > 1 ? <Insignia texto={`${p.cupos} cupos`} /> : null}
                         {p.usuario_id ? <Insignia texto="Con acceso" tono="exito" icono="key" /> : null}
                       </View>
@@ -153,18 +152,18 @@ export default function Participantes() {
 
       <HojaApp visible={!!form} titulo={form?.id ? 'Editar participante' : 'Sumar participante'} subtitulo={datos?.grupo.nombre} onCerrar={() => setForm(null)}>
         {form ? (
-          <View style={{ gap: espacios.l, paddingTop: espacios.l }}>
+          <View className="gap-[16px] pt-[16px]">
             <Campo etiqueta="Nombre y apellido" icono="person" placeholder="Por ejemplo, Rosa Condori" value={form.nombre} onChangeText={(t) => setForm({ ...form, nombre: t })} error={errores.nombre} autoCapitalize="words" maxLength={50} />
             <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={form.telefono} onChangeText={(t) => setForm({ ...form, telefono: t })} error={errores.telefono} keyboardType="phone-pad" ayuda="Para recordatorios y comprobantes por WhatsApp" />
-            <View style={{ gap: espacios.s }}>
-              <Text style={estilos.etiqueta}>Cupos</Text>
+            <View className="gap-[8px]">
+              <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Cupos</Text>
               <Chips<number>
                 etiqueta="Cupos"
                 valor={form.cupos}
                 onCambiar={(c) => (datos?.empezado ? undefined : setForm({ ...form, cupos: c }))}
                 opciones={[1, 2, 3].map((n) => ({ valor: n, texto: `${n} ${n === 1 ? 'cupo' : 'cupos'}` }))}
               />
-              {errores.cupos ? <Text style={estilos.error}>{errores.cupos}</Text> : <Text style={estilos.ayuda}>{datos?.empezado ? 'Ya hay aportes: los cupos no se cambian.' : `Aporta ${formatearMonto(cuotaDe(datos?.grupo.monto_aporte ?? 0, form.cupos))} por ronda y cobra ${form.cupos === 1 ? 'una vez' : `${form.cupos} veces`}.`}</Text>}
+              {errores.cupos ? <Text className="text-[12.5px] text-peligro font-negrita ml-[4px]">{errores.cupos}</Text> : <Text className="text-[12.5px] text-gris ml-[4px]">{datos?.empezado ? 'Ya hay aportes: los cupos no se cambian.' : `Aporta ${formatearMonto(cuotaDe(datos?.grupo.monto_aporte ?? 0, form.cupos))} por ronda y cobra ${form.cupos === 1 ? 'una vez' : `${form.cupos} veces`}.`}</Text>}
             </View>
             <Campo etiqueta="Nota (opcional)" icono="create" placeholder="Por ejemplo, paga por QR" value={form.nota} onChangeText={(t) => setForm({ ...form, nota: t })} maxLength={120} />
             <BotonDegradado texto={form.id ? 'Guardar cambios' : 'Sumar al grupo'} icono="checkmark-circle-outline" onPress={guardar} cargando={guardando} />
@@ -174,13 +173,3 @@ export default function Participantes() {
     </Pantalla>
   );
 }
-
-const estilos = StyleSheet.create({
-  chips: { flexDirection: 'row', gap: espacios.s },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: espacios.m, paddingVertical: espacios.s, minHeight: 60 },
-  nombre: { fontSize: 15.5, fontFamily: fuentes.extra, color: neutros.tinta },
-  detalle: { fontSize: 12.5, color: neutros.gris },
-  etiqueta: { fontSize: 13, fontFamily: fuentes.negrita, color: neutros.tinta, marginLeft: 4 },
-  ayuda: { fontSize: 12.5, color: neutros.gris, marginLeft: 4 },
-  error: { fontSize: 12.5, color: colores.peligro, fontFamily: fuentes.negrita, marginLeft: 4 },
-});

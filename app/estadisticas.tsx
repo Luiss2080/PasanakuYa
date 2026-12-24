@@ -30,8 +30,8 @@ function Dato({ icono, valor, texto, variante = 'marca', formato }: { icono: key
     <View className="flex-1 flex-row items-center gap-[8px]">
       <IconoMarca icono={icono} tamano={46} variante={variante} />
       <View className="flex-1">
-        <Contador valor={valor} formato={formato} className="text-[18px] font-extra text-tinta" numberOfLines={1} adjustsFontSizeToFit />
-        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+        <Contador valor={valor} formato={formato} className="text-[18px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1} adjustsFontSizeToFit />
+        <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
           {texto}
         </Text>
       </View>
@@ -83,9 +83,9 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
         <>
           <Aparece>
             <Hoja relleno={espacios.xl} curva className="gap-[8px]">
-              <Text className="text-[15px] font-extra text-tinta">Cobrado en todos tus pasanakus</Text>
-              <Contador valor={recaudado} className="text-[38px] font-extra text-marca -tracking-[1px]" numberOfLines={1} adjustsFontSizeToFit />
-              <Text className="text-[13.5px] text-gris">
+              <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta">Cobrado en todos tus pasanakus</Text>
+              <Contador valor={recaudado} className="text-[38px] font-extra text-marca dark:text-noche-marca -tracking-[1px]" numberOfLines={1} adjustsFontSizeToFit />
+              <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                 {pozos} {pozos === 1 ? 'pozo entregado' : 'pozos entregados'} · {datos.length} {datos.length === 1 ? 'pasanaku' : 'pasanakus'}
               </Text>
             </Hoja>
@@ -107,7 +107,7 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
           <Aparece indice={2} className="gap-[12px]">
             <TituloSeccion titulo="Puntualidad" subtitulo={`Calificación general: ${p.calificacion}`} />
             <Hoja relleno={espacios.l}>
-              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text className="text-[13.5px] text-gris">Todavía no hay aportes para evaluar.</Text>}
+              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text className="text-[13.5px] text-gris dark:text-noche-gris">Todavía no hay aportes para evaluar.</Text>}
             </Hoja>
           </Aparece>
 
@@ -127,7 +127,7 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
                   ).slice(0, 12)}
                   formato={corto}
                 />
-                <Text className="text-[12.5px] text-gris leading-[17px]">La barra violeta es la ronda en curso; el fondo punteado, el pozo completo.</Text>
+                <Text className="text-[12.5px] text-gris dark:text-noche-gris leading-[17px]">La barra violeta es la ronda en curso; el fondo punteado, el pozo completo.</Text>
               </Hoja>
             </Aparece>
           ) : null}
@@ -147,10 +147,10 @@ function DelOrganizador({ usuarioId }: { usuarioId: number }) {
               {datos.map((g, i) => (
                 <View key={g.grupo.id} className="gap-[6px]">
                   <View className="flex-row justify-between gap-[12px]">
-                    <Text className="flex-1 text-[14.5px] font-extra text-tinta" numberOfLines={1}>
+                    <Text className="flex-1 text-[14.5px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                       {g.grupo.nombre}
                     </Text>
-                    <Text className="text-[13.5px] text-gris">
+                    <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                       {g.resumen.entregadas} de {g.resumen.rondas || '—'}
                     </Text>
                   </View>
@@ -196,9 +196,9 @@ function DelParticipante({ usuarioId }: { usuarioId: number }) {
         <>
           <Aparece>
             <Hoja relleno={espacios.xl} curva className="gap-[8px]">
-              <Text className="text-[15px] font-extra text-tinta">Ahorraste en tus pasanakus</Text>
-              <Contador valor={pagado} className="text-[38px] font-extra text-marca -tracking-[1px]" numberOfLines={1} adjustsFontSizeToFit />
-              <Text className="text-[13.5px] text-gris">
+              <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta">Ahorraste en tus pasanakus</Text>
+              <Contador valor={pagado} className="text-[38px] font-extra text-marca dark:text-noche-marca -tracking-[1px]" numberOfLines={1} adjustsFontSizeToFit />
+              <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                 {datos.pagos.length} {datos.pagos.length === 1 ? 'aporte' : 'aportes'} · recibiste {formatearMonto(datos.recibido)}
               </Text>
             </Hoja>
@@ -214,7 +214,7 @@ function DelParticipante({ usuarioId }: { usuarioId: number }) {
           <Aparece indice={2} className="gap-[12px]">
             <TituloSeccion titulo="Tu puntualidad" subtitulo={p.calificacion} />
             <Hoja relleno={espacios.l}>
-              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text className="text-[13.5px] text-gris">Todavía no hay rondas para evaluar.</Text>}
+              {porcionesPuntualidad(p).length ? <GraficoDona porciones={porcionesPuntualidad(p)} centro={p.porcentaje != null ? `${p.porcentaje} %` : '—'} subCentro="a tiempo" /> : <Text className="text-[13.5px] text-gris dark:text-noche-gris">Todavía no hay rondas para evaluar.</Text>}
             </Hoja>
           </Aparece>
           {ahorro.length ? (
@@ -233,10 +233,10 @@ function DelParticipante({ usuarioId }: { usuarioId: number }) {
                 return (
                   <View key={m.participanteId} className="gap-[6px]">
                     <View className="flex-row justify-between gap-[12px]">
-                      <Text className="flex-1 text-[14.5px] font-extra text-tinta" numberOfLines={1}>
+                      <Text className="flex-1 text-[14.5px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                         {m.datos.grupo.nombre}
                       </Text>
-                      <Text className="text-[13.5px] text-gris">
+                      <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                         {formatearMonto(m.vista.pagado)} de {formatearMonto(total)}
                       </Text>
                     </View>

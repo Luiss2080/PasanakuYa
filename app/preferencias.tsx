@@ -8,7 +8,7 @@ import { Text } from '../src/components/Texto';
 import { Aparece, Chips, EncabezadoApp, Hoja, IconoMarca, Interruptor, OpcionHoja, Pantalla, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
 import { volver } from '../src/components/useCarga';
 import { calcularRecordatorios } from '../src/db/extras';
-import { OPCIONES_TEXTO, PREFERENCIAS_INICIALES, type Preferencias as Prefs } from '../src/lib/preferencias';
+import { OPCIONES_TEMA, OPCIONES_TEXTO, PREFERENCIAS_INICIALES, type Preferencias as Prefs } from '../src/lib/preferencias';
 import { usePreferencias } from '../src/preferencias';
 import { programarRecordatorios } from '../src/servicios/recordatorios';
 import { espacios } from '../src/ui/tokens';
@@ -26,7 +26,7 @@ function Fila({ icono, titulo, detalle, children }: { icono: Parameters<typeof I
   );
 }
 
-/** Preferencias de la cuenta: recordatorios, tamaño de letra, movimiento e historial. Se guardan en el teléfono. */
+/** Preferencias de la cuenta: recordatorios, tema, tamaño de letra, movimiento e historial. Se guardan en el teléfono. */
 export default function Preferencias() {
   const db = useSQLiteContext();
   const { usuario } = useSesion();
@@ -47,7 +47,7 @@ export default function Preferencias() {
   }
 
   async function restablecer() {
-    if (await confirmar({ titulo: '¿Volver a lo inicial?', mensaje: 'Se restablecen recordatorios, letra, movimiento e historial.', icono: 'refresh', textoAceptar: 'Restablecer' })) await guardar(PREFERENCIAS_INICIALES, 'Preferencias restablecidas');
+    if (await confirmar({ titulo: '¿Volver a lo inicial?', mensaje: 'Se restablecen recordatorios, tema, letra, movimiento e historial.', icono: 'refresh', textoAceptar: 'Restablecer' })) await guardar(PREFERENCIAS_INICIALES, 'Preferencias restablecidas');
   }
 
   return (
@@ -78,8 +78,14 @@ export default function Preferencias() {
       </Aparece>
 
       <Aparece indice={1} className="gap-[12px]">
-        <TituloSeccion titulo="Apariencia" subtitulo="Lectura y movimiento" />
+        <TituloSeccion titulo="Apariencia" subtitulo="Tema, lectura y movimiento" />
         <Hoja relleno={espacios.l} className="gap-[16px]">
+          <View className="gap-[8px]">
+            <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta">Tema</Text>
+            <Chips etiqueta="Tema" valor={prefs.tema} onCambiar={(v) => void guardar({ tema: v }, v === 'sistema' ? 'Tema del teléfono' : v === 'oscuro' ? 'Tema oscuro' : 'Tema claro')} opciones={OPCIONES_TEMA} />
+            <Text className="text-[13px] text-gris dark:text-noche-gris leading-[18px]">«Sistema» usa el modo claro u oscuro de tu teléfono.</Text>
+          </View>
+          <Separador />
           <View className="gap-[8px]">
             <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta">Tamaño de letra</Text>
             <Chips etiqueta="Tamaño de letra" valor={prefs.texto} onCambiar={(v) => void guardar({ texto: v })} opciones={OPCIONES_TEXTO} />

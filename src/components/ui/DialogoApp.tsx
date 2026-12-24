@@ -29,20 +29,20 @@ export function DialogoApp({ visible, titulo, mensaje, icono = 'information-circ
       <View className="flex-1 bg-[rgba(15,23,42,0.55)] justify-center p-[24px]">
         <Hoja className="rounded-tarjeta max-w-[440px] w-full self-center" relleno={espacios.xxl} curva>
           {peligro ? (
-            <View className="w-[56px] h-[56px] rounded-campo bg-[#FEE2E2] items-center justify-center">
+            <View className="w-[56px] h-[56px] rounded-campo bg-[#FEE2E2] dark:bg-[rgba(220,38,38,0.18)] items-center justify-center">
               <Ionicons name={icono} size={28} color={colores.peligro} />
             </View>
           ) : (
             <IconoMarca icono={icono} tamano={56} />
           )}
-          <Text accessibilityRole="header" className="mt-[16px] text-[21px] font-extra text-tinta">
+          <Text accessibilityRole="header" className="mt-[16px] text-[21px] font-extra text-tinta dark:text-noche-tinta">
             {titulo}
           </Text>
-          {mensaje ? <Text className="mt-[8px] text-[15px] text-gris leading-[21px]">{mensaje}</Text> : null}
+          {mensaje ? <Text className="mt-[8px] text-[15px] text-gris dark:text-noche-gris leading-[21px]">{mensaje}</Text> : null}
           <View className="flex-row items-center justify-end gap-[12px] mt-[20px]">
             {textoCancelar && onCancelar ? (
               <Pressable accessibilityRole="button" onPress={onCancelar} className="px-[12px] py-[12px]">
-                <Text className="text-marca font-extra text-[15px]">{textoCancelar}</Text>
+                <Text className="text-marca dark:text-noche-marca font-extra text-[15px]">{textoCancelar}</Text>
               </Pressable>
             ) : null}
             <BotonDegradado texto={textoAceptar} onPress={onAceptar} variante={peligro ? 'peligro' : 'marca'} className="min-w-[140px]" />

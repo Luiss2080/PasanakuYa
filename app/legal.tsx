@@ -91,20 +91,20 @@ export default function Legal() {
       {seccion === 'acerca' ? (
         <Aparece key="acerca" indice={1}>
           <Hoja relleno={espacios.xl} curva className="gap-[12px]">
-            <Text className="text-[17px] font-extra text-tinta">{NOMBRE}</Text>
+            <Text className="text-[17px] font-extra text-tinta dark:text-noche-tinta">{NOMBRE}</Text>
             <View className="flex-row justify-between">
-              <Text className="text-[14.5px] text-gris">Versión</Text>
-              <Text className="text-[14.5px] font-extra text-tinta">{version}</Text>
+              <Text className="text-[14.5px] text-gris dark:text-noche-gris">Versión</Text>
+              <Text className="text-[14.5px] font-extra text-tinta dark:text-noche-tinta">{version}</Text>
             </View>
             <View className="flex-row justify-between">
-              <Text className="text-[14.5px] text-gris">Funciona sin internet</Text>
-              <Text className="text-[14.5px] font-extra text-tinta">Sí</Text>
+              <Text className="text-[14.5px] text-gris dark:text-noche-gris">Funciona sin internet</Text>
+              <Text className="text-[14.5px] font-extra text-tinta dark:text-noche-tinta">Sí</Text>
             </View>
             <View className="flex-row justify-between">
-              <Text className="text-[14.5px] text-gris">Datos</Text>
-              <Text className="text-[14.5px] font-extra text-tinta">Solo en este teléfono</Text>
+              <Text className="text-[14.5px] text-gris dark:text-noche-gris">Datos</Text>
+              <Text className="text-[14.5px] font-extra text-tinta dark:text-noche-tinta">Solo en este teléfono</Text>
             </View>
-            <Text className="text-[14.5px] text-gris leading-[21px]">
+            <Text className="text-[14.5px] text-gris dark:text-noche-gris leading-[21px]">
               Hecha para los pasanakus de barrio, feria, trabajo y familia de Bolivia.
             </Text>
           </Hoja>
@@ -113,9 +113,9 @@ export default function Legal() {
         TEXTOS[seccion].map((b, i) => (
           <Aparece key={`${seccion}-${b.titulo}`} indice={i + 1}>
             <Hoja relleno={espacios.xl} className="gap-[8px]">
-              <Text className="text-[17px] font-extra text-tinta">{b.titulo}</Text>
+              <Text className="text-[17px] font-extra text-tinta dark:text-noche-tinta">{b.titulo}</Text>
               {b.parrafos.map((p) => (
-                <Text key={p} className="text-[14.5px] text-gris leading-[21px]">
+                <Text key={p} className="text-[14.5px] text-gris dark:text-noche-gris leading-[21px]">
                   {p}
                 </Text>
               ))}

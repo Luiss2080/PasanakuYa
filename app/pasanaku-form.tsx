@@ -11,15 +11,16 @@ import { actividadGrupo, actualizarGrupo, cargarGrupo, crearGrupo } from '../src
 import { sumarDias } from '../src/lib/fechas';
 import { formatearMonto, hoyISO } from '../src/lib/format';
 import { FRECUENCIAS, REGLAS_SUGERIDAS, validarGrupo, type ErroresGrupo, type Frecuencia } from '../src/lib/pasanaku';
-import { colores } from '../src/theme';
 import { CATEGORIAS } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 /** Alta y edición de un pasanaku (F1-T4): nombre, categoría, aporte, frecuencia, inicio, descripción y reglas. */
 export default function FormPasanaku() {
   const db = useSQLiteContext();
   const { usuario } = useSesion();
   const { avisar } = useDialogos();
+  const pal = usePaleta();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const editando = id ? Number(id) : null;
 
@@ -98,15 +99,15 @@ export default function FormPasanaku() {
                 <TituloSeccion titulo="Datos del grupo" />
                 <Campo etiqueta="Nombre del pasanaku" icono="albums" placeholder="Por ejemplo, Feria del Sábado" value={nombre} onChangeText={setNombre} error={errores.nombre} maxLength={60} autoCapitalize="sentences" />
                 <View className="gap-[8px]">
-                  <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Categoría</Text>
+                  <Text className="text-[13px] font-negrita text-tinta dark:text-noche-tinta ml-[4px]">Categoría</Text>
                   <View className="flex-row flex-wrap gap-[8px]" accessibilityRole="radiogroup" accessibilityLabel="Categoría">
                     {CATEGORIAS.map((c) => {
                       const activa = c.valor === categoria;
                       return (
-                        <Pulsa key={c.valor} accessibilityRole="radio" accessibilityState={{ selected: activa }} accessibilityLabel={`${c.texto}, ${c.detalle}`} onPress={() => setCategoria(c.valor)} className={`w-[31%] grow items-center rounded-boton border-[1.5px] py-[8px] ${activa ? 'border-primario bg-crema' : 'border-linea bg-white'}`}>
+                        <Pulsa key={c.valor} accessibilityRole="radio" accessibilityState={{ selected: activa }} accessibilityLabel={`${c.texto}, ${c.detalle}`} onPress={() => setCategoria(c.valor)} className={`w-[31%] grow items-center rounded-boton border-[1.5px] py-[8px] ${activa ? 'border-primario bg-crema dark:bg-noche-suave' : 'border-linea dark:border-noche-linea bg-white dark:bg-noche-superficie'}`}>
                           <Image source={c.imagen} style={estilos.categoriaImagen} accessibilityIgnoresInvertColors />
-                          <Text className="text-[13.5px] font-extra text-tinta" style={activa && { color: colores.secundario }}>{c.texto}</Text>
-                          <Text className="text-[11px] text-gris" numberOfLines={1}>
+                          <Text className="text-[13.5px] font-extra text-tinta dark:text-noche-tinta" style={activa && { color: pal.marca }}>{c.texto}</Text>
+                          <Text className="text-[11px] text-gris dark:text-noche-gris" numberOfLines={1}>
                             {c.detalle}
                           </Text>
                         </Pulsa>
@@ -123,19 +124,19 @@ export default function FormPasanaku() {
                 <TituloSeccion titulo="Aporte y calendario" subtitulo={bloqueado ? 'Ya hay aportes: estos datos no se pueden cambiar' : 'Cada participante aporta esto por cupo y por ronda'} />
                 <Campo etiqueta="Aporte por ronda" icono="cash" placeholder="200" sufijo="Bs" value={monto} onChangeText={setMonto} error={errores.monto} keyboardType="decimal-pad" editable={!bloqueado} />
                 <View className="gap-[8px]">
-                  <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Frecuencia</Text>
+                  <Text className="text-[13px] font-negrita text-tinta dark:text-noche-tinta ml-[4px]">Frecuencia</Text>
                   <Chips<Frecuencia>
                     etiqueta="Frecuencia"
                     valor={frecuencia}
                     onCambiar={(f) => !bloqueado && setFrecuencia(f)}
                     opciones={FRECUENCIAS.map((f) => ({ valor: f.valor, texto: f.texto, icono: f.valor === 'semanal' ? 'calendar-outline' : f.valor === 'quincenal' ? 'calendar-number-outline' : 'calendar-clear-outline' }))}
                   />
-                  <Text className="text-[12.5px] text-gris ml-[4px]">Se paga {FRECUENCIAS.find((f) => f.valor === frecuencia)?.cada}; el día de la ronda cuenta a tiempo.</Text>
+                  <Text className="text-[12.5px] text-gris dark:text-noche-gris ml-[4px]">Se paga {FRECUENCIAS.find((f) => f.valor === frecuencia)?.cada}; el día de la ronda cuenta a tiempo.</Text>
                 </View>
                 {bloqueado ? null : <CampoFecha etiqueta="Fecha de la primera ronda" valor={inicio} onCambiar={setInicio} error={errores.fechaInicio} atajos="futuro" />}
                 {montoNumero > 0 ? (
-                  <View className="bg-crema rounded-campo p-[12px]">
-                    <Text className="text-marca text-[13.5px] font-negrita">Con 10 cupos, el pozo de cada ronda sería de {formatearMonto(montoNumero * 10)}.</Text>
+                  <View className="bg-crema dark:bg-noche-suave rounded-campo p-[12px]">
+                    <Text className="text-marca dark:text-noche-marca text-[13.5px] font-negrita">Con 10 cupos, el pozo de cada ronda sería de {formatearMonto(montoNumero * 10)}.</Text>
                   </View>
                 ) : null}
               </Hoja>

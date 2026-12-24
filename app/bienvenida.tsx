@@ -42,12 +42,12 @@ export default function Bienvenida() {
   }
 
   return (
-    <View className="flex-1 bg-crema items-center justify-between" style={{ paddingTop: top + espacios.m, paddingBottom: bottom + espacios.l }}>
+    <View className="flex-1 bg-crema dark:bg-noche-suave items-center justify-between" style={{ paddingTop: top + espacios.m, paddingBottom: bottom + espacios.l }}>
       <View className="flex-row items-center justify-between px-[20px] min-h-[44px]" style={{ width: ancho }}>
-        <Text className="text-[20px] font-extra text-marca">{NOMBRE}</Text>
+        <Text className="text-[20px] font-extra text-marca dark:text-noche-marca">{NOMBRE}</Text>
         {!ultima ? (
-          <Pulsa onPress={terminar} accessibilityLabel="Saltar la bienvenida" className="px-[14px] py-[8px] rounded-pildora bg-white">
-            <Text className="text-[14.5px] font-extra text-marca">Saltar</Text>
+          <Pulsa onPress={terminar} accessibilityLabel="Saltar la bienvenida" className="px-[14px] py-[8px] rounded-pildora bg-white dark:bg-noche-superficie">
+            <Text className="text-[14.5px] font-extra text-marca dark:text-noche-marca">Saltar</Text>
           </Pulsa>
         ) : null}
       </View>
@@ -74,8 +74,8 @@ export default function Bienvenida() {
               >
                 <Image source={imagenes.ilustraciones.onboarding[i]} style={{ width: ancho - 32, height: (ancho - 32) * 0.625 }} resizeMode="contain" accessibilityIgnoresInvertColors />
               </Animated.View>
-              <Text className="text-[26px] font-extra text-tinta text-center mt-[16px] px-[16px]">{p.titulo}</Text>
-              <Text className="text-[16px] text-gris text-center leading-[23px] px-[20px]">{p.texto}</Text>
+              <Text className="text-[26px] font-extra text-tinta dark:text-noche-tinta text-center mt-[16px] px-[16px]">{p.titulo}</Text>
+              <Text className="text-[16px] text-gris dark:text-noche-gris text-center leading-[23px] px-[20px]">{p.texto}</Text>
             </View>
           );
         })}

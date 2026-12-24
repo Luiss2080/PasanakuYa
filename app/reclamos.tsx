@@ -6,62 +6,21 @@ import { RefreshControl, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
-import { Aparece, Aviso, BotonDegradado, BotonRedondo, Campo, Cargando, Chips, EncabezadoApp, Hoja, HojaApp, Insignia, Pantalla, Pulsa, Rejilla, useDialogos } from '../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Cargando, Chips, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Rejilla, useDialogos } from '../src/components/ui';
 import { useCarga, volver } from '../src/components/useCarga';
+import { usePaleta } from '../src/components/vista';
 import { misPasanakus } from '../src/db/consultas';
 import { borrarReclamo, cambiarEstadoReclamo, crearReclamo, reclamosDeOrganizador, reclamosDeParticipante, type Reclamo } from '../src/db/extras';
-import { DETALLE_MAX, ESTADOS_RECLAMO, TEMAS_RECLAMO, textoTema, validarReclamo, type EstadoReclamo } from '../src/lib/ayuda';
-import { abrirWhatsapp } from '../src/lib/compartir';
-import { cuando, fechaMedia } from '../src/lib/fechas';
+import { ESTADOS_RECLAMO, textoTema, validarReclamo, type EstadoReclamo } from '../src/lib/ayuda';
+import { cuando } from '../src/lib/fechas';
 import { hoyISO } from '../src/lib/format';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { usePaleta } from '../src/components/vista';
+import { HojaAtenderReclamo, type Atencion } from '../src/components/reclamos/HojaAtenderReclamo';
+import { HojaNuevoReclamo, type FormReclamo } from '../src/components/reclamos/HojaNuevoReclamo';
+import { PASOS, Seguimiento } from '../src/components/reclamos/Seguimiento';
 
 type Filtro = 'todos' | EstadoReclamo;
-const PASOS: EstadoReclamo[] = ['abierto', 'en_revision', 'resuelto'];
-
-/** Línea de seguimiento: Enviado → En revisión → Resuelto. */
-function Seguimiento({ estado }: { estado: EstadoReclamo }) {
-  const pal = usePaleta();
-  const paso = ESTADOS_RECLAMO[estado].paso;
-  return (
-    <View
-      className="flex-row items-start"
-      accessible
-      accessibilityLabel={`Estado: ${ESTADOS_RECLAMO[estado].texto}`}
-    >
-      {PASOS.map((e, i) => {
-        const hecho = ESTADOS_RECLAMO[e].paso <= paso;
-        return (
-          <View key={e} className="flex-1 items-center gap-[4px]">
-            {/* Cada paso dibuja su mitad de línea a cada lado, detrás de su propio círculo. */}
-            {i > 0 ? (
-              <View className={`absolute top-[11.5px] w-[50%] h-[3px] left-0 ${hecho ? 'bg-marca' : 'bg-linea dark:bg-noche-linea'}`} />
-            ) : null}
-            {i < PASOS.length - 1 ? (
-              <View
-                className={`absolute top-[11.5px] w-[50%] h-[3px] left-[50%] ${ESTADOS_RECLAMO[PASOS[i + 1]].paso <= paso ? 'bg-marca' : 'bg-linea dark:bg-noche-linea'}`}
-              />
-            ) : null}
-            <View className={`w-[26px] h-[26px] rounded-[13px] border-[2px] items-center justify-center ${hecho ? 'bg-marca border-marca' : 'bg-fondo-claro dark:bg-noche-fondo border-linea dark:border-noche-linea'}`}>
-              <Ionicons
-                name={
-                  hecho ? 'checkmark' : (ESTADOS_RECLAMO[e].icono as keyof typeof Ionicons.glyphMap)
-                }
-                size={14}
-                color={hecho ? colores.blanco : pal.gris}
-              />
-            </View>
-            <Text className="text-[12px] font-negrita text-gris dark:text-noche-gris" style={hecho && { color: pal.marca }}>
-              {ESTADOS_RECLAMO[e].texto}
-            </Text>
-          </View>
-        );
-      })}
-    </View>
-  );
-}
 
 /** Reclamos: el participante le escribe al organizador y sigue el estado; el organizador los revisa y responde. */
 export default function Reclamos() {
@@ -83,18 +42,10 @@ export default function Reclamos() {
         })),
   }));
   const [filtro, setFiltro] = useState<Filtro>('todos');
-  const [form, setForm] = useState<{
-    participanteId: number | null;
-    tema: string;
-    detalle: string;
-  } | null>(null);
+  const [form, setForm] = useState<FormReclamo | null>(null);
   const [errores, setErrores] = useState<ReturnType<typeof validarReclamo>>({});
   const [enviando, setEnviando] = useState(false);
-  const [atender, setAtender] = useState<{
-    reclamo: Reclamo;
-    respuesta: string;
-    error?: string;
-  } | null>(null);
+  const [atender, setAtender] = useState<Atencion | null>(null);
   const hoy = hoyISO();
 
   const lista = (datos?.reclamos ?? []).filter((r) => filtro === 'todos' || r.estado === filtro);
@@ -306,116 +257,8 @@ export default function Reclamos() {
         </Rejilla>
       )}
 
-      <HojaApp
-        visible={!!form}
-        titulo="Nuevo reclamo"
-        subtitulo="Le llega al organizador del pasanaku"
-        onCerrar={() => setForm(null)}
-      >
-        {form ? (
-          <View className="gap-[16px] pt-[12px]">
-            <View className="gap-[8px]">
-              <Text className="text-[14px] font-extra text-tinta dark:text-noche-tinta">Pasanaku</Text>
-              <Chips
-                etiqueta="Pasanaku"
-                valor={form.participanteId}
-                onCambiar={(v) => setForm({ ...form, participanteId: v })}
-                opciones={(datos?.pasanakus ?? []).map((p) => ({ valor: p.id, texto: p.nombre }))}
-              />
-              {errores.pasanaku ? <Text className="text-[13px] text-peligro dark:text-[#F87171]">{errores.pasanaku}</Text> : null}
-            </View>
-            <View className="gap-[8px]">
-              <Text className="text-[14px] font-extra text-tinta dark:text-noche-tinta">Tema</Text>
-              <Chips
-                etiqueta="Tema"
-                valor={form.tema || null}
-                onCambiar={(v) => setForm({ ...form, tema: v })}
-                opciones={TEMAS_RECLAMO.map((t) => ({
-                  valor: t.valor,
-                  texto: t.texto,
-                  icono: t.icono as keyof typeof Ionicons.glyphMap,
-                }))}
-              />
-              {errores.tema ? <Text className="text-[13px] text-peligro dark:text-[#F87171]">{errores.tema}</Text> : null}
-            </View>
-            <Campo
-              etiqueta="¿Qué pasó?"
-              icono="create"
-              placeholder="Por ejemplo: pagué el lunes en efectivo y no figura"
-              value={form.detalle}
-              onChangeText={(t) => setForm({ ...form, detalle: t })}
-              error={errores.detalle}
-              multiline
-              maxLength={DETALLE_MAX}
-              ayuda={`${form.detalle.trim().length}/${DETALLE_MAX}`}
-            />
-            <BotonDegradado
-              texto="Enviar reclamo"
-              icono="paper-plane"
-              onPress={enviar}
-              cargando={enviando}
-            />
-          </View>
-        ) : null}
-      </HojaApp>
-
-      <HojaApp
-        visible={!!atender}
-        titulo={atender ? textoTema(atender.reclamo.tema) : ''}
-        subtitulo={
-          atender
-            ? `${atender.reclamo.autor} · ${atender.reclamo.grupo} · ${fechaMedia(atender.reclamo.creado_en.slice(0, 10))}`
-            : ''
-        }
-        onCerrar={() => setAtender(null)}
-      >
-        {atender ? (
-          <View className="gap-[16px] pt-[12px]">
-            <Text className="text-[14.5px] text-tinta dark:text-noche-tinta leading-[20px]">«{atender.reclamo.detalle}»</Text>
-            <Seguimiento estado={atender.reclamo.estado} />
-            {atender.reclamo.estado !== 'resuelto' ? (
-              <>
-                {atender.reclamo.estado === 'abierto' ? (
-                  <BotonDegradado
-                    texto="Marcar en revisión"
-                    icono="eye"
-                    variante="contorno"
-                    onPress={() => void avanzar(atender.reclamo, 'en_revision')}
-                  />
-                ) : null}
-                <Campo
-                  etiqueta="Respuesta para el participante"
-                  icono="chatbubble-ellipses"
-                  placeholder="Por ejemplo: ya lo registré, revisa tus pagos"
-                  value={atender.respuesta}
-                  onChangeText={(t) => setAtender({ ...atender, respuesta: t, error: undefined })}
-                  error={atender.error}
-                  multiline
-                  maxLength={300}
-                />
-                <BotonDegradado
-                  texto="Resolver y responder"
-                  icono="checkmark-circle"
-                  onPress={() => void avanzar(atender.reclamo, 'resuelto', atender.respuesta)}
-                />
-              </>
-            ) : null}
-            {atender.reclamo.telefono ? (
-              <BotonDegradado
-                texto="Escribirle por WhatsApp"
-                icono="logo-whatsapp"
-                variante="contorno"
-                onPress={() =>
-                  void abrirWhatsapp(
-                    atender.reclamo.telefono,
-                    `Hola ${atender.reclamo.autor.split(' ')[0]}, sobre tu reclamo en ${atender.reclamo.grupo} («${textoTema(atender.reclamo.tema)}»): `,
-                  )
-                }
-              />
-            ) : null}
-          </View>
-        ) : null}
-      </HojaApp>
+      <HojaNuevoReclamo form={form} setForm={setForm} errores={errores} enviando={enviando} onEnviar={enviar} pasanakus={datos?.pasanakus ?? []} />
+      <HojaAtenderReclamo atender={atender} setAtender={setAtender} onAvanzar={avanzar} />
     </Pantalla>
   );
 }

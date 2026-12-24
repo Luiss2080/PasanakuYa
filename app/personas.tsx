@@ -74,10 +74,10 @@ export default function Personas() {
                 <Pulsa onPress={() => abrir(p)} accessibilityLabel={`${p.nombre}, ${p.puntualidad.calificacion}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
                   <Avatar nombre={p.nombre} tamano={42} />
                   <View className="flex-1">
-                    <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
+                    <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                       {p.nombre}
                     </Text>
-                    <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+                    <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                       {p.grupos.length} {p.grupos.length === 1 ? 'pasanaku' : 'pasanakus'} · {p.puntualidad.porcentaje == null ? 'sin historial' : `${p.puntualidad.porcentaje} % a tiempo`}
                       {p.deuda > 0 ? ` · debe ${formatearMonto(p.deuda)}` : ''}
                     </Text>

@@ -174,13 +174,13 @@ export default function RondaDetalle() {
               <Text className="text-[12.5px] text-gris dark:text-noche-gris">{form.participante.cupos > 1 ? `${form.participante.cupos} cupos × ${formatearMonto(datos.grupo.monto_aporte)}` : 'Un cupo'}</Text>
             </View>
             <CampoFecha etiqueta="Fecha del pago" valor={form.fecha} onCambiar={(f) => setForm({ ...form, fecha: f })} />
-            {ronda && form.fecha > ronda.fecha ? <Text className="text-[13px] text-aviso font-negrita">Fuera de fecha: la ronda vencía el {fechaMedia(ronda.fecha)}.</Text> : null}
+            {ronda && form.fecha > ronda.fecha ? <Text className="text-[13px] text-aviso dark:text-[#FBBF24] font-negrita">Fuera de fecha: la ronda vencía el {fechaMedia(ronda.fecha)}.</Text> : null}
             <View className="gap-[8px]">
               <Text className="text-[13px] font-negrita text-tinta dark:text-noche-tinta ml-[4px]">Cómo pagó</Text>
               <Chips<Metodo> etiqueta="Método de pago" valor={form.metodo} onCambiar={(m) => setForm({ ...form, metodo: m })} opciones={METODOS.map((m) => ({ valor: m.valor, texto: m.texto, icono: m.icono }))} />
             </View>
             <Campo etiqueta="Nota (opcional)" icono="create" placeholder="Por ejemplo, pagó su hija" value={form.nota} onChangeText={(t) => setForm({ ...form, nota: t })} maxLength={120} />
-            {errorForm ? <Text className="text-[13.5px] text-peligro font-negrita text-center">{errorForm}</Text> : null}
+            {errorForm ? <Text className="text-[13.5px] text-peligro dark:text-[#F87171] font-negrita text-center">{errorForm}</Text> : null}
             <BotonDegradado texto="Guardar y generar comprobante" icono="receipt-outline" onPress={guardarAporte} cargando={guardando} />
           </View>
         ) : null}

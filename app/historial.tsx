@@ -16,6 +16,7 @@ import { usePreferencias } from '../src/preferencias';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 const ORDENES: { valor: Orden; texto: string; icono: keyof typeof Ionicons.glyphMap }[] = [
   { valor: 'reciente', texto: 'Más recientes primero', icono: 'arrow-down' },
@@ -29,6 +30,7 @@ export default function Historial() {
   const { usuario } = useSesion();
   const { prefs, cambiar } = usePreferencias();
   const { opciones } = useDialogos();
+  const pal = usePaleta();
   const organizador = usuario?.rol === 'organizador';
   const { datos, error, recargar, refrescar, refrescando } = useCarga(() => (organizador ? movimientosOrganizador(db, usuario!.id) : movimientosParticipante(db, usuario!.id)));
   const [tipo, setTipo] = useState<FiltroMovimiento>('todos');
@@ -103,10 +105,10 @@ export default function Historial() {
             ]}
           />
           {grupoNombre ? (
-            <Pulsa onPress={() => setGrupoId(null)} accessibilityLabel={`Quitar filtro ${grupoNombre}`} className="flex-row items-center gap-[6px] self-start bg-crema rounded-pildora px-[12px] py-[6px]">
-              <Ionicons name="albums" size={15} color={colores.secundario} />
-              <Text className="text-[13.5px] font-extra text-marca">{grupoNombre}</Text>
-              <Ionicons name="close-circle" size={17} color={colores.secundario} />
+            <Pulsa onPress={() => setGrupoId(null)} accessibilityLabel={`Quitar filtro ${grupoNombre}`} className="flex-row items-center gap-[6px] self-start bg-crema dark:bg-noche-suave rounded-pildora px-[12px] py-[6px]">
+              <Ionicons name="albums" size={15} color={pal.marca} />
+              <Text className="text-[13.5px] font-extra text-marca dark:text-noche-marca">{grupoNombre}</Text>
+              <Ionicons name="close-circle" size={17} color={pal.marca} />
             </Pulsa>
           ) : null}
         </Hoja>
@@ -123,37 +125,37 @@ export default function Historial() {
       ) : (
         <>
           <Aparece indice={1} className="flex-row gap-[12px]">
-            <View className="flex-1 bg-white rounded-tarjeta p-[16px] gap-[2px]">
-              <Text className="text-[12.5px] text-gris font-negrita">{organizador ? 'Cobrado' : 'Aportado'}</Text>
-              <Contador valor={t.aportes} className="text-[20px] font-extra text-marca" numberOfLines={1} adjustsFontSizeToFit />
+            <View className="flex-1 bg-white dark:bg-noche-superficie rounded-tarjeta p-[16px] gap-[2px]">
+              <Text className="text-[12.5px] text-gris dark:text-noche-gris font-negrita">{organizador ? 'Cobrado' : 'Aportado'}</Text>
+              <Contador valor={t.aportes} className="text-[20px] font-extra text-marca dark:text-noche-marca" numberOfLines={1} adjustsFontSizeToFit />
             </View>
-            <View className="flex-1 bg-white rounded-tarjeta p-[16px] gap-[2px]">
-              <Text className="text-[12.5px] text-gris font-negrita">{organizador ? 'Pozos entregados' : 'Pozos recibidos'}</Text>
+            <View className="flex-1 bg-white dark:bg-noche-superficie rounded-tarjeta p-[16px] gap-[2px]">
+              <Text className="text-[12.5px] text-gris dark:text-noche-gris font-negrita">{organizador ? 'Pozos entregados' : 'Pozos recibidos'}</Text>
               <Contador valor={t.entregas} className="text-[20px] font-extra text-exito" numberOfLines={1} adjustsFontSizeToFit />
             </View>
           </Aparece>
           {secciones.map((s, si) => (
             <Aparece key={s.titulo || 'todo'} indice={si + 2} className="gap-[8px]">
-              {s.titulo ? <Text className="text-[13px] font-extra text-gris uppercase tracking-[0.6px] ml-[4px]">{s.titulo}</Text> : null}
+              {s.titulo ? <Text className="text-[13px] font-extra text-gris dark:text-noche-gris uppercase tracking-[0.6px] ml-[4px]">{s.titulo}</Text> : null}
               <Hoja relleno={espacios.m}>
                 {s.items.map((m, i) => (
                   <View key={m.id}>
                     {i > 0 ? <Separador /> : null}
                     <Pulsa onPress={() => abrir(m)} onLongPress={() => menuFila(m)} accessibilityLabel={`${m.titulo}, ${m.grupo}, ${formatearMonto(m.monto)}, ${fechaMedia(m.fecha)}`} accessibilityHint="Mantén presionado para más opciones" className="flex-row items-center gap-[12px] py-[8px] min-h-[64px]">
-                      <View className="w-[44px] h-[44px] rounded-icono bg-crema items-center justify-center" style={m.tipo === 'entrega' && { backgroundColor: '#DCFCE7' }}>
-                        <Ionicons name={m.tipo === 'entrega' ? 'gift' : 'arrow-down-circle'} size={22} color={m.tipo === 'entrega' ? colores.exito : colores.secundario} />
+                      <View className={`w-[44px] h-[44px] rounded-icono items-center justify-center ${m.tipo === 'entrega' ? 'bg-[#DCFCE7] dark:bg-[rgba(22,163,74,0.18)]' : 'bg-crema dark:bg-noche-suave'}`}>
+                        <Ionicons name={m.tipo === 'entrega' ? 'gift' : 'arrow-down-circle'} size={22} color={m.tipo === 'entrega' ? colores.exito : pal.marca} />
                       </View>
                       <View className="flex-1 gap-[2px]">
-                        <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
+                        <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                           {m.titulo}
                         </Text>
-                        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+                        <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                           {m.grupo} · {m.detalle}
                         </Text>
-                        <Text className="text-[12.5px] text-gris">{fechaMedia(m.fecha)}</Text>
+                        <Text className="text-[12.5px] text-gris dark:text-noche-gris">{fechaMedia(m.fecha)}</Text>
                       </View>
                       <View className="items-end gap-[4px]">
-                        <Text className="text-[14.5px] font-extra text-marca" style={m.tipo === 'entrega' && { color: colores.exito }}>{formatearMonto(m.monto)}</Text>
+                        <Text className="text-[14.5px] font-extra text-marca dark:text-noche-marca" style={m.tipo === 'entrega' && { color: colores.exito }}>{formatearMonto(m.monto)}</Text>
                         {m.aTiempo != null ? <Insignia texto={m.aTiempo ? 'A tiempo' : 'Con atraso'} tono={m.aTiempo ? 'exito' : 'aviso'} /> : <Insignia texto="Pozo" tono="exito" icono="gift" />}
                       </View>
                     </Pulsa>

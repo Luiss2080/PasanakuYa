@@ -69,19 +69,23 @@ export function DialogosProvider({ children }: { children: ReactNode }) {
   return (
     <Contexto.Provider value={api}>
       {children}
-      <DialogoApp
-        visible={!!dialogo}
-        titulo={dialogo?.titulo ?? ''}
-        mensaje={dialogo?.mensaje}
-        icono={dialogo?.icono ?? ICONOS[dialogo?.tipo ?? 'info']}
-        textoAceptar={dialogo?.textoAceptar ?? 'Aceptar'}
-        onAceptar={() => cerrar(true)}
-        textoCancelar={dialogo?.conCancelar ? (dialogo.textoCancelar ?? 'Cancelar') : undefined}
-        onCancelar={dialogo?.conCancelar ? () => cerrar(false) : undefined}
-        peligro={dialogo?.peligro}
-      />
+      {/* Se montan solo al abrirse: en web cada Modal crea su capa al montarse y la última queda arriba,
+          así el diálogo se ve encima de una hoja abierta (antes quedaba detrás). */}
+      {dialogo ? (
+        <DialogoApp
+          visible
+          titulo={dialogo?.titulo ?? ''}
+          mensaje={dialogo?.mensaje}
+          icono={dialogo?.icono ?? ICONOS[dialogo?.tipo ?? 'info']}
+          textoAceptar={dialogo?.textoAceptar ?? 'Aceptar'}
+          onAceptar={() => cerrar(true)}
+          textoCancelar={dialogo?.conCancelar ? (dialogo.textoCancelar ?? 'Cancelar') : undefined}
+          onCancelar={dialogo?.conCancelar ? () => cerrar(false) : undefined}
+          peligro={dialogo?.peligro}
+        />
+      ) : null}
       <Toast datos={toast} onCerrar={cerrarToast} />
-      <HojaApp visible={!!hoja} titulo={hoja?.titulo ?? ''} subtitulo={hoja?.subtitulo} opciones={hoja?.opciones ?? []} onCerrar={() => setHoja(null)} />
+      {hoja ? <HojaApp visible titulo={hoja.titulo} subtitulo={hoja.subtitulo} opciones={hoja.opciones} onCerrar={() => setHoja(null)} /> : null}
     </Contexto.Provider>
   );
 }

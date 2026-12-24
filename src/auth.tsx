@@ -14,10 +14,11 @@ import {
   type Usuario,
 } from './db/cuentas';
 import { validarTelefono } from './lib/pasanaku';
-import { NOMBRE_ROL, puede, validarClave, validarUsuario, type Accion } from './lib/roles';
+import { hayErrores, validarRegistro, type ErroresRegistro } from './lib/registro';
+import { NOMBRE_ROL, puede, validarClave, type Accion } from './lib/roles';
 
 export type CampoSesion = 'usuario' | 'clave' | 'nombre' | 'telefono' | 'actual' | 'nueva';
-export type Resultado = { ok: true } | { ok: false; error: string; campo?: CampoSesion };
+export type Resultado = { ok: true } | { ok: false; error: string; campo?: CampoSesion; errores?: ErroresRegistro };
 
 type Sesion = {
   /** Cargando la sesión recordada al abrir la app. */
@@ -25,7 +26,7 @@ type Sesion = {
   usuario: Usuario | null;
   entrar: (usuario: string, clave: string, recordar: boolean) => Promise<Resultado>;
   /** Registra un organizador nuevo (sin pasanakus) y entra. */
-  registrar: (datos: { nombre: string; usuario: string; clave: string; telefono: string }) => Promise<Resultado>;
+  registrar: (datos: { nombre: string; usuario: string; clave: string; repetir: string; telefono: string }) => Promise<Resultado>;
   salir: () => Promise<void>;
   cambiarClave: (actual: string, nueva: string) => Promise<Resultado>;
   guardarPerfil: (nombre: string, telefono: string) => Promise<Resultado>;
@@ -83,14 +84,10 @@ export function SesionProvider({ children }: { children: ReactNode }) {
   );
 
   const registrar = useCallback<Sesion['registrar']>(
-    async ({ nombre, usuario: nombreUsuario, clave, telefono }) => {
-      if (!nombre.trim()) return { ok: false, error: 'Completa este campo', campo: 'nombre' };
-      const errorUsuario = validarUsuario(nombreUsuario);
-      if (errorUsuario) return { ok: false, error: errorUsuario, campo: 'usuario' };
-      const errorTelefono = validarTelefono(telefono);
-      if (errorTelefono) return { ok: false, error: errorTelefono, campo: 'telefono' };
-      const errorClave = validarClave(clave);
-      if (errorClave) return { ok: false, error: errorClave, campo: 'clave' };
+    async ({ nombre, usuario: nombreUsuario, clave, repetir, telefono }) => {
+      // Todos los errores juntos, para que la persona los corrija de una vez.
+      const errores = validarRegistro({ nombre, usuario: nombreUsuario, telefono, clave, repetir });
+      if (hayErrores(errores)) return { ok: false, error: 'Revisa los campos marcados', errores };
       try {
         const id = await crearUsuario(db, { usuario: nombreUsuario, nombre, rol: 'organizador', clave, telefono });
         await guardarSesion(db, id);

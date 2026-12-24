@@ -4,11 +4,12 @@ import { Animated, Image, Modal, Platform, Pressable, ScrollView, View, type Ima
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colores } from '../../theme';
-import { espacios, neutros } from '../../ui/tokens';
+import { espacios } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { IconoMarca } from './IconoMarca';
 import { useReducirMovimiento } from './movimiento';
 import { Pulsa } from './Pulsa';
+import { usePaleta } from '../vista';
 
 export type OpcionHojaDatos = {
   icono: keyof typeof Ionicons.glyphMap;
@@ -27,30 +28,31 @@ export type OpcionHojaDatos = {
 
 /** Fila de lista con ícono de marca, texto, detalle y flecha (equivale a `OpcionHoja`). */
 export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, derecha, elegida }: OpcionHojaDatos) {
+  const pal = usePaleta();
   const contenido = (
     <>
       {peligro ? (
-        <View className="w-[44px] h-[44px] rounded-[13px] bg-[#FEE2E2] items-center justify-center">
+        <View className="w-[44px] h-[44px] rounded-[13px] bg-[#FEE2E2] dark:bg-[rgba(220,38,38,0.18)] items-center justify-center">
           <Ionicons name={icono} size={22} color={colores.peligro} />
         </View>
       ) : imagen ? (
-        <View className="w-[44px] h-[44px] rounded-icono bg-crema items-center justify-center overflow-hidden">
+        <View className="w-[44px] h-[44px] rounded-icono bg-crema dark:bg-noche-suave items-center justify-center overflow-hidden">
           <Image source={imagen} style={{ width: 40, height: 40 }} accessibilityIgnoresInvertColors />
         </View>
       ) : (
         <IconoMarca icono={icono} tamano={44} />
       )}
       <View className="flex-1">
-        <Text className="text-[15.5px] font-extra text-tinta" style={peligro && { color: colores.peligro }} numberOfLines={2}>
+        <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta" style={peligro && { color: colores.peligro }} numberOfLines={2}>
           {texto}
         </Text>
         {detalle ? (
-          <Text className="text-[13px] text-gris mt-[1px]" numberOfLines={2}>
+          <Text className="text-[13px] text-gris dark:text-noche-gris mt-[1px]" numberOfLines={2}>
             {detalle}
           </Text>
         ) : null}
       </View>
-      {derecha ?? (elegida ? <Ionicons name="checkmark-circle" size={22} color={colores.secundario} /> : onPress ? <Ionicons name="chevron-forward" size={20} color={neutros.gris} /> : null)}
+      {derecha ?? (elegida ? <Ionicons name="checkmark-circle" size={22} color={pal.marca} /> : onPress ? <Ionicons name="chevron-forward" size={20} color={pal.gris} /> : null)}
     </>
   );
   if (!onPress) {
@@ -69,7 +71,7 @@ export function OpcionHoja({ icono, texto, detalle, onPress, peligro, imagen, de
 
 /** Separador fino entre filas dentro de una hoja. */
 export function Separador() {
-  return <View className="h-[1px] bg-linea ml-[56px]" />;
+  return <View className="h-[1px] bg-linea dark:bg-noche-linea ml-[56px]" />;
 }
 
 type Props = {
@@ -97,12 +99,12 @@ export function HojaApp({ visible, titulo, subtitulo, opciones = [], onCerrar, c
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onCerrar}>
       <View className="flex-1 justify-end bg-[rgba(15,23,42,0.45)]">
         <Pressable className="absolute inset-0" onPress={onCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
-        <Animated.View className="max-h-[88%] w-full max-w-[640px] self-center bg-white rounded-tl-[24px] rounded-tr-[24px] px-[20px] pt-[12px]" style={{ paddingBottom: bottom + espacios.l, transform: [{ translateY: subida.interpolate({ inputRange: [0, 1], outputRange: [480, 0] }) }] }}>
-          <View className="self-center w-[44px] h-[5px] rounded-[3px] bg-linea" />
-          <Text accessibilityRole="header" className="text-[19px] font-extra text-tinta mt-[16px]">
+        <Animated.View className="max-h-[88%] w-full max-w-[640px] self-center bg-white dark:bg-noche-superficie rounded-tl-[24px] rounded-tr-[24px] px-[20px] pt-[12px]" style={{ paddingBottom: bottom + espacios.l, transform: [{ translateY: subida.interpolate({ inputRange: [0, 1], outputRange: [480, 0] }) }] }}>
+          <View className="self-center w-[44px] h-[5px] rounded-[3px] bg-linea dark:bg-noche-linea" />
+          <Text accessibilityRole="header" className="text-[19px] font-extra text-tinta dark:text-noche-tinta mt-[16px]">
             {titulo}
           </Text>
-          {subtitulo ? <Text className="text-[13.5px] text-gris mt-[2px]">{subtitulo}</Text> : null}
+          {subtitulo ? <Text className="text-[13.5px] text-gris dark:text-noche-gris mt-[2px]">{subtitulo}</Text> : null}
           <ScrollView className="grow-0" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             {opciones.map((o, i) => (
               <OpcionHoja
@@ -121,7 +123,7 @@ export function HojaApp({ visible, titulo, subtitulo, opciones = [], onCerrar, c
             {children}
           </ScrollView>
           <Pressable accessibilityRole="button" onPress={onCerrar} className="mt-[8px] items-center py-[14px]">
-            <Text className="text-[15px] font-extra text-marca">Cancelar</Text>
+            <Text className="text-[15px] font-extra text-marca dark:text-noche-marca">Cancelar</Text>
           </Pressable>
         </Animated.View>
       </View>

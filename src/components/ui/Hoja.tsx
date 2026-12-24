@@ -19,7 +19,7 @@ export function Hoja({ children, style, className, relleno = espacios.l, curva }
   const [medida, setMedida] = useState({ ancho: 0, alto: 0 });
   return (
     <View
-      className={`bg-white rounded-tarjeta shadow-hoja ${className ?? ''}`}
+      className={`bg-white dark:bg-noche-superficie rounded-tarjeta shadow-hoja ${className ?? ''}`}
       style={[{ padding: relleno }, style]}
       onLayout={curva ? (e) => setMedida({ ancho: Math.round(e.nativeEvent.layout.width), alto: Math.round(e.nativeEvent.layout.height) }) : undefined}
     >

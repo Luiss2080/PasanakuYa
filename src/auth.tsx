@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import {
   actualizarPerfil,
+  borrarCuenta as borrarCuentaDb,
   cambiarClaveUsuario,
   crearUsuario,
   guardarAvatar,
@@ -32,6 +33,8 @@ type Sesion = {
   guardarPerfil: (nombre: string, telefono: string) => Promise<Resultado>;
   /** Guarda el avatar («icono:#color») o null para volver a la inicial. */
   cambiarAvatar: (avatar: string | null) => Promise<void>;
+  /** Borra la cuenta abierta y sus datos después de confirmar la contraseña. */
+  borrarCuenta: (clave: string) => Promise<Resultado>;
   puede: (accion: Accion) => boolean;
   /** «Organizador» o «Participante». */
   nombreRol: string;
@@ -154,6 +157,24 @@ export function SesionProvider({ children }: { children: ReactNode }) {
     [db, usuario],
   );
 
+  const borrarCuenta = useCallback<Sesion['borrarCuenta']>(
+    async (clave) => {
+      if (!usuario) return { ok: false, error: 'No hay sesión' };
+      if (!clave) return { ok: false, error: 'Escribe tu contraseña para confirmar', campo: 'actual' };
+      try {
+        const r = await verificarCredenciales(db, usuario.usuario, clave);
+        if (!r.ok) return { ok: false, error: 'La contraseña no es correcta', campo: 'actual' };
+        await borrarCuentaDb(db, usuario.id);
+        setUsuario(null);
+        return { ok: true };
+      } catch (e) {
+        console.error(e);
+        return { ok: false, error: 'No se pudo borrar. Intenta de nuevo' };
+      }
+    },
+    [db, usuario],
+  );
+
   const valor = useMemo<Sesion>(
     () => ({
       cargando,
@@ -164,10 +185,11 @@ export function SesionProvider({ children }: { children: ReactNode }) {
       cambiarClave,
       guardarPerfil,
       cambiarAvatar,
+      borrarCuenta,
       puede: (accion) => puede(usuario?.rol, accion),
       nombreRol: usuario ? NOMBRE_ROL[usuario.rol] : '',
     }),
-    [cargando, usuario, entrar, registrar, salir, cambiarClave, guardarPerfil, cambiarAvatar],
+    [cargando, usuario, entrar, registrar, salir, cambiarClave, guardarPerfil, cambiarAvatar, borrarCuenta],
   );
 
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { RefreshControl, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
@@ -8,6 +8,7 @@ import { Avatar } from '../src/components/pasanaku';
 import { Text } from '../src/components/Texto';
 import { Aparece, Aviso, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, useDialogos } from '../src/components/ui';
 import { useCarga } from '../src/components/useCarga';
+import { useTramos, VerMas } from '../src/components/useTramos';
 import { listarPersonas, type Persona } from '../src/db/consultas';
 import { formatearMonto } from '../src/lib/format';
 import { colores } from '../src/theme';
@@ -26,11 +27,16 @@ export default function Personas() {
   const [orden, setOrden] = useState<Orden>('puntualidad');
   const { datos, error, recargar, refrescar, refrescando } = useCarga(() => listarPersonas(db, usuario!.id));
 
-  const visibles = (datos ?? [])
+  const visibles = useMemo(
+    () =>
+      (datos ?? [])
     .filter((p) => !busqueda.trim() || sinTildes(p.nombre).includes(sinTildes(busqueda.trim())))
     .sort((a, b) =>
       orden === 'nombre' ? a.nombre.localeCompare(b.nombre) : orden === 'deuda' ? b.deuda - a.deuda || a.nombre.localeCompare(b.nombre) : (b.puntualidad.porcentaje ?? -1) - (a.puntualidad.porcentaje ?? -1) || a.nombre.localeCompare(b.nombre),
-    );
+        ),
+    [datos, busqueda, orden],
+  );
+  const { visibles: filas, quedan, verMas } = useTramos(visibles, `${busqueda}|${orden}`);
 
   function abrir(p: Persona) {
     if (p.grupos.length === 1) {
@@ -41,7 +47,7 @@ export default function Personas() {
   }
 
   return (
-    <Pantalla encabezado={<EncabezadoApp titulo="Personas" subtitulo={datos ? `${datos.length} en tus pasanakus` : 'Cargando…'} />} barra="personas" refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}>
+    <Pantalla encabezado={<EncabezadoApp titulo="Personas" subtitulo={datos ? `${datos.length} en tus pasanakus` : 'Cargando…'} />} barra="personas" alFinal={verMas} refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}>
       <Aparece>
         <Hoja className="gap-[12px]">
           <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder="Buscar persona" />
@@ -68,7 +74,7 @@ export default function Personas() {
       ) : (
         <Aparece indice={1}>
           <Hoja relleno={espacios.m}>
-            {visibles.map((p, i) => (
+            {filas.map((p, i) => (
               <View key={p.clave}>
                 {i > 0 ? <Separador /> : null}
                 <Pulsa onPress={() => abrir(p)} accessibilityLabel={`${p.nombre}, ${p.puntualidad.calificacion}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
@@ -87,6 +93,7 @@ export default function Personas() {
               </View>
             ))}
           </Hoja>
+          <VerMas quedan={quedan} onPress={verMas} />
         </Aparece>
       )}
     </Pantalla>

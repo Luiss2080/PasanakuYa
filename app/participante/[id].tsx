@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useState } from 'react';
@@ -221,6 +222,12 @@ export default function FichaParticipante() {
               ) : (
                 <Text className="text-[12.5px] text-gris dark:text-noche-gris">Todavía no tiene enlace.</Text>
               )}
+              <View className="flex-row gap-[8px] bg-fondo-claro dark:bg-noche-fondo rounded-campo p-[12px]">
+                <Ionicons name="information-circle" size={18} color={pal.gris} />
+                <Text className="flex-1 text-[12.5px] leading-[18px] text-gris dark:text-noche-gris">
+                  PasanakuYa funciona sin servidor: el enlace solo abre la consulta en este teléfono, donde están los datos. Para abrirlo desde otro celular hace falta un servidor, que todavía no está incluido.
+                </Text>
+              </View>
               <BotonDegradado texto="Mandar enlace por WhatsApp" icono="logo-whatsapp" onPress={compartirEnlace} />
               {p.token ? (
                 <View className="flex-row gap-[8px]">

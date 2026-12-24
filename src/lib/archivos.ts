@@ -41,10 +41,28 @@ export async function compartirTexto(nombre: string, contenido: string, tipo: st
   await Sharing.shareAsync(archivo.uri, { mimeType: tipo, dialogTitle: nombre });
 }
 
+/**
+ * En el navegador expo-print solo llama a window.print() e imprime la pantalla de la app, no el HTML.
+ * Por eso el comprobante se carga en un iframe oculto y se imprime ese iframe (Guardar como PDF).
+ */
+function imprimirEnWeb(html: string, titulo: string): void {
+  const marco = document.createElement('iframe');
+  marco.title = titulo;
+  marco.setAttribute('aria-hidden', 'true');
+  Object.assign(marco.style, { position: 'fixed', right: '0', bottom: '0', width: '0', height: '0', border: '0' });
+  marco.onload = () => {
+    marco.contentWindow?.focus();
+    marco.contentWindow?.print();
+    setTimeout(() => marco.remove(), 60000);
+  };
+  marco.srcdoc = html;
+  document.body.appendChild(marco);
+}
+
 /** PDF desde HTML: en el teléfono se genera el archivo y se comparte; en el navegador se abre la impresión (Guardar como PDF). */
 export async function compartirPdf(html: string, titulo: string): Promise<void> {
   if (enWeb) {
-    await Print.printAsync({ html });
+    imprimirEnWeb(html, titulo);
     return;
   }
   const { uri } = await Print.printToFileAsync({ html });

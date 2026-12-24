@@ -18,8 +18,8 @@ function Fila({ icono, titulo, detalle, children }: { icono: Parameters<typeof I
     <View className="flex-row items-center gap-[12px]">
       <IconoMarca icono={icono} tamano={44} variante="suave" />
       <View className="flex-1">
-        <Text className="text-[15.5px] font-extra text-tinta">{titulo}</Text>
-        {detalle ? <Text className="text-[13px] text-gris leading-[18px]">{detalle}</Text> : null}
+        <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta">{titulo}</Text>
+        {detalle ? <Text className="text-[13px] text-gris dark:text-noche-gris leading-[18px]">{detalle}</Text> : null}
       </View>
       {children}
     </View>
@@ -60,7 +60,7 @@ export default function Preferencias() {
           </Fila>
           <Separador />
           <View className="gap-[8px]">
-            <Text className="text-[15.5px] font-extra text-tinta">Avisar el aporte con anticipación</Text>
+            <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta">Avisar el aporte con anticipación</Text>
             <Chips<1 | 2 | 3>
               etiqueta="Días antes"
               valor={prefs.diasAviso}
@@ -71,9 +71,9 @@ export default function Preferencias() {
                 { valor: 3, texto: '3 días' },
               ]}
             />
-            <Text className="text-[13px] text-gris leading-[18px]">También define cuándo aparece «por vencer» en tus avisos.</Text>
+            <Text className="text-[13px] text-gris dark:text-noche-gris leading-[18px]">También define cuándo aparece «por vencer» en tus avisos.</Text>
           </View>
-          {estado || Platform.OS === 'web' ? <Text className="text-[13px] font-negrita text-marca">{estado ?? 'En el navegador no se programan notificaciones: en el teléfono sí.'}</Text> : null}
+          {estado || Platform.OS === 'web' ? <Text className="text-[13px] font-negrita text-marca dark:text-noche-marca">{estado ?? 'En el navegador no se programan notificaciones: en el teléfono sí.'}</Text> : null}
         </Hoja>
       </Aparece>
 
@@ -81,10 +81,10 @@ export default function Preferencias() {
         <TituloSeccion titulo="Apariencia" subtitulo="Lectura y movimiento" />
         <Hoja relleno={espacios.l} className="gap-[16px]">
           <View className="gap-[8px]">
-            <Text className="text-[15.5px] font-extra text-tinta">Tamaño de letra</Text>
+            <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta">Tamaño de letra</Text>
             <Chips etiqueta="Tamaño de letra" valor={prefs.texto} onCambiar={(v) => void guardar({ texto: v })} opciones={OPCIONES_TEXTO} />
-            <View className="bg-crema rounded-campo p-[12px]">
-              <Text className="text-[15px] text-tinta">Así se ve: «La ronda 3 vence el viernes».</Text>
+            <View className="bg-crema dark:bg-noche-suave rounded-campo p-[12px]">
+              <Text className="text-[15px] text-tinta dark:text-noche-tinta">Así se ve: «La ronda 3 vence el viernes».</Text>
             </View>
           </View>
           <Separador />

@@ -87,12 +87,12 @@ export default function Comprobante() {
           <Aparece>
             <Hoja relleno={espacios.xl} curva className="gap-[8px]">
               <Image source={imagenes.ilustraciones.comprobante} style={estilos.ilustracion} resizeMode="contain" accessibilityIgnoresInvertColors />
-              <Text className="text-[16px] font-negrita text-gris text-center">Aporte recibido</Text>
-              <Text className="text-[40px] font-extra text-marca text-center -tracking-[1px]">{formatearMonto(datos.monto)}</Text>
+              <Text className="text-[16px] font-negrita text-gris dark:text-noche-gris text-center">Aporte recibido</Text>
+              <Text className="text-[40px] font-extra text-marca dark:text-noche-marca text-center -tracking-[1px]">{formatearMonto(datos.monto)}</Text>
               <View className="self-center">
                 <Insignia texto={aTiempo ? 'Pagado a tiempo' : 'Pagado fuera de fecha'} tono={aTiempo ? 'exito' : 'aviso'} icono={aTiempo ? 'checkmark-circle' : 'time'} />
               </View>
-              <View className="border-b-[2px] border-dashed border-linea my-[8px]" />
+              <View className="border-b-[2px] border-dashed border-linea dark:border-noche-linea my-[8px]" />
               <FilaDato etiqueta="Pasanaku" valor={datos.grupo} />
               <FilaDato etiqueta="Ronda" valor={String(datos.ronda)} />
               <FilaDato etiqueta="Participante" valor={datos.participante} />
@@ -101,7 +101,7 @@ export default function Comprobante() {
               <FilaDato etiqueta="Método" valor={textoMetodo(datos.metodo)} />
               <FilaDato etiqueta="Recibió" valor={datos.organizador} separador={!!datos.nota} />
               {datos.nota ? <FilaDato etiqueta="Nota" valor={datos.nota} separador={false} /> : null}
-              <Text className="text-[12px] text-gris text-center mt-[8px]">{MENSAJES.RP04}</Text>
+              <Text className="text-[12px] text-gris dark:text-noche-gris text-center mt-[8px]">{MENSAJES.RP04}</Text>
             </Hoja>
           </Aparece>
           <Aparece indice={1} className="gap-[12px]">

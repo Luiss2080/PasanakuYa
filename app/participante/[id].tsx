@@ -15,7 +15,8 @@ import { enlaceVigente, ESTADOS_APORTE, MENSAJES, textoRecordatorio, venceEnlace
 import { CLAVE_MIN } from '../../src/lib/roles';
 import { colores } from '../../src/theme';
 import { imagenes } from '../../src/ui/imagenes';
-import { espacios, neutros } from '../../src/ui/tokens';
+import { espacios } from '../../src/ui/tokens';
+import { usePaleta } from '../../src/components/vista';
 
 /** Ficha del participante (HU-04): puntualidad, historial, deuda, turno, acceso y enlace de consulta. */
 export default function FichaParticipante() {
@@ -23,6 +24,7 @@ export default function FichaParticipante() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const pid = Number(id);
   const { avisar, confirmar } = useDialogos();
+  const pal = usePaleta();
   const { datos, error, recargar } = useCarga(() => fichaParticipante(db, pid));
   const [acceso, setAcceso] = useState<{ usuario: string; clave: string } | null>(null);
   const [erroresAcceso, setErroresAcceso] = useState<{ usuario?: string; clave?: string }>({});
@@ -99,8 +101,8 @@ export default function FichaParticipante() {
               <View className="flex-row items-center gap-[12px]">
                 <Avatar nombre={p.nombre} tamano={60} />
                 <View className="flex-1">
-                  <Text className="text-[13px] text-gris">Puntualidad</Text>
-                  <Text className="text-[34px] font-extra text-marca">{datos.puntualidad.porcentaje == null ? '—' : `${datos.puntualidad.porcentaje} %`}</Text>
+                  <Text className="text-[13px] text-gris dark:text-noche-gris">Puntualidad</Text>
+                  <Text className="text-[34px] font-extra text-marca dark:text-noche-marca">{datos.puntualidad.porcentaje == null ? '—' : `${datos.puntualidad.porcentaje} %`}</Text>
                 </View>
                 <Insignia texto={datos.puntualidad.calificacion} tono={datos.puntualidad.tono} icono="ribbon" />
               </View>
@@ -108,9 +110,9 @@ export default function FichaParticipante() {
                 <Conteo valor={datos.puntualidad.aTiempo} texto="A tiempo" color={colores.exito} />
                 <Conteo valor={datos.puntualidad.atrasados} texto="Tarde" color={colores.aviso} />
                 <Conteo valor={datos.puntualidad.vencidos} texto="Debe" color={colores.peligro} />
-                <Conteo valor={datos.puntualidad.pendientes} texto="Por venir" color={neutros.gris} />
+                <Conteo valor={datos.puntualidad.pendientes} texto="Por venir" color={pal.gris} />
               </View>
-              <Text className="text-[12.5px] text-gris">{MENSAJES.RP04}</Text>
+              <Text className="text-[12.5px] text-gris dark:text-noche-gris">{MENSAJES.RP04}</Text>
             </Hoja>
           </Aparece>
 
@@ -205,19 +207,19 @@ export default function FichaParticipante() {
               <TituloSeccion titulo="Enlace de consulta" subtitulo={MENSAJES.RP05} />
               {p.token ? (
                 <>
-                  <View className="bg-crema rounded-pildora px-[16px] py-[12px]">
-                    <Text className="text-marca font-negrita text-[13px]" selectable numberOfLines={1}>
+                  <View className="bg-crema dark:bg-noche-suave rounded-pildora px-[16px] py-[12px]">
+                    <Text className="text-marca dark:text-noche-marca font-negrita text-[13px]" selectable numberOfLines={1}>
                       {enlaceConsulta(p.token)}
                     </Text>
                   </View>
                   {p.token_creado ? (
-                    <Text className="text-[12.5px] text-gris">
+                    <Text className="text-[12.5px] text-gris dark:text-noche-gris">
                       {enlaceVigente(p.token_creado, hoyISO()) ? `Vence el ${fechaMedia(venceEnlace(p.token_creado))}.` : 'Venció: genera uno nuevo y mándalo otra vez.'}
                     </Text>
                   ) : null}
                 </>
               ) : (
-                <Text className="text-[12.5px] text-gris">Todavía no tiene enlace.</Text>
+                <Text className="text-[12.5px] text-gris dark:text-noche-gris">Todavía no tiene enlace.</Text>
               )}
               <BotonDegradado texto="Mandar enlace por WhatsApp" icono="logo-whatsapp" onPress={compartirEnlace} />
               {p.token ? (
@@ -248,9 +250,9 @@ export default function FichaParticipante() {
 
 function Conteo({ valor, texto, color }: { valor: number; texto: string; color: string }) {
   return (
-    <View className="flex-1 items-center bg-fondo-claro rounded-boton py-[12px]" accessible accessibilityLabel={`${valor} ${texto}`}>
+    <View className="flex-1 items-center bg-fondo-claro dark:bg-noche-fondo rounded-boton py-[12px]" accessible accessibilityLabel={`${valor} ${texto}`}>
       <Text className="text-[22px] font-extra" style={{ color }}>{valor}</Text>
-      <Text className="text-[12px] text-gris">{texto}</Text>
+      <Text className="text-[12px] text-gris dark:text-noche-gris">{texto}</Text>
     </View>
   );
 }

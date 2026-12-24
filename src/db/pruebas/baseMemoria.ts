@@ -5,12 +5,13 @@ import { MIGRACIONES } from '../schema';
 
 /**
  * SQLite real en memoria (node:sqlite) con la misma interfaz asíncrona que usa expo-sqlite.
- * Solo para las pruebas (jest): nunca se importa desde la app.
+ * Solo para las pruebas (jest): nunca se importa desde la app. Con `migrar = false` queda vacía, como una
+ * instalación limpia.
  */
-export function baseEnMemoria(): SQLiteDatabase {
+export function baseEnMemoria(migrar = true): SQLiteDatabase {
   const d = new DatabaseSync(':memory:');
   d.exec('PRAGMA foreign_keys = ON');
-  for (const m of MIGRACIONES) d.exec(m);
+  if (migrar) for (const m of MIGRACIONES) d.exec(m);
   const db = {
     execAsync: async (sql: string) => d.exec(sql),
     getAllAsync: async (sql: string, ...p: unknown[]) => d.prepare(sql).all(...(p as never[])),

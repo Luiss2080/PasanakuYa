@@ -5,6 +5,13 @@ import type { Recordatorio } from '../lib/avisos';
 
 export type ResultadoRecordatorios = 'programados' | 'apagados' | 'sin_permiso' | 'no_disponible';
 
+// Con la app abierta, el teléfono también muestra el recordatorio (si no, solo llega con la app cerrada).
+if (Platform.OS !== 'web') {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
+  });
+}
+
 /** Máximo de notificaciones programadas a la vez (iOS admite 64). */
 const MAXIMO = 40;
 

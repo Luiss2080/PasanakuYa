@@ -5,6 +5,10 @@ Todos los cambios notables de este proyecto se documentan aquí. El formato sigu
 ## [Sin publicar]
 
 ### Agregado
+- Tema oscuro con NativeWind (`darkMode: 'class'`, paleta `noche-*` en tailwind.config.js) y opción Claro / Oscuro / Sistema en Preferencias, guardada en la cuenta.
+- «Borrar mi cuenta» en Ajustes: con contraseña y confirmación; el organizador borra sus pasanakus y los accesos que creó, el participante su acceso y sus reclamos.
+- Listas largas (Pasanakus, Personas, Historial, Cobrar) por tramos de 30 con «Ver más» al llegar al final.
+- Auditoría con tabla de cumplimiento de cada documento (docs/AUDITORIA.md).
 - Sorteo de turnos con ruleta animada que se detiene en quien cobra primero (sin giro si se pide reducir movimiento).
 - Foto de perfil desde la galería, guardada solo en el teléfono.
 - Formularios en dos columnas en tablet (crear cuenta, nuevo pasanaku, participantes, mis datos, contraseña y acceso).
@@ -13,7 +17,13 @@ Todos los cambios notables de este proyecto se documentan aquí. El formato sigu
 - Animaciones: contadores, esqueletos con brillo, hoja inferior con resorte, toast con «Deshacer», acordeón, filas deslizables y fundido entre pestañas.
 - Diseño responsive para tablet; enlace de consulta que vence a los 90 días; migraciones a prueba de corrida doble.
 
+### Corregido
+- El registro muestra todos los errores de validación a la vez, cada uno junto a su campo.
+- En el navegador, el PDF del comprobante imprimía la pantalla de la app: ahora imprime el comprobante.
+- Las notificaciones también se muestran con la app abierta; `userInterfaceStyle` automático para seguir el tema del teléfono.
+
 ### Cambiado
+- Archivos de más de 300 líneas divididos (consultas, pasanaku, inicio y reclamos) sin cambiar las importaciones.
 - Estilos con NativeWind (Tailwind): pantallas y componentes usan className con los tokens de la marca; style queda para imágenes, valores animados, medidas calculadas y componentes de terceros.
 - Textos en tú (sin voseo) y sin emojis en textos y mensajes.
 - Interfaz completa con la fórmula CrucePass: 19 pantallas, imágenes generadas con Codex, ícono y splash propios.

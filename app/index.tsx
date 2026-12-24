@@ -19,6 +19,7 @@ import { ESTADOS_APORTE, necesitaAceptar, redondear } from '../src/lib/pasanaku'
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
 import { espacios } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 export default function Inicio() {
   const { usuario, salir, nombreRol } = useSesion();
@@ -132,8 +133,8 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
                 resizeMode="contain"
                 accessibilityIgnoresInvertColors
               />
-              <Text className="text-[22px] font-extra text-tinta text-center">¡Te damos la bienvenida!</Text>
-              <Text className="text-[14.5px] text-gris text-center leading-[20px]">
+              <Text className="text-[22px] font-extra text-tinta dark:text-noche-tinta text-center">¡Te damos la bienvenida!</Text>
+              <Text className="text-[14.5px] text-gris dark:text-noche-gris text-center leading-[20px]">
                 Organiza tu pasanaku sin cuaderno: quién pone, a quién le toca y quién debe, ronda
                 tras ronda.
               </Text>
@@ -157,8 +158,8 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
                   accessibilityIgnoresInvertColors
                 />
                 <View className="flex-1">
-                  <Text className="text-[17px] font-extra text-tinta">Por cobrar en las rondas en curso</Text>
-                  <Text className="text-[13.5px] text-gris">
+                  <Text className="text-[17px] font-extra text-tinta dark:text-noche-tinta">Por cobrar en las rondas en curso</Text>
+                  <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                     {enCurso.length}{' '}
                     {enCurso.length === 1 ? 'pasanaku en curso' : 'pasanakus en curso'}
                   </Text>
@@ -166,7 +167,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
               </View>
               <Contador
                 valor={porCobrar}
-                className="text-[40px] font-extra text-tinta -tracking-[1px]"
+                className="text-[40px] font-extra text-tinta dark:text-noche-tinta -tracking-[1px]"
                 adjustsFontSizeToFit
                 numberOfLines={1}
               />
@@ -248,20 +249,20 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
                       >
                         <Avatar nombre={benef?.nombre ?? '?'} />
                         <View className="flex-1 gap-[4px]">
-                          <Text className="text-[15.5px] font-extra text-tinta" numberOfLines={1}>
+                          <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                             {benef?.nombre ?? 'Sin asignar'}
                           </Text>
-                          <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+                          <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                             {g.grupo.nombre} · Ronda {actual.numero} · {fechaMedia(actual.fecha)} (
                             {cuando(actual.fecha, hoy)})
                           </Text>
                           <Progreso valor={r.pozo ? r.recaudadoActual / r.pozo : 0} alto={7} />
                         </View>
                         <View className="items-end">
-                          <Text className="text-[15px] font-extra text-marca">
+                          <Text className="text-[15px] font-extra text-marca dark:text-noche-marca">
                             {formatearMonto(r.recaudadoActual)}
                           </Text>
-                          <Text className="text-[12.5px] text-gris">de {formatearMonto(r.pozo)}</Text>
+                          <Text className="text-[12.5px] text-gris dark:text-noche-gris">de {formatearMonto(r.pozo)}</Text>
                         </View>
                       </Pulsa>
                     </View>
@@ -345,6 +346,7 @@ function InicioOrganizador({ usuarioId, encabezado }: PropsInicio) {
 }
 
 function Pasos() {
+  const pal = usePaleta();
   const pasos: [keyof typeof Ionicons.glyphMap, string][] = [
     ['add-circle', 'Crea el pasanaku con el monto y la frecuencia'],
     ['people', 'Suma a los participantes y sus cupos'],
@@ -353,12 +355,12 @@ function Pasos() {
   return (
     <View className="gap-[8px]">
       {pasos.map(([icono, texto], i) => (
-        <View key={texto} className="flex-row items-center gap-[8px] bg-fondo-claro rounded-pildora py-[8px] px-[10px]">
+        <View key={texto} className="flex-row items-center gap-[8px] bg-fondo-claro dark:bg-noche-fondo rounded-pildora py-[8px] px-[10px]">
           <View className="w-[24px] h-[24px] rounded-[12px] bg-marca items-center justify-center">
             <Text className="text-white font-extra text-[12.5px]">{i + 1}</Text>
           </View>
-          <Ionicons name={icono} size={18} color={colores.secundario} />
-          <Text className="flex-1 text-[13.5px] font-negrita text-tinta">{texto}</Text>
+          <Ionicons name={icono} size={18} color={pal.marca} />
+          <Text className="flex-1 text-[13.5px] font-negrita text-tinta dark:text-noche-tinta">{texto}</Text>
         </View>
       ))}
     </View>
@@ -421,10 +423,10 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                   accessibilityIgnoresInvertColors
                 />
                 <View className="flex-1">
-                  <Text className="text-[17px] font-extra text-tinta">
+                  <Text className="text-[17px] font-extra text-tinta dark:text-noche-tinta">
                     {debo > 0 ? 'Tienes aportes vencidos' : 'Estás al día'}
                   </Text>
-                  <Text className="text-[13.5px] text-gris">
+                  <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                     {debo > 0
                       ? `En ${conDeuda} de tus ${datos.length} ${datos.length === 1 ? 'pasanaku' : 'pasanakus'}`
                       : `En ${datos.length === 1 ? 'tu pasanaku' : `tus ${datos.length} pasanakus`}`}
@@ -439,7 +441,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                   numberOfLines={1}
                 />
               ) : (
-                <Text className="text-[40px] font-extra text-tinta -tracking-[1px]" adjustsFontSizeToFit numberOfLines={1}>
+                <Text className="text-[40px] font-extra text-tinta dark:text-noche-tinta -tracking-[1px]" adjustsFontSizeToFit numberOfLines={1}>
                   ¡Todo pagado!
                 </Text>
               )}
@@ -480,12 +482,12 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
               <Pulsa
                 onPress={() => router.push(`/mi/${reglasPendientes[0].participanteId}`)}
                 accessibilityLabel="Reglas nuevas para aceptar"
-                className="flex-row items-center gap-[12px] bg-[#FFFBEB] border-[#FDE68A] border-[1.5px] rounded-tarjeta p-[16px]"
+                className="flex-row items-center gap-[12px] bg-[#FFFBEB] dark:bg-[rgba(217,119,6,0.16)] border-[#FDE68A] dark:border-[rgba(217,119,6,0.4)] border-[1.5px] rounded-tarjeta p-[16px]"
               >
                 <Ionicons name="document-text" size={22} color={colores.aviso} />
                 <View className="flex-1">
-                  <Text className="text-[15px] font-extra text-[#92400E]">Hay reglas nuevas para aceptar</Text>
-                  <Text className="text-[13px] text-[#B45309]">
+                  <Text className="text-[15px] font-extra text-[#92400E] dark:text-[#FCD34D]">Hay reglas nuevas para aceptar</Text>
+                  <Text className="text-[13px] text-[#B45309] dark:text-[#FCD34D]">
                     {reglasPendientes.map((m) => m.datos.grupo.nombre).join(', ')}
                   </Text>
                 </View>
@@ -505,15 +507,15 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                     key={m.participanteId}
                     onPress={() => router.push(`/mi/${m.participanteId}`)}
                     accessibilityLabel={m.datos.grupo.nombre}
-                    className="bg-white rounded-tarjeta p-[16px] gap-[12px] shadow-hoja"
+                    className="bg-white dark:bg-noche-superficie rounded-tarjeta p-[16px] gap-[12px] shadow-hoja"
                   >
                     <View className="flex-row items-center gap-[12px]">
                       <ImagenCategoria valor={m.datos.grupo.categoria} />
                       <View className="flex-1">
-                        <Text className="text-[17px] font-extra text-tinta" numberOfLines={1}>
+                        <Text className="text-[17px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                           {m.datos.grupo.nombre}
                         </Text>
-                        <Text className="text-[13.5px] text-gris" numberOfLines={1}>
+                        <Text className="text-[13.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                           Organiza {m.organizador} · tu cuota {formatearMonto(m.vista.yo.cuota)}
                         </Text>
                       </View>
@@ -540,7 +542,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
                       ) : null}
                     </View>
                     {actual ? (
-                      <Text className="text-[13.5px] text-gris">
+                      <Text className="text-[13.5px] text-gris dark:text-noche-gris">
                         Ronda {actual.numero} · {fechaMedia(actual.fecha)} (
                         {cuando(actual.fecha, hoy)}) ·{' '}
                         {actual.esYo ? 'te toca a ti' : `recibe ${actual.beneficiario}`}

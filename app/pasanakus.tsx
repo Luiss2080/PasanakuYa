@@ -7,6 +7,7 @@ import { useSesion } from '../src/auth';
 import { TarjetaPasanaku } from '../src/components/pasanaku';
 import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Rejilla, useDialogos } from '../src/components/ui';
 import { useCarga } from '../src/components/useCarga';
+import { useTramos, VerMas } from '../src/components/useTramos';
 import { listarGrupos, resumenDe } from '../src/db/consultas';
 import { alternarFavorito, listarFavoritos } from '../src/db/extras';
 import type { EstadoGrupo } from '../src/lib/pasanaku';
@@ -74,6 +75,7 @@ export default function Pasanakus() {
             ? b.grupo.id - a.grupo.id
             : orden[a.resumen.estado] - orden[b.resumen.estado] || b.grupo.id - a.grupo.id,
     );
+  const { visibles: filas, quedan, verMas } = useTramos(visibles, `${busqueda}|${filtro}|${ordenElegido}`);
 
   async function favorito(id: number) {
     const ahora = await alternarFavorito(db, usuario!.id, id);
@@ -99,6 +101,7 @@ export default function Pasanakus() {
 
   return (
     <Pantalla
+      alFinal={verMas}
       encabezado={
         <EncabezadoApp
           titulo="Pasanakus"
@@ -183,8 +186,8 @@ export default function Pasanakus() {
         />
       ) : (
         <Rejilla>
-          {visibles.map((g, i) => (
-            <Aparece key={g.grupo.id} indice={i + 1}>
+          {filas.map((g, i) => (
+            <Aparece key={g.grupo.id} indice={Math.min(i + 1, 8)}>
               <TarjetaPasanaku
                 nombre={g.grupo.nombre}
                 categoria={g.grupo.categoria}
@@ -200,6 +203,7 @@ export default function Pasanakus() {
           ))}
         </Rejilla>
       )}
+      <VerMas quedan={quedan} onPress={verMas} />
     </Pantalla>
   );
 }

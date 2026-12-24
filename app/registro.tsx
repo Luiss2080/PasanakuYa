@@ -21,15 +21,18 @@ export default function Registro() {
   const [enviando, setEnviando] = useState(false);
 
   async function enviar() {
-    if (clave && repetir !== clave) {
-      setErrores({ repetir: 'Las contraseñas no coinciden' });
-      return;
-    }
     setEnviando(true);
-    const r = await registrar({ nombre, usuario, clave, telefono });
+    const r = await registrar({ nombre, usuario, clave, repetir, telefono });
     setEnviando(false);
-    if (!r.ok) setErrores(r.campo ? { [r.campo]: r.error } : { general: r.error });
+    if (r.ok) return;
+    setErrores(r.errores ?? (r.campo ? { [r.campo]: r.error } : { general: r.error }));
   }
+
+  /** Al corregir un campo se borra solo su error; los demás siguen a la vista. */
+  const cambiar = (campo: keyof typeof errores, set: (v: string) => void) => (v: string) => {
+    set(v);
+    if (errores[campo]) setErrores(({ [campo]: _, ...resto }) => resto);
+  };
 
   return (
     <Pantalla
@@ -39,13 +42,13 @@ export default function Registro() {
         <Hoja relleno={espacios.xl} className="gap-[16px]" curva>
           <TituloSeccion titulo="Tus datos" subtitulo="Quedan guardados solo en este teléfono" />
           <FilaCampos>
-            <Campo etiqueta="Nombre y apellido" icono="person" placeholder="Por ejemplo, Carmen Quispe" value={nombre} onChangeText={setNombre} error={errores.nombre} autoCapitalize="words" />
-            <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={telefono} onChangeText={setTelefono} error={errores.telefono} keyboardType="phone-pad" ayuda="Se usa en los comprobantes que compartes" />
+            <Campo etiqueta="Nombre y apellido" icono="person" placeholder="Por ejemplo, Carmen Quispe" value={nombre} onChangeText={cambiar('nombre', setNombre)} error={errores.nombre} autoCapitalize="words" />
+            <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={telefono} onChangeText={cambiar('telefono', setTelefono)} error={errores.telefono} keyboardType="phone-pad" ayuda="Se usa en los comprobantes que compartes" />
           </FilaCampos>
-          <Campo etiqueta="Usuario" icono="at" placeholder="carmen.q" value={usuario} onChangeText={setUsuario} error={errores.usuario} autoCapitalize="none" ayuda="Sin espacios ni tildes" />
+          <Campo etiqueta="Usuario" icono="at" placeholder="carmen.q" value={usuario} onChangeText={cambiar('usuario', setUsuario)} error={errores.usuario} autoCapitalize="none" ayuda="Sin espacios ni tildes" />
           <FilaCampos>
-            <Campo etiqueta="Contraseña" icono="lock-closed" placeholder={`Al menos ${CLAVE_MIN} caracteres`} secreto value={clave} onChangeText={setClave} error={errores.clave} />
-            <Campo etiqueta="Repetir contraseña" icono="lock-closed" placeholder="Escríbela otra vez" secreto value={repetir} onChangeText={setRepetir} error={errores.repetir} onSubmitEditing={enviar} />
+            <Campo etiqueta="Contraseña" icono="lock-closed" placeholder={`Al menos ${CLAVE_MIN} caracteres`} secreto value={clave} onChangeText={cambiar('clave', setClave)} error={errores.clave} />
+            <Campo etiqueta="Repetir contraseña" icono="lock-closed" placeholder="Escríbela otra vez" secreto value={repetir} onChangeText={cambiar('repetir', setRepetir)} error={errores.repetir} onSubmitEditing={enviar} />
           </FilaCampos>
           {errores.general ? <Text className="text-[#B91C1C] dark:text-[#FCA5A5] text-center">{errores.general}</Text> : null}
           <BotonDegradado texto="Crear cuenta" icono="person-add-outline" onPress={enviar} cargando={enviando} />

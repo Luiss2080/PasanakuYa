@@ -28,13 +28,13 @@ export default function Ayuda() {
       <Aparece>
         <Hoja relleno={espacios.l} curva className="gap-[12px]">
           <View className="flex-row flex-wrap gap-[8px]">
-            <View className="flex-row items-center gap-[6px] border-[1.5px] border-claro bg-crema rounded-pildora px-[12px] py-[7px]">
+            <View className="flex-row items-center gap-[6px] border-[1.5px] border-claro dark:border-noche-borde bg-crema dark:bg-noche-suave rounded-pildora px-[12px] py-[7px]">
               <Ionicons name="help-buoy" size={16} color="#6d28d9" />
-              <Text className="text-[13.5px] font-extra text-tinta">{todas.length} preguntas</Text>
+              <Text className="text-[13.5px] font-extra text-tinta dark:text-noche-tinta">{todas.length} preguntas</Text>
             </View>
-            <View className="flex-row items-center gap-[6px] border-[1.5px] border-claro bg-crema rounded-pildora px-[12px] py-[7px]">
+            <View className="flex-row items-center gap-[6px] border-[1.5px] border-claro dark:border-noche-borde bg-crema dark:bg-noche-suave rounded-pildora px-[12px] py-[7px]">
               <Ionicons name="chatbubbles" size={16} color="#6d28d9" />
-              <Text className="text-[13.5px] font-extra text-tinta">{rol === 'organizador' ? 'Reclamos de tu grupo' : 'Reclamos al organizador'}</Text>
+              <Text className="text-[13.5px] font-extra text-tinta dark:text-noche-tinta">{rol === 'organizador' ? 'Reclamos de tu grupo' : 'Reclamos al organizador'}</Text>
             </View>
           </View>
           <Buscador valor={busqueda} onCambiar={setBusqueda} placeholder="Buscar en la ayuda" />
@@ -46,7 +46,7 @@ export default function Ayuda() {
         {preguntas.length ? (
           preguntas.map((p, i) => (
             <Acordeon key={p.id} titulo={p.pregunta} icono={p.icono as keyof typeof Ionicons.glyphMap} variante={i % 2 ? 'oscuro' : 'marca'} abierto={abierta === p.id} onAlternar={() => setAbierta(abierta === p.id ? null : p.id)}>
-              <Text className="text-[14.5px] text-gris leading-[21px]">{p.respuesta}</Text>
+              <Text className="text-[14.5px] text-gris dark:text-noche-gris leading-[21px]">{p.respuesta}</Text>
             </Acordeon>
           ))
         ) : (

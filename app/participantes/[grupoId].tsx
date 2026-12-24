@@ -130,10 +130,10 @@ export default function Participantes() {
                     <Pulsa onPress={() => menu(p)} accessibilityLabel={`${p.nombre}, ${p.cupos} ${p.cupos === 1 ? 'cupo' : 'cupos'}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[60px]">
                       <Avatar nombre={p.nombre} />
                       <View className="flex-1">
-                        <Text className="text-[15.5px] font-extra text-tinta" numberOfLines={1}>
+                        <Text className="text-[15.5px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                           {p.nombre}
                         </Text>
-                        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+                        <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                           {[p.turno ? `Turno ${p.turno}` : 'Sin turno', p.telefono ?? 'Sin celular', `cuota ${formatearMonto(cuotaDe(datos.grupo.monto_aporte, p.cupos))}`].join(' · ')}
                         </Text>
                       </View>
@@ -158,14 +158,14 @@ export default function Participantes() {
               <Campo etiqueta="Celular (opcional)" icono="call" placeholder="71234567" value={form.telefono} onChangeText={(t) => setForm({ ...form, telefono: t })} error={errores.telefono} keyboardType="phone-pad" ayuda="Para recordatorios y comprobantes por WhatsApp" />
             </FilaCampos>
             <View className="gap-[8px]">
-              <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Cupos</Text>
+              <Text className="text-[13px] font-negrita text-tinta dark:text-noche-tinta ml-[4px]">Cupos</Text>
               <Chips<number>
                 etiqueta="Cupos"
                 valor={form.cupos}
                 onCambiar={(c) => (datos?.empezado ? undefined : setForm({ ...form, cupos: c }))}
                 opciones={[1, 2, 3].map((n) => ({ valor: n, texto: `${n} ${n === 1 ? 'cupo' : 'cupos'}` }))}
               />
-              {errores.cupos ? <Text className="text-[12.5px] text-peligro font-negrita ml-[4px]">{errores.cupos}</Text> : <Text className="text-[12.5px] text-gris ml-[4px]">{datos?.empezado ? 'Ya hay aportes: los cupos no se cambian.' : `Aporta ${formatearMonto(cuotaDe(datos?.grupo.monto_aporte ?? 0, form.cupos))} por ronda y cobra ${form.cupos === 1 ? 'una vez' : `${form.cupos} veces`}.`}</Text>}
+              {errores.cupos ? <Text className="text-[12.5px] text-peligro font-negrita ml-[4px]">{errores.cupos}</Text> : <Text className="text-[12.5px] text-gris dark:text-noche-gris ml-[4px]">{datos?.empezado ? 'Ya hay aportes: los cupos no se cambian.' : `Aporta ${formatearMonto(cuotaDe(datos?.grupo.monto_aporte ?? 0, form.cupos))} por ronda y cobra ${form.cupos === 1 ? 'una vez' : `${form.cupos} veces`}.`}</Text>}
             </View>
             <Campo etiqueta="Nota (opcional)" icono="create" placeholder="Por ejemplo, paga por QR" value={form.nota} onChangeText={(t) => setForm({ ...form, nota: t })} maxLength={120} />
             <BotonDegradado texto={form.id ? 'Guardar cambios' : 'Sumar al grupo'} icono="checkmark-circle-outline" onPress={guardar} cargando={guardando} />

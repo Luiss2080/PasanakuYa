@@ -16,13 +16,14 @@ import { cuando, fechaMedia } from '../src/lib/fechas';
 import { hoyISO } from '../src/lib/format';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { neutros } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 type Filtro = 'todos' | EstadoReclamo;
 const PASOS: EstadoReclamo[] = ['abierto', 'en_revision', 'resuelto'];
 
 /** Línea de seguimiento: Enviado → En revisión → Resuelto. */
 function Seguimiento({ estado }: { estado: EstadoReclamo }) {
+  const pal = usePaleta();
   const paso = ESTADOS_RECLAMO[estado].paso;
   return (
     <View
@@ -36,23 +37,23 @@ function Seguimiento({ estado }: { estado: EstadoReclamo }) {
           <View key={e} className="flex-1 items-center gap-[4px]">
             {/* Cada paso dibuja su mitad de línea a cada lado, detrás de su propio círculo. */}
             {i > 0 ? (
-              <View className={`absolute top-[11.5px] w-[50%] h-[3px] left-0 ${hecho ? 'bg-marca' : 'bg-linea'}`} />
+              <View className={`absolute top-[11.5px] w-[50%] h-[3px] left-0 ${hecho ? 'bg-marca' : 'bg-linea dark:bg-noche-linea'}`} />
             ) : null}
             {i < PASOS.length - 1 ? (
               <View
-                className={`absolute top-[11.5px] w-[50%] h-[3px] left-[50%] ${ESTADOS_RECLAMO[PASOS[i + 1]].paso <= paso ? 'bg-marca' : 'bg-linea'}`}
+                className={`absolute top-[11.5px] w-[50%] h-[3px] left-[50%] ${ESTADOS_RECLAMO[PASOS[i + 1]].paso <= paso ? 'bg-marca' : 'bg-linea dark:bg-noche-linea'}`}
               />
             ) : null}
-            <View className={`w-[26px] h-[26px] rounded-[13px] border-[2px] items-center justify-center ${hecho ? 'bg-marca border-marca' : 'bg-fondo-claro border-linea'}`}>
+            <View className={`w-[26px] h-[26px] rounded-[13px] border-[2px] items-center justify-center ${hecho ? 'bg-marca border-marca' : 'bg-fondo-claro dark:bg-noche-fondo border-linea dark:border-noche-linea'}`}>
               <Ionicons
                 name={
                   hecho ? 'checkmark' : (ESTADOS_RECLAMO[e].icono as keyof typeof Ionicons.glyphMap)
                 }
                 size={14}
-                color={hecho ? colores.blanco : neutros.gris}
+                color={hecho ? colores.blanco : pal.gris}
               />
             </View>
-            <Text className="text-[12px] font-negrita text-gris" style={hecho && { color: colores.secundario }}>
+            <Text className="text-[12px] font-negrita text-gris dark:text-noche-gris" style={hecho && { color: pal.marca }}>
               {ESTADOS_RECLAMO[e].texto}
             </Text>
           </View>
@@ -67,6 +68,7 @@ export default function Reclamos() {
   const db = useSQLiteContext();
   const { usuario } = useSesion();
   const { toast, confirmar, opciones } = useDialogos();
+  const pal = usePaleta();
   const organizador = usuario?.rol === 'organizador';
   const uid = usuario?.id ?? 0;
   const { datos, error, recargar, refrescar, refrescando } = useCarga(async () => ({
@@ -267,12 +269,12 @@ export default function Reclamos() {
                 <Pulsa
                   onPress={() => menu(r)}
                   accessibilityLabel={`${textoTema(r.tema)}, ${r.grupo}, ${e.texto}`}
-                  className="bg-white rounded-tarjeta p-[16px] gap-[12px] shadow-hoja"
+                  className="bg-white dark:bg-noche-superficie rounded-tarjeta p-[16px] gap-[12px] shadow-hoja"
                 >
                   <View className="flex-row items-start gap-[12px]">
                     <View className="flex-1 gap-[2px]">
-                      <Text className="text-[16px] font-extra text-tinta">{textoTema(r.tema)}</Text>
-                      <Text className="text-[13px] text-gris">
+                      <Text className="text-[16px] font-extra text-tinta dark:text-noche-tinta">{textoTema(r.tema)}</Text>
+                      <Text className="text-[13px] text-gris dark:text-noche-gris">
                         {organizador ? `${r.autor} · ` : ''}
                         {r.grupo} · {cuando(r.creado_en.slice(0, 10), hoy)}
                       </Text>
@@ -283,19 +285,19 @@ export default function Reclamos() {
                       icono={e.icono as keyof typeof Ionicons.glyphMap}
                     />
                   </View>
-                  <Text className="text-[14.5px] text-tinta leading-[20px]">{r.detalle}</Text>
+                  <Text className="text-[14.5px] text-tinta dark:text-noche-tinta leading-[20px]">{r.detalle}</Text>
                   <Seguimiento estado={r.estado} />
                   {r.respuesta ? (
-                    <View className="flex-row gap-[8px] bg-crema rounded-campo p-[12px]">
-                      <Ionicons name="chatbubble-ellipses" size={16} color={colores.secundario} />
-                      <Text className="flex-1 text-[14px] text-tinta leading-[19px]">
+                    <View className="flex-row gap-[8px] bg-crema dark:bg-noche-suave rounded-campo p-[12px]">
+                      <Ionicons name="chatbubble-ellipses" size={16} color={pal.marca} />
+                      <Text className="flex-1 text-[14px] text-tinta dark:text-noche-tinta leading-[19px]">
                         <Text className="font-extra">Respuesta: </Text>
                         {r.respuesta}
                       </Text>
                     </View>
                   ) : null}
                   {organizador && r.estado !== 'resuelto' ? (
-                    <Text className="text-[13.5px] font-extra text-marca">Toca para atenderlo →</Text>
+                    <Text className="text-[13.5px] font-extra text-marca dark:text-noche-marca">Toca para atenderlo →</Text>
                   ) : null}
                 </Pulsa>
               </Aparece>
@@ -313,7 +315,7 @@ export default function Reclamos() {
         {form ? (
           <View className="gap-[16px] pt-[12px]">
             <View className="gap-[8px]">
-              <Text className="text-[14px] font-extra text-tinta">Pasanaku</Text>
+              <Text className="text-[14px] font-extra text-tinta dark:text-noche-tinta">Pasanaku</Text>
               <Chips
                 etiqueta="Pasanaku"
                 valor={form.participanteId}
@@ -323,7 +325,7 @@ export default function Reclamos() {
               {errores.pasanaku ? <Text className="text-[13px] text-peligro">{errores.pasanaku}</Text> : null}
             </View>
             <View className="gap-[8px]">
-              <Text className="text-[14px] font-extra text-tinta">Tema</Text>
+              <Text className="text-[14px] font-extra text-tinta dark:text-noche-tinta">Tema</Text>
               <Chips
                 etiqueta="Tema"
                 valor={form.tema || null}
@@ -369,7 +371,7 @@ export default function Reclamos() {
       >
         {atender ? (
           <View className="gap-[16px] pt-[12px]">
-            <Text className="text-[14.5px] text-tinta leading-[20px]">«{atender.reclamo.detalle}»</Text>
+            <Text className="text-[14.5px] text-tinta dark:text-noche-tinta leading-[20px]">«{atender.reclamo.detalle}»</Text>
             <Seguimiento estado={atender.reclamo.estado} />
             {atender.reclamo.estado !== 'resuelto' ? (
               <>

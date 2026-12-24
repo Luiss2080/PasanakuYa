@@ -70,7 +70,7 @@ export function BarraInferior({ activa }: { activa: string }) {
           onPress={() => activa !== centro.clave && router.navigate(centro.ruta)}
           className="flex-[1.15] items-center justify-end pb-[9px] gap-[3px]" style={{ height: ALTO_TOTAL_BARRA }}
         >
-          <View className="shadow-[0_4px_10px_rgba(109,40,217,0.45)] w-[62px] h-[62px] rounded-[31px] items-center justify-center border-[4px] border-fondo-claro bg-primario">
+          <View className="shadow-[0_4px_10px_rgba(109,40,217,0.45)] w-[62px] h-[62px] rounded-[31px] items-center justify-center border-[4px] border-fondo-claro dark:border-noche-fondo bg-primario">
             <FondoDegradado colores={degradados.icono} radio={31} />
             <Ionicons name={centro.icono} size={28} color={colores.blanco} />
           </View>

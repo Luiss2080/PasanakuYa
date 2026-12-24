@@ -47,10 +47,10 @@ export default function Registro() {
             <Campo etiqueta="Contraseña" icono="lock-closed" placeholder={`Al menos ${CLAVE_MIN} caracteres`} secreto value={clave} onChangeText={setClave} error={errores.clave} />
             <Campo etiqueta="Repetir contraseña" icono="lock-closed" placeholder="Escríbela otra vez" secreto value={repetir} onChangeText={setRepetir} error={errores.repetir} onSubmitEditing={enviar} />
           </FilaCampos>
-          {errores.general ? <Text className="text-[#B91C1C] text-center">{errores.general}</Text> : null}
+          {errores.general ? <Text className="text-[#B91C1C] dark:text-[#FCA5A5] text-center">{errores.general}</Text> : null}
           <BotonDegradado texto="Crear cuenta" icono="person-add-outline" onPress={enviar} cargando={enviando} />
-          <View className="bg-fondo-claro rounded-campo p-[12px]">
-            <Text className="text-gris text-[13px] leading-[18px]">Los participantes no se registran: tú les das acceso desde su ficha para que vean su turno y sus aportes.</Text>
+          <View className="bg-fondo-claro dark:bg-noche-fondo rounded-campo p-[12px]">
+            <Text className="text-gris dark:text-noche-gris text-[13px] leading-[18px]">Los participantes no se registran: tú les das acceso desde su ficha para que vean su turno y sus aportes.</Text>
           </View>
         </Hoja>
       </Aparece>

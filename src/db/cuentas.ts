@@ -66,3 +66,30 @@ export async function guardarSesion(db: SQLiteDatabase, id: number | null): Prom
   if (id == null) await db.runAsync("DELETE FROM sesion WHERE clave = 'usuario_id'");
   else await db.runAsync("INSERT INTO sesion (clave, valor) VALUES ('usuario_id', ?) ON CONFLICT(clave) DO UPDATE SET valor = excluded.valor", String(id));
 }
+
+/**
+ * Borra la cuenta y sus datos personales («datos mínimos y borrables»). El organizador se lleva sus
+ * pasanakus (con participantes, rondas, aportes, reglas y reclamos) y los accesos de participante que
+ * solo estaban en ellos. El participante borra su acceso, sus reclamos y sus avisos; su lugar en el
+ * pasanaku (nombre y aportes) es del organizador y queda.
+ */
+export async function borrarCuenta(db: SQLiteDatabase, id: number): Promise<void> {
+  const usuario = await obtenerUsuario(db, id);
+  if (!usuario) return;
+  await db.withTransactionAsync(async () => {
+    if (usuario.rol === 'organizador') {
+      const accesos = await db.getAllAsync<{ id: number }>(
+        `SELECT DISTINCT u.id FROM usuarios u
+         JOIN participantes p ON p.usuario_id = u.id JOIN grupos g ON g.id = p.grupo_id
+         WHERE g.organizador_id = ? AND u.rol = 'participante'
+           AND NOT EXISTS (SELECT 1 FROM participantes p2 JOIN grupos g2 ON g2.id = p2.grupo_id WHERE p2.usuario_id = u.id AND g2.organizador_id <> ?)`,
+        id,
+        id,
+      );
+      await db.runAsync('DELETE FROM grupos WHERE organizador_id = ?', id);
+      for (const a of accesos) await db.runAsync('DELETE FROM usuarios WHERE id = ?', a.id);
+    }
+    await db.runAsync('DELETE FROM usuarios WHERE id = ?', id);
+    await db.runAsync("DELETE FROM sesion WHERE clave = 'usuario_id' AND valor = ?", String(id));
+  });
+}

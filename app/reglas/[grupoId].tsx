@@ -109,21 +109,21 @@ export default function Reglas() {
                 <Image source={imagenes.ilustraciones.reglas} style={estilos.ilustracion} resizeMode="contain" accessibilityIgnoresInvertColors />
                 <View className="flex-1 gap-[4px]">
                   <Insignia texto={`Versión ${datos.regla.version}`} icono="document-text" />
-                  <Text className="text-[12.5px] text-gris">Desde el {fechaMedia(datos.regla.creado_en.slice(0, 10))}</Text>
-                  <Text className="text-[12.5px] text-gris">
+                  <Text className="text-[12.5px] text-gris dark:text-noche-gris">Desde el {fechaMedia(datos.regla.creado_en.slice(0, 10))}</Text>
+                  <Text className="text-[12.5px] text-gris dark:text-noche-gris">
                     {datos.participantes.length - pendientes.length} de {datos.participantes.length} aceptaron
                   </Text>
                 </View>
               </View>
-              <View className="bg-fondo-claro rounded-boton p-[16px] gap-[8px]">
+              <View className="bg-fondo-claro dark:bg-noche-fondo rounded-boton p-[16px] gap-[8px]">
                 {datos.regla.texto.split('\n').filter(Boolean).map((linea, i) => (
                   <View key={i} className="flex-row gap-[8px] items-start">
                     <View className="w-[8px] h-[8px] rounded-[4px] bg-primario mt-[7px]" />
-                    <Text className="flex-1 text-[14.5px] text-tinta leading-[21px]">{linea.replace(/^[-•]\s*/, '')}</Text>
+                    <Text className="flex-1 text-[14.5px] text-tinta dark:text-noche-tinta leading-[21px]">{linea.replace(/^[-•]\s*/, '')}</Text>
                   </View>
                 ))}
               </View>
-              <Text className="text-[12.5px] text-gris">{MENSAJES.RP01}</Text>
+              <Text className="text-[12.5px] text-gris dark:text-noche-gris">{MENSAJES.RP01}</Text>
             </Hoja>
           </Aparece>
           <Aparece indice={1} className="gap-[12px]">
@@ -140,8 +140,8 @@ export default function Reglas() {
                       <Pulsa disabled={!falta} onPress={() => pedir(a.participanteId, a.nombre)} accessibilityLabel={`${a.nombre}, ${falta ? 'falta aceptar' : 'aceptó'}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
                         <Avatar nombre={a.nombre} tamano={40} />
                         <View className="flex-1">
-                          <Text className="text-[15px] font-extra text-tinta">{a.nombre}</Text>
-                          <Text className="text-[12.5px] text-gris">
+                          <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta">{a.nombre}</Text>
+                          <Text className="text-[12.5px] text-gris dark:text-noche-gris">
                             {a.version == null ? 'Todavía no aceptó' : falta ? `Aceptó la versión ${a.version}: falta la nueva` : `Aceptó el ${fechaMedia(a.fecha!.slice(0, 10))}`}
                           </Text>
                         </View>

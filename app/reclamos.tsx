@@ -322,7 +322,7 @@ export default function Reclamos() {
                 onCambiar={(v) => setForm({ ...form, participanteId: v })}
                 opciones={(datos?.pasanakus ?? []).map((p) => ({ valor: p.id, texto: p.nombre }))}
               />
-              {errores.pasanaku ? <Text className="text-[13px] text-peligro">{errores.pasanaku}</Text> : null}
+              {errores.pasanaku ? <Text className="text-[13px] text-peligro dark:text-[#F87171]">{errores.pasanaku}</Text> : null}
             </View>
             <View className="gap-[8px]">
               <Text className="text-[14px] font-extra text-tinta dark:text-noche-tinta">Tema</Text>
@@ -336,7 +336,7 @@ export default function Reclamos() {
                   icono: t.icono as keyof typeof Ionicons.glyphMap,
                 }))}
               />
-              {errores.tema ? <Text className="text-[13px] text-peligro">{errores.tema}</Text> : null}
+              {errores.tema ? <Text className="text-[13px] text-peligro dark:text-[#F87171]">{errores.tema}</Text> : null}
             </View>
             <Campo
               etiqueta="¿Qué pasó?"

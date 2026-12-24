@@ -7,16 +7,17 @@ import { View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { AvatarUsuario } from '../src/components/AvatarUsuario';
+import { BorrarCuenta } from '../src/components/BorrarCuenta';
 import { Text } from '../src/components/Texto';
 import { Aparece, BotonDegradado, Campo, EncabezadoApp, FilaCampos, Hoja, HojaApp, Insignia, OpcionHoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
 import { useAvisos } from '../src/components/useAvisos';
+import { usePaleta } from '../src/components/vista';
 import { COLORES_AVATAR, fotoDesdeSelector, guardarAvatarTexto, ICONOS_AVATAR, leerAvatar, type Avatar } from '../src/lib/avatar';
-import { OPCIONES_TEXTO } from '../src/lib/preferencias';
+import { OPCIONES_TEMA, OPCIONES_TEXTO } from '../src/lib/preferencias';
 import { usePreferencias } from '../src/preferencias';
 import { colores } from '../src/theme';
 import { CLAVE_MIN } from '../src/lib/roles';
 import { espacios } from '../src/ui/tokens';
-import { usePaleta } from '../src/components/vista';
 
 /** Ajustes: perfil, contraseña, respaldo (organizador), acerca de y cerrar sesión. */
 export default function Ajustes() {
@@ -32,6 +33,7 @@ export default function Ajustes() {
   const [guardandoPerfil, setGuardandoPerfil] = useState(false);
 
   const [hojaClave, setHojaClave] = useState(false);
+  const [hojaBorrar, setHojaBorrar] = useState(false);
   const [actual, setActual] = useState('');
   const [nueva, setNueva] = useState('');
   const [repetir, setRepetir] = useState('');
@@ -160,13 +162,15 @@ export default function Ajustes() {
           <OpcionHoja
             icono="options"
             texto="Preferencias"
-            detalle={`Recordatorios ${prefs.notificaciones ? `${prefs.diasAviso} ${prefs.diasAviso === 1 ? 'día' : 'días'} antes` : 'apagados'} · letra ${OPCIONES_TEXTO.find((o) => o.valor === prefs.texto)?.texto.toLowerCase()}`}
+            detalle={`Recordatorios ${prefs.notificaciones ? `${prefs.diasAviso} ${prefs.diasAviso === 1 ? 'día' : 'días'} antes` : 'apagados'} · letra ${OPCIONES_TEXTO.find((o) => o.valor === prefs.texto)?.texto.toLowerCase()} · tema ${OPCIONES_TEMA.find((o) => o.valor === prefs.tema)?.texto.toLowerCase()}`}
             onPress={() => router.push('/preferencias')}
           />
           <Separador />
           <OpcionHoja icono="key" texto="Cambiar contraseña" detalle={`Mínimo ${CLAVE_MIN} caracteres`} onPress={() => { setErroresClave({}); setHojaClave(true); }} />
           <Separador />
           <OpcionHoja icono="log-out" texto="Cerrar sesión" peligro onPress={cerrarSesion} />
+          <Separador />
+          <OpcionHoja icono="trash" texto="Borrar mi cuenta" detalle="Y tus datos de este teléfono" peligro onPress={() => setHojaBorrar(true)} />
         </Hoja>
       </Aparece>
 
@@ -181,6 +185,8 @@ export default function Ajustes() {
         </Hoja>
         <Text className="text-center text-[12.5px] text-gris dark:text-noche-gris leading-[18px] px-[16px]">PasanakuYa {Constants.expoConfig?.version ?? ''} · Funciona sin internet. Los datos se guardan solo en este teléfono.</Text>
       </Aparece>
+
+      <BorrarCuenta visible={hojaBorrar} onCerrar={() => setHojaBorrar(false)} />
 
       <HojaApp visible={!!hojaAvatar} titulo="Tu avatar" subtitulo="Elige una foto, o un ícono y un color" onCerrar={() => setHojaAvatar(null)}>
         {hojaAvatar ? (

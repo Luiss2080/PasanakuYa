@@ -1,10 +1,12 @@
 import { useSQLiteContext } from 'expo-sqlite';
+import { colorScheme } from 'nativewind';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useColorScheme } from 'react-native';
 
 import { useSesion } from './auth';
 import { VistaContexto } from './components/vista';
 import { guardarPrefs, leerPrefs } from './db/extras';
-import { ESCALAS, PREFERENCIAS_INICIALES, type Preferencias } from './lib/preferencias';
+import { ESCALAS, PREFERENCIAS_INICIALES, temaEfectivo, type Preferencias } from './lib/preferencias';
 
 type Api = { prefs: Preferencias; cambiar: (cambios: Partial<Preferencias>) => Promise<void> };
 
@@ -12,7 +14,7 @@ const Contexto = createContext<Api>({ prefs: PREFERENCIAS_INICIALES, cambiar: as
 
 export const usePreferencias = () => useContext(Contexto);
 
-/** Carga las preferencias de la cuenta abierta, las guarda al cambiar y aplica letra y movimiento. */
+/** Carga las preferencias de la cuenta abierta, las guarda al cambiar y aplica letra, movimiento y tema. */
 export function PreferenciasProvider({ children }: { children: ReactNode }) {
   const db = useSQLiteContext();
   const { usuario } = useSesion();
@@ -42,8 +44,20 @@ export function PreferenciasProvider({ children }: { children: ReactNode }) {
     [db, id],
   );
 
+  // «Sistema» se resuelve aquí (y no con colorScheme.set('system')): en web, con darkMode 'class',
+  // NativeWind solo pinta oscuro si la clase dark está puesta.
+  const sistema = useColorScheme();
+  const oscuro = temaEfectivo(prefs.tema, sistema) === 'oscuro';
+  useEffect(() => {
+    try {
+      colorScheme.set(oscuro ? 'dark' : 'light');
+    } catch (e) {
+      console.error(e);
+    }
+  }, [oscuro]);
+
   const api = useMemo(() => ({ prefs, cambiar }), [prefs, cambiar]);
-  const vista = useMemo(() => ({ escala: ESCALAS[prefs.texto], reducirMovimiento: prefs.movimiento === 'reducido' }), [prefs.texto, prefs.movimiento]);
+  const vista = useMemo(() => ({ escala: ESCALAS[prefs.texto], reducirMovimiento: prefs.movimiento === 'reducido', oscuro }), [prefs.texto, prefs.movimiento, oscuro]);
 
   return (
     <Contexto.Provider value={api}>

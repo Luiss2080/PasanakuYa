@@ -16,7 +16,8 @@ import { hoyISO } from '../src/lib/format';
 import { agruparPorFecha } from '../src/lib/historial';
 import { colores } from '../src/theme';
 import { imagenes } from '../src/ui/imagenes';
-import { espacios, fuentes, neutros } from '../src/ui/tokens';
+import { espacios, fuentes } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 type Filtro = 'todos' | 'sin_leer' | TipoAviso;
 
@@ -27,11 +28,20 @@ const TONOS = {
   marca: [colores.crema, colores.secundario],
 } as const;
 
+/** En el tema oscuro el círculo del ícono es translúcido y el ícono más claro. */
+const TONOS_OSCURO: Record<keyof typeof TONOS, readonly [string, string]> = {
+  peligro: ['rgba(220,38,38,0.18)', '#FCA5A5'],
+  aviso: ['rgba(217,119,6,0.18)', '#FCD34D'],
+  exito: ['rgba(22,163,74,0.18)', '#86EFAC'],
+  marca: ['rgba(139,92,246,0.18)', '#C4B5FD'],
+};
+
 /** Avisos de la cuenta: leídos y sin leer, marcar todos, deslizar para archivar con «Deshacer». */
 export default function Notificaciones() {
   const db = useSQLiteContext();
   const { usuario } = useSesion();
   const { toast, opciones } = useDialogos();
+  const pal = usePaleta();
   const { datos, error, recargar, refrescar, refrescando, sinLeer } = useAvisos();
   const [filtro, setFiltro] = useState<Filtro>('todos');
   const hoy = hoyISO();
@@ -171,11 +181,11 @@ export default function Notificaciones() {
       ) : (
         grupos.map((g, gi) => (
           <View key={g.titulo} className="gap-[8px]">
-            <Text className="text-[13px] font-extra text-gris uppercase tracking-[0.6px] mt-[4px] ml-[4px]">{g.titulo}</Text>
+            <Text className="text-[13px] font-extra text-gris dark:text-noche-gris uppercase tracking-[0.6px] mt-[4px] ml-[4px]">{g.titulo}</Text>
             <Rejilla gap={espacios.s}>
               {g.items.map((a, i) => {
                 const t = TIPOS_AVISO[a.tipo as TipoAviso] ?? TIPOS_AVISO.reglas;
-                const [fondo, color] = TONOS[t.tono];
+                const [fondo, color] = (pal.oscuro ? TONOS_OSCURO : TONOS)[t.tono];
                 return (
                   <Aparece key={a.id} indice={gi * 2 + i}>
                     <DeslizarFila
@@ -199,7 +209,7 @@ export default function Notificaciones() {
                         onLongPress={() => menu(a)}
                         accessibilityLabel={`${a.leido_en ? '' : 'Sin leer. '}${a.titulo}. ${a.mensaje}`}
                         accessibilityHint="Mantén presionado para más opciones"
-                        className={`flex-row items-start gap-[12px] bg-white rounded-tarjeta p-[16px] pr-[36px] shadow-hoja ${!a.leido_en ? 'border-[1.5px] border-claro' : ''}`}
+                        className={`flex-row items-start gap-[12px] bg-white dark:bg-noche-superficie rounded-tarjeta p-[16px] pr-[36px] shadow-hoja ${!a.leido_en ? 'border-[1.5px] border-claro dark:border-noche-borde' : ''}`}
                       >
                         <View className="w-[46px] h-[46px] rounded-[15px] items-center justify-center" style={{ backgroundColor: fondo }}>
                           <Ionicons
@@ -210,15 +220,15 @@ export default function Notificaciones() {
                         </View>
                         <View className="flex-1 gap-[2px]">
                           <Text
-                            className="text-[15px] font-extra text-tinta" style={a.leido_en && { fontFamily: fuentes.negrita }}
+                            className="text-[15px] font-extra text-tinta dark:text-noche-tinta" style={a.leido_en && { fontFamily: fuentes.negrita }}
                             numberOfLines={2}
                           >
                             {a.titulo}
                           </Text>
-                          <Text className="text-[13.5px] text-gris leading-[19px]" numberOfLines={3}>
+                          <Text className="text-[13.5px] text-gris dark:text-noche-gris leading-[19px]" numberOfLines={3}>
                             {a.mensaje}
                           </Text>
-                          <Text className="text-[12px] text-marca font-negrita mt-[2px]">{cuando(a.creado_en.slice(0, 10), hoy)}</Text>
+                          <Text className="text-[12px] text-marca dark:text-noche-marca font-negrita mt-[2px]">{cuando(a.creado_en.slice(0, 10), hoy)}</Text>
                         </View>
                         {!a.leido_en ? (
                           <View className="w-[10px] h-[10px] rounded-[5px] bg-primario mt-[6px]" accessibilityElementsHidden />
@@ -231,7 +241,7 @@ export default function Notificaciones() {
                         hitSlop={10}
                         className="absolute bottom-[12px] right-[10px] p-[4px]"
                       >
-                        <Ionicons name="ellipsis-vertical" size={18} color={neutros.gris} />
+                        <Ionicons name="ellipsis-vertical" size={18} color={pal.gris} />
                       </Pulsa>
                     </DeslizarFila>
                   </Aparece>
@@ -242,7 +252,7 @@ export default function Notificaciones() {
         ))
       )}
       {datos && datos.length ? (
-        <Text className="text-center text-[12.5px] text-gris">Desliza un aviso a la izquierda para archivarlo.</Text>
+        <Text className="text-center text-[12.5px] text-gris dark:text-noche-gris">Desliza un aviso a la izquierda para archivarlo.</Text>
       ) : null}
     </Pantalla>
   );

@@ -436,7 +436,7 @@ function InicioParticipante({ usuarioId, encabezado }: PropsInicio) {
               {debo > 0 ? (
                 <Contador
                   valor={debo}
-                  className="text-[40px] font-extra -tracking-[1px] text-peligro"
+                  className="text-[40px] font-extra -tracking-[1px] text-peligro dark:text-[#F87171]"
                   adjustsFontSizeToFit
                   numberOfLines={1}
                 />

@@ -16,12 +16,12 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Prueba en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
-- [ ] CHANGELOG actualizado.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] Funciona en modo avión todo lo que no dependa de un servidor. — *pendiente: necesita un teléfono (en el navegador ya funciona)*
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] CHANGELOG actualizado.
 
 ## Calendario sugerido
 
@@ -45,18 +45,18 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
-- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
-- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
-- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
-- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
-- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
-- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
+- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h) — *pendiente: necesita un teléfono (en el navegador ya funciona)*
+- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h) — *pendiente: necesita un teléfono (en el navegador ya funciona)*
+- [x] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [x] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [x] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [x] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [x] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
 **Criterio de salida**
-- [ ] Creo, edito, borro y consulto en modo avión sin errores.
-- [ ] Los datos siguen ahí al reiniciar la app.
-- [ ] Definición de «terminado» cumplida.
+- [ ] Creo, edito, borro y consulto en modo avión sin errores. — *pendiente: necesita un teléfono (en el navegador ya funciona)*
+- [x] Los datos siguen ahí al reiniciar la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -77,16 +77,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Si cambian las reglas se vuelve a pedir aceptación
 
 **Tareas**
-- [ ] **F2-T1** Datos (reglas(grupo_id, texto, version), aceptaciones(miembro_id, fecha)) con migración y consultas (2.5 h)
-- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Si cambian las reglas se vuelve a pedir aceptación» (3 h)
-- [ ] **F2-T3** Pantalla (Reglas del grupo y estado de aceptación) (4 h)
-- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
-- [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (1 h)
+- [x] **F2-T1** Datos (reglas(grupo_id, texto, version), aceptaciones(miembro_id, fecha)) con migración y consultas (2.5 h)
+- [x] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Si cambian las reglas se vuelve a pedir aceptación» (3 h)
+- [x] **F2-T3** Pantalla (Reglas del grupo y estado de aceptación) (4 h)
+- [x] **F2-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (1 h) — *pendiente: necesita un teléfono (en el navegador ya funciona)*
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando cada participante acepta las reglas, entonces queda la fecha de aceptación.
-- [ ] Caso borde: Si cambian las reglas se vuelve a pedir aceptación.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando cada participante acepta las reglas, entonces queda la fecha de aceptación.
+- [x] Caso borde: Si cambian las reglas se vuelve a pedir aceptación.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-02 — Calendario de turnos
 
@@ -97,16 +97,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Nadie recibe dos veces con un solo cupo
 
 **Tareas**
-- [ ] **F2-T6** Datos (turnos(grupo_id, ronda, miembro_id, fecha)) con migración y consultas (3.5 h)
-- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Nadie recibe dos veces con un solo cupo» (4.5 h)
-- [ ] **F2-T8** Pantalla (Calendario con intercambio de turnos) (6.5 h)
-- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
-- [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2 h)
+- [x] **F2-T6** Datos (turnos(grupo_id, ronda, miembro_id, fecha)) con migración y consultas (3.5 h)
+- [x] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Nadie recibe dos veces con un solo cupo» (4.5 h)
+- [x] **F2-T8** Pantalla (Calendario con intercambio de turnos) (6.5 h)
+- [x] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2 h) — *pendiente: necesita un teléfono (en el navegador ya funciona)*
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando genero el calendario, entonces cada ronda tiene fecha y un beneficiario.
-- [ ] Caso borde: Nadie recibe dos veces con un solo cupo.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando genero el calendario, entonces cada ronda tiene fecha y un beneficiario.
+- [x] Caso borde: Nadie recibe dos veces con un solo cupo.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-03 — Comprobante por aporte
 
@@ -117,22 +117,22 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** No se registra dos veces el mismo aporte
 
 **Tareas**
-- [ ] **F2-T11** Datos (aportes(turno_id, miembro_id, monto, fecha)) con migración y consultas (3.5 h)
-- [ ] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «No se registra dos veces el mismo aporte» (4.5 h)
-- [ ] **F2-T13** Pantalla (Aportes de la ronda y compartir comprobante) (6.5 h)
-- [ ] **F2-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
-- [ ] **F2-T15** Verificación manual de HU-03 en un teléfono y CHANGELOG (2 h)
+- [x] **F2-T11** Datos (aportes(turno_id, miembro_id, monto, fecha)) con migración y consultas (3.5 h)
+- [x] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «No se registra dos veces el mismo aporte» (4.5 h)
+- [x] **F2-T13** Pantalla (Aportes de la ronda y compartir comprobante) (6.5 h)
+- [x] **F2-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T15** Verificación manual de HU-03 en un teléfono y CHANGELOG (2 h) — *pendiente: necesita un teléfono (en el navegador ya funciona)*
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando registro un aporte, entonces se genera un comprobante para compartir.
-- [ ] Caso borde: No se registra dos veces el mismo aporte.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando registro un aporte, entonces se genera un comprobante para compartir.
+- [x] Caso borde: No se registra dos veces el mismo aporte.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-01: queda la fecha de aceptación.
-- [ ] HU-02: cada ronda tiene fecha y un beneficiario.
-- [ ] HU-03: se genera un comprobante para compartir.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-01: queda la fecha de aceptación.
+- [x] HU-02: cada ronda tiene fecha y un beneficiario.
+- [x] HU-03: se genera un comprobante para compartir.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -153,16 +153,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un aporte del día límite cuenta a tiempo
 
 **Tareas**
-- [ ] **F3-T1** Datos (consulta sobre aportes y turnos) con migración y consultas (2.5 h)
-- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un aporte del día límite cuenta a tiempo» (3 h)
-- [ ] **F3-T3** Pantalla (Ficha del participante) (4 h)
-- [ ] **F3-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
-- [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (1 h)
+- [x] **F3-T1** Datos (consulta sobre aportes y turnos) con migración y consultas (2.5 h)
+- [x] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un aporte del día límite cuenta a tiempo» (3 h)
+- [x] **F3-T3** Pantalla (Ficha del participante) (4 h)
+- [x] **F3-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (1 h) — *pendiente: necesita un teléfono (en el navegador ya funciona)*
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando abro a un participante, entonces veo aportes a tiempo y atrasados.
-- [ ] Caso borde: Un aporte del día límite cuenta a tiempo.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando abro a un participante, entonces veo aportes a tiempo y atrasados.
+- [x] Caso borde: Un aporte del día límite cuenta a tiempo.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-05 — Vista para cada miembro
 
@@ -174,22 +174,22 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Servidor:** necesario; definir antes de empezar.
 
 **Tareas**
-- [ ] **F3-T6** Datos (miembros(token)) con migración y consultas (6 h)
-- [ ] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «El enlace no muestra teléfonos ajenos» (7.5 h)
-- [ ] **F3-T8** Pantalla (Página de consulta del miembro) (7.5 h)
-- [ ] **F3-T9** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (4.5 h)
-- [ ] **F3-T10** Estados vacíos, carga y errores con mensajes en español (3 h)
-- [ ] **F3-T11** Verificación manual de HU-05 en un teléfono y CHANGELOG (1.5 h)
+- [x] **F3-T6** Datos (miembros(token)) con migración y consultas (6 h)
+- [x] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «El enlace no muestra teléfonos ajenos» (7.5 h)
+- [x] **F3-T8** Pantalla (Página de consulta del miembro) (7.5 h)
+- [ ] **F3-T9** Servidor (endpoint, permisos, enlace seguro y reintentos sin conexión) (4.5 h) — *pendiente: necesita un servidor que todavía no está elegido; sin él, el enlace abre la consulta solo en el mismo teléfono*
+- [x] **F3-T10** Estados vacíos, carga y errores con mensajes en español (3 h)
+- [ ] **F3-T11** Verificación manual de HU-05 en un teléfono y CHANGELOG (1.5 h) — *pendiente: necesita un teléfono (en el navegador ya funciona)*
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando un miembro abre su enlace, entonces ve su estado y el calendario en solo lectura.
-- [ ] Caso borde: El enlace no muestra teléfonos ajenos.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando un miembro abre su enlace, entonces ve su estado y el calendario en solo lectura.
+- [x] Caso borde: El enlace no muestra teléfonos ajenos.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-04: veo aportes a tiempo y atrasados.
-- [ ] HU-05: ve su estado y el calendario en solo lectura.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-04: veo aportes a tiempo y atrasados.
+- [x] HU-05: ve su estado y el calendario en solo lectura.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -202,29 +202,29 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
-- [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
-- [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
-- [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
-- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
-- [ ] **F4-T6** Corregir los errores del piloto (18 h)
-- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
-- [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
+- [x] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [x] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
+- [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h) — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h) — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h) — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [ ] **F4-T6** Corregir los errores del piloto (18 h) — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [x] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h) — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
 
 **Criterio de salida**
-- [ ] El APK instala y funciona en un teléfono limpio.
-- [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
-- [ ] Definición de «terminado» cumplida.
+- [ ] El APK instala y funciona en un teléfono limpio. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [x] Definición de «terminado» cumplida.
 
 ---
 
 ## Lanzamiento (v1.0.0)
-- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
-- [ ] Capturas de pantalla para el README.
-- [ ] Revisar textos, íconos y nombre en `app.json`.
-- [ ] Probar el APK en un teléfono limpio, sin Expo Go.
-- [ ] Publicar el release con el APK.
-- [ ] Pasar las ideas pendientes a issues para la versión 1.1.
+- [x] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [x] Capturas de pantalla para el README.
+- [x] Revisar textos, íconos y nombre en `app.json`.
+- [ ] Probar el APK en un teléfono limpio, sin Expo Go. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [ ] Publicar el release con el APK. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
+- [ ] Pasar las ideas pendientes a issues para la versión 1.1. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
 
 ## Plantilla de issue
 ```

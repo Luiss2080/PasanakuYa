@@ -26,7 +26,7 @@ export function Pantalla({ encabezado, children, solape = 30, refreshControl, pi
   const abajo = Math.max(bottom, 10);
   const reservado = barra ? ALTO_TOTAL_BARRA + abajo + espacios.l : pie ? espacios.l : espacios.xxl + bottom;
   return (
-    <View className="flex-1 bg-fondo-claro">
+    <View className="flex-1 bg-fondo-claro dark:bg-noche-fondo">
       {encabezado}
       {/* El margen va en una vista envolvente: en web, el ScrollView aplicaba su marginTop
           también al contenido, que quedaba recortado arriba. zIndex: las capas absolutas de
@@ -43,7 +43,7 @@ export function Pantalla({ encabezado, children, solape = 30, refreshControl, pi
         </ScrollView>
       </View>
       {pie ? (
-        <View className="shadow-[0_-4px_16px_rgba(15,23,42,0.08)] z-[2] px-[20px] pt-[12px] bg-white rounded-tl-[24px] rounded-tr-[24px]" style={{ paddingBottom: bottom + espacios.m }}>
+        <View className="shadow-[0_-4px_16px_rgba(15,23,42,0.08)] z-[2] px-[20px] pt-[12px] bg-white dark:bg-noche-superficie rounded-tl-[24px] rounded-tr-[24px]" style={{ paddingBottom: bottom + espacios.m }}>
           <View className={tablet ? 'w-full max-w-[920px] self-center' : undefined}>{pie}</View>
         </View>
       ) : null}

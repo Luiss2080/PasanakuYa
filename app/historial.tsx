@@ -8,6 +8,7 @@ import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
 import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, Contador, EncabezadoApp, Hoja, Insignia, Pantalla, Pulsa, Separador, useDialogos } from '../src/components/ui';
 import { useCarga, volver } from '../src/components/useCarga';
+import { useTramos, VerMas } from '../src/components/useTramos';
 import { movimientosOrganizador, movimientosParticipante } from '../src/db/extras';
 import { fechaMedia } from '../src/lib/fechas';
 import { formatearMonto, hoyISO } from '../src/lib/format';
@@ -41,9 +42,11 @@ export default function Historial() {
 
   const lista = filtrarMovimientos(datos ?? [], { tipo, busqueda, grupoId, orden });
   const t = totales(lista);
+  // Los totales son de toda la lista; en pantalla se pintan por tramos.
+  const { visibles: filas, quedan, verMas } = useTramos(lista, `${tipo}|${busqueda}|${grupoId}|${orden}`);
   const pasanakus = [...new Map((datos ?? []).map((m) => [m.grupoId, m.grupo])).entries()];
   const grupoNombre = pasanakus.find(([id]) => id === grupoId)?.[1];
-  const secciones = prefs.agruparHistorial && orden !== 'monto' ? agruparPorFecha(lista, hoy) : [{ titulo: '', items: lista }];
+  const secciones = prefs.agruparHistorial && orden !== 'monto' ? agruparPorFecha(filas, hoy) : [{ titulo: '', items: filas }];
   const contar = (f: FiltroMovimiento) => filtrarMovimientos(datos ?? [], { tipo: f, busqueda: '', grupoId }).length;
 
   function abrir(m: Movimiento) {
@@ -80,6 +83,7 @@ export default function Historial() {
 
   return (
     <Pantalla
+      alFinal={verMas}
       encabezado={
         <EncabezadoApp
           titulo="Historial"
@@ -164,6 +168,7 @@ export default function Historial() {
               </Hoja>
             </Aparece>
           ))}
+          <VerMas quedan={quedan} onPress={verMas} />
         </>
       )}
     </Pantalla>

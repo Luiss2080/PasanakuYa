@@ -139,7 +139,7 @@ export default function Login() {
             {errores.general ? (
               <View className="flex-row gap-[8px] items-center bg-[#FEF2F2] dark:bg-[rgba(220,38,38,0.14)] rounded-campo p-[12px]" accessibilityLiveRegion="polite">
                 <Ionicons name="alert-circle" size={18} color={colores.peligro} />
-                <Text className="text-peligro flex-1 text-[13.5px] font-negrita">{errores.general}</Text>
+                <Text className="text-peligro dark:text-[#F87171] flex-1 text-[13.5px] font-negrita">{errores.general}</Text>
               </View>
             ) : null}
 

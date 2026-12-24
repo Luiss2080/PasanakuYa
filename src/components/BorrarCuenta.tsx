@@ -13,32 +13,31 @@ type Props = { visible: boolean; onCerrar: () => void };
  */
 export function BorrarCuenta({ visible, onCerrar }: Props) {
   const { usuario, borrarCuenta } = useSesion();
-  const { confirmar, toast } = useDialogos();
+  const { toast } = useDialogos();
   const [clave, setClave] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [borrando, setBorrando] = useState(false);
+  // La confirmación va dentro de la hoja: un diálogo encima de otro modal quedaría detrás en algunos teléfonos.
+  const [seguro, setSeguro] = useState(false);
   const organizador = usuario?.rol === 'organizador';
 
   function cerrar() {
     setClave('');
     setError(null);
+    setSeguro(false);
     onCerrar();
   }
 
   async function borrar() {
     if (!clave) return setError('Escribe tu contraseña para confirmar');
-    const ok = await confirmar({
-      titulo: '¿Borrar tu cuenta?',
-      mensaje: '¿Seguro que quieres borrarlo? Esta acción no se puede deshacer.',
-      icono: 'trash-outline',
-      textoAceptar: 'Borrar cuenta',
-      peligro: true,
-    });
-    if (!ok) return;
+    if (!seguro) return setSeguro(true);
     setBorrando(true);
     const r = await borrarCuenta(clave);
     setBorrando(false);
-    if (!r.ok) return setError(r.error);
+    if (!r.ok) {
+      setSeguro(false);
+      return setError(r.error);
+    }
     cerrar();
     toast({ texto: 'Tu cuenta se borró de este teléfono', icono: 'checkmark-circle' });
   }
@@ -63,11 +62,20 @@ export function BorrarCuenta({ visible, onCerrar }: Props) {
           onChangeText={(v) => {
             setClave(v);
             setError(null);
+            setSeguro(false);
           }}
           error={error}
           onSubmitEditing={borrar}
         />
-        <BotonDegradado texto="Borrar mi cuenta" icono="trash-outline" variante="peligro" onPress={borrar} cargando={borrando} />
+        {seguro ? (
+          <View className="gap-[10px]" accessibilityLiveRegion="polite">
+            <Text className="text-[14.5px] font-extra text-center text-tinta dark:text-noche-tinta">¿Seguro que quieres borrarlo? Esta acción no se puede deshacer.</Text>
+            <BotonDegradado texto="Sí, borrar para siempre" icono="trash" variante="peligro" onPress={borrar} cargando={borrando} />
+            <BotonDegradado texto="No, conservar mi cuenta" icono="arrow-undo-outline" variante="contorno" onPress={() => setSeguro(false)} />
+          </View>
+        ) : (
+          <BotonDegradado texto="Borrar mi cuenta" icono="trash-outline" variante="peligro" onPress={borrar} />
+        )}
       </View>
     </HojaApp>
   );

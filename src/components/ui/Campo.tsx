@@ -70,7 +70,7 @@ export function Campo({ etiqueta, icono, error, secreto, ayuda, sufijo, ...resto
       {error ? (
         <View className="flex-row items-center gap-[4px] ml-[12px]" accessibilityLiveRegion="polite">
           <Ionicons name="alert-circle" size={14} color={colores.peligro} />
-          <Text className="text-peligro text-[12.5px] font-negrita flex-1">{error}</Text>
+          <Text className="text-peligro dark:text-[#F87171] text-[12.5px] font-negrita flex-1">{error}</Text>
         </View>
       ) : ayuda ? (
         <Text className="text-gris dark:text-noche-gris text-[12.5px] ml-[12px]">{ayuda}</Text>

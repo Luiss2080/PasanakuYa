@@ -8,6 +8,7 @@ import { Avatar, DatoChip } from '../src/components/pasanaku';
 import { Text } from '../src/components/Texto';
 import { Aparece, Aviso, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Pulsa, Separador, TituloSeccion, useDialogos } from '../src/components/ui';
 import { useCarga } from '../src/components/useCarga';
+import { useTramos, VerMas } from '../src/components/useTramos';
 import { listarCobros, type Cobro } from '../src/db/consultas';
 import { abrirWhatsapp } from '../src/lib/compartir';
 import { formatearMonto } from '../src/lib/format';
@@ -27,6 +28,7 @@ export default function Cobros() {
   const { datos, error, recargar, refrescar, refrescando } = useCarga(() => listarCobros(db, usuario!.id));
 
   const lista = datos ? datos[vista] : [];
+  const { visibles: filas, quedan, verMas } = useTramos(lista, vista);
   const total = (l: Cobro[]) => redondear(l.reduce((s, c) => s + c.monto, 0));
 
   function menu(c: Cobro) {
@@ -44,6 +46,7 @@ export default function Cobros() {
 
   return (
     <Pantalla
+      alFinal={verMas}
       encabezado={<EncabezadoApp titulo="Cobrar" subtitulo="Lo que falta en todos tus pasanakus" />}
       barra="cobros"
       refreshControl={<RefreshControl refreshing={refrescando} onRefresh={refrescar} tintColor={colores.secundario} />}
@@ -79,7 +82,7 @@ export default function Cobros() {
             <Aparece indice={1} className="gap-[12px]">
               <TituloSeccion titulo={vista === 'vencidos' ? 'Con rondas vencidas' : 'Falta pagar en la ronda en curso'} subtitulo="Toca para cobrar o mandar un recordatorio" />
               <Hoja relleno={espacios.m}>
-                {lista.map((c, i) => (
+                {filas.map((c, i) => (
                   <View key={`${c.grupoId}-${c.participanteId}`}>
                     {i > 0 ? <Separador /> : null}
                     <Pulsa onPress={() => menu(c)} accessibilityLabel={`${c.nombre}, ${c.grupo}, ${formatearMonto(c.monto)}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
@@ -97,6 +100,7 @@ export default function Cobros() {
                   </View>
                 ))}
               </Hoja>
+              <VerMas quedan={quedan} onPress={verMas} />
             </Aparece>
           )}
         </>

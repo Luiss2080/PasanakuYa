@@ -85,14 +85,14 @@ export default function Cobros() {
                     <Pulsa onPress={() => menu(c)} accessibilityLabel={`${c.nombre}, ${c.grupo}, ${formatearMonto(c.monto)}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[58px]">
                       <Avatar nombre={c.nombre} tamano={42} />
                       <View className="flex-1">
-                        <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
+                        <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                           {c.nombre}
                         </Text>
-                        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+                        <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                           {c.grupo} · {c.rondas.length === 1 ? `ronda ${c.rondas[0]}` : `rondas ${c.rondas.join(', ')}`}
                         </Text>
                       </View>
-                      <Text className="text-[15px] font-extra text-marca" style={c.vencido && { color: colores.peligro }}>{formatearMonto(c.monto)}</Text>
+                      <Text className="text-[15px] font-extra text-marca dark:text-noche-marca" style={c.vencido && { color: colores.peligro }}>{formatearMonto(c.monto)}</Text>
                     </Pulsa>
                   </View>
                 ))}

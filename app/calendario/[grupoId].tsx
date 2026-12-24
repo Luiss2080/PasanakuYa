@@ -171,14 +171,14 @@ export default function Calendario() {
                     <View key={i}>
                       {i > 0 ? <Separador /> : null}
                       <View className="flex-row items-center gap-[12px] py-[8px] px-[4px] min-h-[56px] rounded-boton">
-                        <View className="w-[32px] h-[32px] rounded-campo bg-crema items-center justify-center">
-                          <Text className="font-extra text-marca text-[14px]">{i + 1}</Text>
+                        <View className="w-[32px] h-[32px] rounded-campo bg-crema dark:bg-noche-suave items-center justify-center">
+                          <Text className="font-extra text-marca dark:text-noche-marca text-[14px]">{i + 1}</Text>
                         </View>
                         <Avatar nombre={nombre(pid)} tamano={38} />
-                        <Text className="flex-1 text-[15px] font-extra text-tinta" numberOfLines={1}>
+                        <Text className="flex-1 text-[15px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                           {nombre(pid)}
                         </Text>
-                        <Text className="text-[12.5px] text-gris">{fechaMedia(fechas[i])}</Text>
+                        <Text className="text-[12.5px] text-gris dark:text-noche-gris">{fechaMedia(fechas[i])}</Text>
                       </View>
                     </View>
                   ))}
@@ -192,7 +192,7 @@ export default function Calendario() {
           <Aparece>
             <Hoja relleno={espacios.xl} curva className="gap-[8px]">
               <TituloSeccion titulo={`${datos.rondas.length} rondas · ${textoFrecuencia(datos.grupo.frecuencia)}`} subtitulo={elegida ? `Elegiste la ronda ${elegida.numero}: toca con cuál intercambiar` : 'Para intercambiar, toca dos rondas pendientes'} />
-              <Text className="text-[12.5px] text-gris">{MENSAJES.RP02}</Text>
+              <Text className="text-[12.5px] text-gris dark:text-noche-gris">{MENSAJES.RP02}</Text>
             </Hoja>
           </Aparece>
           <Aparece indice={1}>
@@ -203,16 +203,16 @@ export default function Calendario() {
                 return (
                   <View key={r.id}>
                     {i > 0 ? <Separador /> : null}
-                    <Pulsa onPress={() => tocarRonda(r)} accessibilityLabel={`Ronda ${r.numero}, ${nombre(r.beneficiario_id)}, ${fechaMedia(r.fecha)}`} accessibilityState={{ selected: seleccionada }} className={`flex-row items-center gap-[12px] py-[8px] px-[4px] min-h-[56px] rounded-boton ${seleccionada ? 'bg-crema' : ''}`}>
-                      <View className={`w-[32px] h-[32px] rounded-campo items-center justify-center ${r.entregada_en ? 'bg-[#DCFCE7]' : 'bg-crema'}`}>
-                        <Text className="font-extra text-marca text-[14px]" style={r.entregada_en ? { color: colores.exito } : null}>{r.numero}</Text>
+                    <Pulsa onPress={() => tocarRonda(r)} accessibilityLabel={`Ronda ${r.numero}, ${nombre(r.beneficiario_id)}, ${fechaMedia(r.fecha)}`} accessibilityState={{ selected: seleccionada }} className={`flex-row items-center gap-[12px] py-[8px] px-[4px] min-h-[56px] rounded-boton ${seleccionada ? 'bg-crema dark:bg-noche-suave' : ''}`}>
+                      <View className={`w-[32px] h-[32px] rounded-campo items-center justify-center ${r.entregada_en ? 'bg-[#DCFCE7] dark:bg-[rgba(22,163,74,0.18)]' : 'bg-crema dark:bg-noche-suave'}`}>
+                        <Text className="font-extra text-marca dark:text-noche-marca text-[14px]" style={r.entregada_en ? { color: colores.exito } : null}>{r.numero}</Text>
                       </View>
                       <Avatar nombre={nombre(r.beneficiario_id)} tamano={38} />
                       <View className="flex-1">
-                        <Text className="flex-1 text-[15px] font-extra text-tinta" numberOfLines={1}>
+                        <Text className="flex-1 text-[15px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                           {nombre(r.beneficiario_id)}
                         </Text>
-                        <Text className="text-[12.5px] text-gris">
+                        <Text className="text-[12.5px] text-gris dark:text-noche-gris">
                           {fechaMedia(r.fecha)} · {cuando(r.fecha, hoy)}
                         </Text>
                       </View>

@@ -101,17 +101,17 @@ export default function DetallePasanaku() {
                 <ImagenCategoria valor={g.categoria} tamano={56} />
                 <View className="flex-1">
                   <View className="flex-row items-center justify-between gap-[8px]">
-                    <Text className="text-[13px] text-gris">Pozo por ronda</Text>
+                    <Text className="text-[13px] text-gris dark:text-noche-gris">Pozo por ronda</Text>
                     <Insignia texto={ESTADOS_GRUPO[r.estado].texto} tono={ESTADOS_GRUPO[r.estado].tono} />
                   </View>
-                  <Text className="text-[34px] font-extra text-marca -tracking-[0.5px]" adjustsFontSizeToFit numberOfLines={1}>
+                  <Text className="text-[34px] font-extra text-marca dark:text-noche-marca -tracking-[0.5px]" adjustsFontSizeToFit numberOfLines={1}>
                     {formatearMonto(r.pozo)}
                   </Text>
                 </View>
               </View>
-              {g.descripcion ? <Text className="text-[14px] text-tinta leading-[20px]">{g.descripcion}</Text> : null}
+              {g.descripcion ? <Text className="text-[14px] text-tinta dark:text-noche-tinta leading-[20px]">{g.descripcion}</Text> : null}
               <Progreso valor={r.progreso} />
-              <Text className="text-[13px] text-gris">
+              <Text className="text-[13px] text-gris dark:text-noche-gris">
                 {r.rondas ? `${r.entregadas} de ${r.rondas} rondas entregadas · ${r.cupos} cupos` : `${r.cupos} cupos · calendario sin generar`}
               </Text>
               <View className="flex-row gap-[8px]">
@@ -147,8 +147,8 @@ export default function DetallePasanaku() {
                 <View className="flex-row items-center gap-[12px]">
                   <Avatar nombre={nombre(actual.beneficiarioId)} tamano={52} resaltado />
                   <View className="flex-1">
-                    <Text className="text-[13px] text-gris">Recibe el pozo</Text>
-                    <Text className="text-[19px] font-extra text-tinta" numberOfLines={1}>
+                    <Text className="text-[13px] text-gris dark:text-noche-gris">Recibe el pozo</Text>
+                    <Text className="text-[19px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                       {nombre(actual.beneficiarioId)}
                     </Text>
                   </View>
@@ -156,10 +156,10 @@ export default function DetallePasanaku() {
                 </View>
                 <Progreso valor={r.pozo ? r.recaudadoActual / r.pozo : 0} />
                 <View className="flex-row items-center justify-between gap-[8px]">
-                  <Text className="text-[13px] text-gris">
+                  <Text className="text-[13px] text-gris dark:text-noche-gris">
                     Pagaron {r.pagaronActual} de {datos.participantes.length}
                   </Text>
-                  <Text className="text-[14px] font-extra text-marca">
+                  <Text className="text-[14px] font-extra text-marca dark:text-noche-marca">
                     {formatearMonto(r.recaudadoActual)} / {formatearMonto(r.pozo)}
                   </Text>
                 </View>

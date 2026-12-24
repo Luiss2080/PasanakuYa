@@ -163,7 +163,7 @@ export function CampoFecha({ etiqueta, valor, onCambiar, error, atajos = 'pasado
 /** Dato grande con ícono para los resúmenes (como el saldo de CrucePass). */
 export function DatoChip({ icono, etiqueta, valor, tono }: { icono: keyof typeof Ionicons.glyphMap; etiqueta: string; valor: string; tono?: 'peligro' | 'exito' }) {
   const pal = usePaleta();
-  const color = tono === 'peligro' ? colores.peligro : tono === 'exito' ? colores.exito : pal.marca;
+  const color = tono === 'peligro' ? (pal.oscuro ? '#F87171' : colores.peligro) : tono === 'exito' ? (pal.oscuro ? '#4ADE80' : colores.exito) : pal.marca;
   return (
     <View className="flex-1 flex-row items-center gap-[8px] bg-fondo-claro dark:bg-noche-fondo rounded-pildora py-[10px] px-[14px]" accessible accessibilityLabel={`${etiqueta}: ${valor}`}>
       <Ionicons name={icono} size={20} color={color} />

@@ -15,7 +15,8 @@ import { OPCIONES_TEXTO } from '../src/lib/preferencias';
 import { usePreferencias } from '../src/preferencias';
 import { colores } from '../src/theme';
 import { CLAVE_MIN } from '../src/lib/roles';
-import { espacios, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 /** Ajustes: perfil, contraseña, respaldo (organizador), acerca de y cerrar sesión. */
 export default function Ajustes() {
@@ -23,6 +24,7 @@ export default function Ajustes() {
   const { avisar, confirmar, toast } = useDialogos();
   const { prefs } = usePreferencias();
   const { sinLeer } = useAvisos();
+  const pal = usePaleta();
   const [hojaAvatar, setHojaAvatar] = useState<Avatar | null>(null);
 
   const [perfil, setPerfil] = useState<{ nombre: string; telefono: string } | null>(null);
@@ -111,8 +113,8 @@ export default function Ajustes() {
               </View>
             </Pulsa>
             <View className="flex-1 gap-[4px]">
-              <Text className="text-[18px] font-extra text-tinta">{usuario?.nombre}</Text>
-              <Text className="text-gris text-[13.5px] leading-[19px]">
+              <Text className="text-[18px] font-extra text-tinta dark:text-noche-tinta">{usuario?.nombre}</Text>
+              <Text className="text-gris dark:text-noche-gris text-[13.5px] leading-[19px]">
                 @{usuario?.usuario}
                 {usuario?.telefono ? ` · ${usuario.telefono}` : ''}
               </Text>
@@ -177,7 +179,7 @@ export default function Ajustes() {
           <Separador />
           <OpcionHoja icono="document-text" texto="Términos y privacidad" detalle={`Acerca de · versión ${Constants.expoConfig?.version ?? ''}`} onPress={() => router.push('/legal')} />
         </Hoja>
-        <Text className="text-center text-[12.5px] text-gris leading-[18px] px-[16px]">PasanakuYa {Constants.expoConfig?.version ?? ''} · Funciona sin internet. Los datos se guardan solo en este teléfono.</Text>
+        <Text className="text-center text-[12.5px] text-gris dark:text-noche-gris leading-[18px] px-[16px]">PasanakuYa {Constants.expoConfig?.version ?? ''} · Funciona sin internet. Los datos se guardan solo en este teléfono.</Text>
       </Aparece>
 
       <HojaApp visible={!!hojaAvatar} titulo="Tu avatar" subtitulo="Elige una foto, o un ícono y un color" onCerrar={() => setHojaAvatar(null)}>
@@ -188,8 +190,8 @@ export default function Ajustes() {
             </View>
             <View className="flex-row flex-wrap gap-[8px] justify-center" accessibilityRole="radiogroup" accessibilityLabel="Ícono">
               {ICONOS_AVATAR.map((i) => (
-                <Pulsa key={i} onPress={() => setHojaAvatar({ ...hojaAvatar, icono: i })} accessibilityRole="radio" accessibilityLabel={`Ícono ${i}`} accessibilityState={{ selected: hojaAvatar.icono === i }} className="w-[52px] h-[52px] rounded-icono border-[2px] border-linea items-center justify-center" style={hojaAvatar.icono === i && { borderColor: hojaAvatar.color, backgroundColor: colores.crema }}>
-                  <Ionicons name={i} size={24} color={hojaAvatar.icono === i ? hojaAvatar.color : neutros.gris} />
+                <Pulsa key={i} onPress={() => setHojaAvatar({ ...hojaAvatar, icono: i })} accessibilityRole="radio" accessibilityLabel={`Ícono ${i}`} accessibilityState={{ selected: hojaAvatar.icono === i }} className="w-[52px] h-[52px] rounded-icono border-[2px] border-linea dark:border-noche-linea items-center justify-center" style={hojaAvatar.icono === i && { borderColor: hojaAvatar.color, backgroundColor: colores.crema }}>
+                  <Ionicons name={i} size={24} color={hojaAvatar.icono === i ? hojaAvatar.color : pal.gris} />
                 </Pulsa>
               ))}
             </View>

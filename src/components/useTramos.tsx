@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 import { filasVisibles, quedan as calcularQuedan } from '../lib/tramos';
 import { BotonDegradado } from './ui';
@@ -8,11 +8,12 @@ import { BotonDegradado } from './ui';
  * Se combina con `alFinal` de Pantalla para cargar el siguiente tramo al llegar abajo.
  */
 export function useTramos<T>(lista: T[], clave?: unknown) {
-  const [tramos, setTramos] = useState(1);
-  useEffect(() => setTramos(1), [clave]);
+  // Los tramos se guardan junto a la clave: si la clave cambió, se vuelve a 1 sin un efecto extra.
+  const [estado, setEstado] = useState({ clave, tramos: 1 });
+  const tramos = estado.clave === clave ? estado.tramos : 1;
   const visibles = useMemo(() => lista.slice(0, filasVisibles(lista.length, tramos)), [lista, tramos]);
   const quedan = calcularQuedan(lista.length, tramos);
-  const verMas = useCallback(() => setTramos((t) => t + 1), []);
+  const verMas = useCallback(() => setEstado((e) => ({ clave, tramos: (e.clave === clave ? e.tramos : 1) + 1 })), [clave]);
   return { visibles, quedan, verMas: quedan > 0 ? verMas : undefined };
 }
 

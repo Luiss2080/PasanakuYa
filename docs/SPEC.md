@@ -169,9 +169,9 @@ Tablas actuales: `grupos`, `participantes`, `rondas`, `aportes`. Cambios previst
 ## 10. Criterios para lanzar la 1.0.0
 - [x] Todas las historias aceptadas (verificadas en el navegador; falta el teléfono).
 - [x] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] APK probado en un teléfono limpio y en modo avión. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
 - [x] Respaldo y restauración probados (con pruebas automáticas).
-- [ ] Piloto de dos semanas sin errores que impidan trabajar.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*
 
 ## 11. Glosario
 - **grupos**: tabla con nombre, monto aporte, frecuencia, fecha inicio.

@@ -3,6 +3,7 @@ import { Image, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { imagenes } from '../../ui/imagenes';
 import { espacios } from '../../ui/tokens';
+import { usePaleta } from '../vista';
 
 type Props = {
   children: ReactNode;
@@ -17,6 +18,7 @@ type Props = {
 /** Tarjeta blanca de esquinas 24 con sombra suave (equivale a `Hoja` de CrucePass). */
 export function Hoja({ children, style, className, relleno = espacios.l, curva }: Props) {
   const [medida, setMedida] = useState({ ancho: 0, alto: 0 });
+  const pal = usePaleta();
   return (
     <View
       className={`bg-white dark:bg-noche-superficie rounded-tarjeta shadow-hoja ${className ?? ''}`}
@@ -29,7 +31,7 @@ export function Hoja({ children, style, className, relleno = espacios.l, curva }
             source={imagenes.curva}
             resizeMode="stretch"
             accessibilityIgnoresInvertColors
-            style={{ position: 'absolute', right: 0, bottom: 0, width: medida.ancho, height: Math.round(Math.min(medida.alto * 0.5, medida.ancho * 0.4)) }}
+            style={{ position: 'absolute', right: 0, bottom: 0, opacity: pal.oscuro ? 0.22 : 1, width: medida.ancho, height: Math.round(Math.min(medida.alto * 0.5, medida.ancho * 0.4)) }}
           />
         </View>
       ) : null}

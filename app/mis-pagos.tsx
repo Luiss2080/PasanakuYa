@@ -51,19 +51,19 @@ export default function MisPagos() {
                   <View key={p.id}>
                     {i > 0 ? <Separador /> : null}
                     <Pulsa onPress={() => router.push(`/comprobante/${p.id}`)} accessibilityLabel={`${p.grupo}, ronda ${p.ronda}, ${formatearMonto(p.monto)}`} className="flex-row items-center gap-[12px] py-[8px] min-h-[60px]">
-                      <View className="w-[40px] h-[40px] rounded-boton bg-crema items-center justify-center">
-                        <Text className="font-extra text-marca text-[16px]">{p.ronda}</Text>
+                      <View className="w-[40px] h-[40px] rounded-boton bg-crema dark:bg-noche-suave items-center justify-center">
+                        <Text className="font-extra text-marca dark:text-noche-marca text-[16px]">{p.ronda}</Text>
                       </View>
                       <View className="flex-1">
-                        <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
+                        <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                           {p.grupo}
                         </Text>
-                        <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+                        <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                           Ronda {p.ronda} · {fechaMedia(p.fecha)} · {textoMetodo(p.metodo)}
                         </Text>
                       </View>
                       <View className="items-end gap-[4px]">
-                        <Text className="text-[14.5px] font-extra text-marca">{formatearMonto(p.monto)}</Text>
+                        <Text className="text-[14.5px] font-extra text-marca dark:text-noche-marca">{formatearMonto(p.monto)}</Text>
                         <Insignia texto={ok ? 'A tiempo' : 'Tarde'} tono={ok ? 'exito' : 'aviso'} />
                       </View>
                     </Pulsa>

@@ -1,7 +1,6 @@
-import { DatabaseSync } from 'node:sqlite';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { MIGRACIONES } from '../../db/schema';
+import { baseEnMemoria } from '../../db/pruebas/baseMemoria';
 import { crearRespaldo, FORMATO, leerRespaldo, MENSAJE_ARCHIVO_INVALIDO, restaurarRespaldo, resumenRespaldo, traducirAviso } from '../respaldo';
 
 const valido = {
@@ -11,32 +10,6 @@ const valido = {
   organizador: 'Carmen',
   tablas: { grupos: [{ id: 1, nombre: 'Feria' }], participantes: [{ id: 3, grupo_id: 1 }], reglas: [], rondas: [{ id: 5 }], aportes: [], aceptaciones: [] },
 };
-
-/** SQLite real en memoria (node:sqlite) con la misma interfaz asíncrona que usa expo-sqlite. */
-function baseEnMemoria(): SQLiteDatabase {
-  const d = new DatabaseSync(':memory:');
-  d.exec('PRAGMA foreign_keys = ON');
-  for (const m of MIGRACIONES) d.exec(m);
-  const db = {
-    getAllAsync: async (sql: string, ...p: unknown[]) => d.prepare(sql).all(...(p as never[])),
-    getFirstAsync: async (sql: string, ...p: unknown[]) => d.prepare(sql).get(...(p as never[])) ?? null,
-    runAsync: async (sql: string, ...p: unknown[]) => {
-      const r = d.prepare(sql).run(...(p as never[]));
-      return { lastInsertRowId: Number(r.lastInsertRowid), changes: Number(r.changes) };
-    },
-    withTransactionAsync: async (fn: () => Promise<void>) => {
-      d.exec('BEGIN');
-      try {
-        await fn();
-        d.exec('COMMIT');
-      } catch (e) {
-        d.exec('ROLLBACK');
-        throw e;
-      }
-    },
-  };
-  return db as unknown as SQLiteDatabase;
-}
 
 async function sembrar(db: SQLiteDatabase) {
   const f = '2026-12-01';

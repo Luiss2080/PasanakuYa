@@ -36,40 +36,40 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando cada participante acepta las reglas, entonces queda la fecha de aceptación.
-- [ ] Caso borde: Si cambian las reglas se vuelve a pedir aceptación.
+- [x] Dado que uso la app, cuando cada participante acepta las reglas, entonces queda la fecha de aceptación.
+- [x] Caso borde: Si cambian las reglas se vuelve a pedir aceptación.
 
 ### HU-02 — Calendario de turnos
 **Como** organizador **quiero** calendario de turnos **para** saber a quién le toca y cuándo.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando genero el calendario, entonces cada ronda tiene fecha y un beneficiario.
-- [ ] Caso borde: Nadie recibe dos veces con un solo cupo.
+- [x] Dado que uso la app, cuando genero el calendario, entonces cada ronda tiene fecha y un beneficiario.
+- [x] Caso borde: Nadie recibe dos veces con un solo cupo.
 
 ### HU-03 — Comprobante por aporte
 **Como** organizador **quiero** comprobante por aporte **para** dejar respaldo de cada pago.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando registro un aporte, entonces se genera un comprobante para compartir.
-- [ ] Caso borde: No se registra dos veces el mismo aporte.
+- [x] Dado que uso la app, cuando registro un aporte, entonces se genera un comprobante para compartir.
+- [x] Caso borde: No se registra dos veces el mismo aporte.
 
 ### HU-04 — Historial de puntualidad
 **Como** organizador **quiero** historial de puntualidad **para** decidir a quién aceptar en otra ronda.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando abro a un participante, entonces veo aportes a tiempo y atrasados.
-- [ ] Caso borde: Un aporte del día límite cuenta a tiempo.
+- [x] Dado que uso la app, cuando abro a un participante, entonces veo aportes a tiempo y atrasados.
+- [x] Caso borde: Un aporte del día límite cuenta a tiempo.
 
 ### HU-05 — Vista para cada miembro
 **Como** organizador **quiero** vista para cada miembro **para** dar transparencia sin dejar editar.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 5 días.
 
-- [ ] Dado que uso la app, cuando un miembro abre su enlace, entonces ve su estado y el calendario en solo lectura.
-- [ ] Caso borde: El enlace no muestra teléfonos ajenos.
+- [x] Dado que uso la app, cuando un miembro abre su enlace, entonces ve su estado y el calendario en solo lectura.
+- [x] Caso borde: El enlace no muestra teléfonos ajenos.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -115,6 +115,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un enlace compartido expone datos | Tokens largos, con vencimiento y sin datos de terceros |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
-- [ ] Piloto de dos semanas sin errores que impidan trabajar.
+- [x] Todas las historias aceptadas.
+- [x] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar. — *pendiente: lo hace el usuario con clientes reales, el teléfono o GitHub (piloto, APK, precio o publicación)*

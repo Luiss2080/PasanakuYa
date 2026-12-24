@@ -7,6 +7,7 @@ import { colores } from '../../theme';
 import { fuentes } from '../../ui/tokens';
 import { Text } from '../Texto';
 import { useReducirMovimiento } from './movimiento';
+import { usePaleta } from '../vista';
 
 const TONOS = ['#6D28D9', '#8B5CF6', '#4C1D95', '#A78BFA', '#7C3AED', '#C4B5FD'];
 
@@ -37,6 +38,7 @@ function punto(c: number, r: number, grados: number) {
  */
 export function RuletaSorteo({ nombres, ganador, onTerminar, tamano = 240 }: Props) {
   const reducir = useReducirMovimiento();
+  const pal = usePaleta();
   const [giro] = useState(() => new Animated.Value(0));
   const [termino, setTermino] = useState(false);
   const alTerminar = useRef(onTerminar);
@@ -100,10 +102,10 @@ export function RuletaSorteo({ nombres, ganador, onTerminar, tamano = 240 }: Pro
           <Ionicons name="caret-down" size={34} color={colores.dorado} />
         </View>
         <View className="absolute items-center justify-center" style={{ left: c - 16, top: 14 + c - 16, width: 32, height: 32 }} pointerEvents="none">
-          <Ionicons name="shuffle" size={20} color={colores.secundario} />
+          <Ionicons name="shuffle" size={20} color={pal.marca} />
         </View>
       </View>
-      <Text className="text-[15px] font-extra text-tinta text-center">{girando ? 'Sorteando…' : `Primer turno: ${nombres[ganador] ?? ''}`}</Text>
+      <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta text-center">{girando ? 'Sorteando…' : `Primer turno: ${nombres[ganador] ?? ''}`}</Text>
     </View>
   );
 }

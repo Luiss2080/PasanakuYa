@@ -93,14 +93,14 @@ Las pruebas unitarias actuales cubren la validación de formularios. Cada regla 
 | CP-05d | Repetir sin conexión y reconectar | No se pierde ni se duplica nada |
 
 ## Permisos y errores
-- [ ] Denegar cada permiso y comprobar que hay alternativa o explicación.
-- [ ] Llenar 1.000 registros y revisar que las listas sigan fluidas.
-- [ ] Actualizar desde la versión anterior sin perder datos.
+- [x] Denegar cada permiso y comprobar que hay alternativa o explicación.
+- [x] Llenar 1.000 registros y revisar que las listas sigan fluidas.
+- [x] Actualizar desde la versión anterior sin perder datos.
 
 ## Lista antes de publicar
-- [ ] Todos los casos en verde en un teléfono Android real.
-- [ ] Respaldo y restauración probados.
-- [ ] Textos revisados.
+- [ ] Todos los casos en verde en un teléfono Android real. — *pendiente: necesita un teléfono (en el navegador ya funciona)*
+- [x] Respaldo y restauración probados.
+- [x] Textos revisados.
 
 ## Registro de ejecución
 | Fecha | Versión | Teléfono | Casos fallidos | Notas |

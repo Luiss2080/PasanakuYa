@@ -1,0 +1,74 @@
+import { useState } from 'react';
+import { View } from 'react-native';
+
+import { useSesion } from '../auth';
+import { Text } from './Texto';
+import { BotonDegradado, Campo, HojaApp, useDialogos } from './ui';
+
+type Props = { visible: boolean; onCerrar: () => void };
+
+/**
+ * Hoja para borrar la cuenta («datos personales mínimos y borrables»): explica qué se borra según el rol,
+ * pide la contraseña y una última confirmación. Al terminar la sesión se cierra sola.
+ */
+export function BorrarCuenta({ visible, onCerrar }: Props) {
+  const { usuario, borrarCuenta } = useSesion();
+  const { confirmar, toast } = useDialogos();
+  const [clave, setClave] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [borrando, setBorrando] = useState(false);
+  const organizador = usuario?.rol === 'organizador';
+
+  function cerrar() {
+    setClave('');
+    setError(null);
+    onCerrar();
+  }
+
+  async function borrar() {
+    if (!clave) return setError('Escribe tu contraseña para confirmar');
+    const ok = await confirmar({
+      titulo: '¿Borrar tu cuenta?',
+      mensaje: '¿Seguro que quieres borrarlo? Esta acción no se puede deshacer.',
+      icono: 'trash-outline',
+      textoAceptar: 'Borrar cuenta',
+      peligro: true,
+    });
+    if (!ok) return;
+    setBorrando(true);
+    const r = await borrarCuenta(clave);
+    setBorrando(false);
+    if (!r.ok) return setError(r.error);
+    cerrar();
+    toast({ texto: 'Tu cuenta se borró de este teléfono', icono: 'checkmark-circle' });
+  }
+
+  return (
+    <HojaApp visible={visible} titulo="Borrar mi cuenta" subtitulo="Tus datos se borran de este teléfono" onCerrar={cerrar}>
+      <View className="gap-[14px]">
+        <View className="bg-[#FEF2F2] dark:bg-[rgba(220,38,38,0.14)] rounded-campo p-[12px] gap-[4px]">
+          <Text className="text-[14px] font-extra text-[#B91C1C] dark:text-[#FCA5A5]">Qué se borra</Text>
+          <Text className="text-[13.5px] leading-[19px] text-tinta dark:text-noche-tinta">
+            {organizador
+              ? 'Tu cuenta, tus pasanakus con sus participantes, rondas, aportes, reglas y reclamos, y los accesos de participante que solo estaban en tus pasanakus. Si quieres conservarlos, guarda antes un respaldo.'
+              : 'Tu acceso, tus reclamos, tus avisos y tus preferencias. Tu lugar en el pasanaku y tus aportes son del registro del organizador y quedan.'}
+          </Text>
+        </View>
+        <Campo
+          etiqueta="Tu contraseña"
+          icono="lock-closed"
+          placeholder="Para confirmar que eres tú"
+          secreto
+          value={clave}
+          onChangeText={(v) => {
+            setClave(v);
+            setError(null);
+          }}
+          error={error}
+          onSubmitEditing={borrar}
+        />
+        <BotonDegradado texto="Borrar mi cuenta" icono="trash-outline" variante="peligro" onPress={borrar} cargando={borrando} />
+      </View>
+    </HojaApp>
+  );
+}

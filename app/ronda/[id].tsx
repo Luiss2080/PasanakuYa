@@ -107,23 +107,23 @@ export default function RondaDetalle() {
               <View className="flex-row items-center gap-[12px]">
                 <Avatar nombre={benef?.nombre ?? '?'} tamano={56} resaltado />
                 <View className="flex-1">
-                  <Text className="text-[13px] text-gris">{ronda.entregada_en ? 'Recibió el pozo' : 'Recibe el pozo'}</Text>
-                  <Text className="text-[20px] font-extra text-tinta" numberOfLines={1}>
+                  <Text className="text-[13px] text-gris dark:text-noche-gris">{ronda.entregada_en ? 'Recibió el pozo' : 'Recibe el pozo'}</Text>
+                  <Text className="text-[20px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                     {benef?.nombre ?? 'Sin asignar'}
                   </Text>
                 </View>
                 <Image source={imagenes.ilustraciones.pozo} style={estilos.pozoImagen} resizeMode="contain" accessibilityIgnoresInvertColors />
               </View>
               <View className="flex-row items-baseline gap-[8px]">
-                <Text className="text-[30px] font-extra text-marca">{formatearMonto(recaudado)}</Text>
-                <Text className="text-[13px] text-gris">de {formatearMonto(pozo)}</Text>
+                <Text className="text-[30px] font-extra text-marca dark:text-noche-marca">{formatearMonto(recaudado)}</Text>
+                <Text className="text-[13px] text-gris dark:text-noche-gris">de {formatearMonto(pozo)}</Text>
               </View>
               <Progreso valor={pozo ? recaudado / pozo : 0} />
               <View className="flex-row gap-[8px]">
                 <DatoChip icono="calendar" etiqueta="Fecha límite" valor={`${fechaMedia(ronda.fecha)}`} />
                 <DatoChip icono={ronda.entregada_en ? 'checkmark-done' : 'time'} etiqueta={ronda.entregada_en ? 'Entregada' : 'Estado'} valor={ronda.entregada_en ? fechaMedia(ronda.entregada_en) : esActual ? `En curso · ${cuando(ronda.fecha, hoy)}` : 'Pendiente'} tono={ronda.entregada_en ? 'exito' : undefined} />
               </View>
-              <Text className="text-[12.5px] text-gris">{MENSAJES.RP04}</Text>
+              <Text className="text-[12.5px] text-gris dark:text-noche-gris">{MENSAJES.RP04}</Text>
             </Hoja>
           </Aparece>
 
@@ -146,11 +146,11 @@ export default function RondaDetalle() {
                       >
                         <Avatar nombre={p.nombre} tamano={40} />
                         <View className="flex-1">
-                          <Text className="text-[15px] font-extra text-tinta" numberOfLines={1}>
+                          <Text className="text-[15px] font-extra text-tinta dark:text-noche-tinta" numberOfLines={1}>
                             {p.nombre}
                             {p.id === benef?.id ? ' · cobra' : ''}
                           </Text>
-                          <Text className="text-[12.5px] text-gris" numberOfLines={1}>
+                          <Text className="text-[12.5px] text-gris dark:text-noche-gris" numberOfLines={1}>
                             {a ? `${fechaMedia(a.fecha)} · ${METODOS.find((m) => m.valor === a.metodo)?.texto ?? a.metodo} · ${a.comprobante ?? ''}` : `Cuota ${formatearMonto(cuotaDe(datos.grupo.monto_aporte, p.cupos))}`}
                           </Text>
                         </View>
@@ -168,15 +168,15 @@ export default function RondaDetalle() {
       <HojaApp visible={!!form} titulo="Registrar aporte" subtitulo={form ? `${form.participante.nombre} · ronda ${ronda?.numero}` : undefined} onCerrar={() => setForm(null)}>
         {form && datos ? (
           <View className="gap-[16px] pt-[16px]">
-            <View className="bg-crema rounded-boton p-[16px] items-center">
-              <Text className="text-[13px] text-gris">Monto del aporte</Text>
-              <Text className="text-[30px] font-extra text-marca">{formatearMonto(cuotaDe(datos.grupo.monto_aporte, form.participante.cupos))}</Text>
-              <Text className="text-[12.5px] text-gris">{form.participante.cupos > 1 ? `${form.participante.cupos} cupos × ${formatearMonto(datos.grupo.monto_aporte)}` : 'Un cupo'}</Text>
+            <View className="bg-crema dark:bg-noche-suave rounded-boton p-[16px] items-center">
+              <Text className="text-[13px] text-gris dark:text-noche-gris">Monto del aporte</Text>
+              <Text className="text-[30px] font-extra text-marca dark:text-noche-marca">{formatearMonto(cuotaDe(datos.grupo.monto_aporte, form.participante.cupos))}</Text>
+              <Text className="text-[12.5px] text-gris dark:text-noche-gris">{form.participante.cupos > 1 ? `${form.participante.cupos} cupos × ${formatearMonto(datos.grupo.monto_aporte)}` : 'Un cupo'}</Text>
             </View>
             <CampoFecha etiqueta="Fecha del pago" valor={form.fecha} onCambiar={(f) => setForm({ ...form, fecha: f })} />
             {ronda && form.fecha > ronda.fecha ? <Text className="text-[13px] text-aviso font-negrita">Fuera de fecha: la ronda vencía el {fechaMedia(ronda.fecha)}.</Text> : null}
             <View className="gap-[8px]">
-              <Text className="text-[13px] font-negrita text-tinta ml-[4px]">Cómo pagó</Text>
+              <Text className="text-[13px] font-negrita text-tinta dark:text-noche-tinta ml-[4px]">Cómo pagó</Text>
               <Chips<Metodo> etiqueta="Método de pago" valor={form.metodo} onCambiar={(m) => setForm({ ...form, metodo: m })} opciones={METODOS.map((m) => ({ valor: m.valor, texto: m.texto, icono: m.icono }))} />
             </View>
             <Campo etiqueta="Nota (opcional)" icono="create" placeholder="Por ejemplo, pagó su hija" value={form.nota} onChangeText={(t) => setForm({ ...form, nota: t })} maxLength={120} />

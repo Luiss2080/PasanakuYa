@@ -13,11 +13,12 @@ import { DB_NAME } from '../src/db';
 import { prepararBase } from '../src/db/preparar';
 import { PreferenciasProvider } from '../src/preferencias';
 import { colores } from '../src/theme';
-import { neutros } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 function Cargando() {
+  const pal = usePaleta();
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: neutros.fondoClaro }}>
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: pal.fondo }}>
       <ActivityIndicator size="large" color={colores.secundario} />
     </View>
   );
@@ -29,12 +30,13 @@ function Cargando() {
  */
 function Raiz() {
   const { cargando, usuario } = useSesion();
+  const pal = usePaleta();
   if (cargando) return <Cargando />;
   const organizador = usuario?.rol === 'organizador';
   const participante = usuario?.rol === 'participante';
 
   return (
-    <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: neutros.fondoClaro } }}>
+    <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', contentStyle: { backgroundColor: pal.fondo } }}>
       <Stack.Screen name="consulta/[token]" />
       <Stack.Screen name="bienvenida" options={{ animation: 'fade' }} />
       <Stack.Protected guard={!!usuario}>

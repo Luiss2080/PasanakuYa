@@ -24,10 +24,10 @@ export function Redes() {
   }
   return (
     <View className="items-center gap-[8px] mt-[20px]">
-      <Text className="text-[13px] font-extra text-gris tracking-[0.3px]">Síguenos en redes</Text>
+      <Text className="text-[13px] font-extra text-gris dark:text-noche-gris tracking-[0.3px]">Síguenos en redes</Text>
       <View className="flex-row gap-[12px]">
         {REDES.map((r) => (
-          <Pulsa key={r.nombre} onPress={() => abrir(r)} accessibilityLabel={r.nombre} className="shadow-[0_2px_8px_rgba(30,27,75,0.07)] w-[46px] h-[46px] rounded-[23px] bg-white items-center justify-center border border-claro">
+          <Pulsa key={r.nombre} onPress={() => abrir(r)} accessibilityLabel={r.nombre} className="shadow-[0_2px_8px_rgba(30,27,75,0.07)] w-[46px] h-[46px] rounded-[23px] bg-white dark:bg-noche-superficie items-center justify-center border border-claro dark:border-noche-borde">
             <FontAwesome6 name={r.icono} size={20} color={r.color} />
           </Pulsa>
         ))}

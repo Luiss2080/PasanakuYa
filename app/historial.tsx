@@ -131,7 +131,7 @@ export default function Historial() {
             </View>
             <View className="flex-1 bg-white dark:bg-noche-superficie rounded-tarjeta p-[16px] gap-[2px]">
               <Text className="text-[12.5px] text-gris dark:text-noche-gris font-negrita">{organizador ? 'Pozos entregados' : 'Pozos recibidos'}</Text>
-              <Contador valor={t.entregas} className="text-[20px] font-extra text-exito" numberOfLines={1} adjustsFontSizeToFit />
+              <Contador valor={t.entregas} className="text-[20px] font-extra text-exito dark:text-[#4ADE80]" numberOfLines={1} adjustsFontSizeToFit />
             </View>
           </Aparece>
           {secciones.map((s, si) => (

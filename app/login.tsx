@@ -13,7 +13,8 @@ import { bienvenidaVista } from '../src/db/extras';
 import { CUENTAS_DEMO } from '../src/lib/demo';
 import { ESLOGAN, colores } from '../src/theme';
 import { imagenes, proporciones } from '../src/ui/imagenes';
-import { espacios, neutros } from '../src/ui/tokens';
+import { espacios } from '../src/ui/tokens';
+import { usePaleta } from '../src/components/vista';
 
 const CUENTAS: CuentaDemo[] = CUENTAS_DEMO.map((c) => ({ etiqueta: c.etiqueta, detalle: c.detalle, icono: c.icono, usuario: c.usuario, clave: c.clave }));
 
@@ -23,6 +24,7 @@ export default function Login() {
   const { top } = useSafeAreaInsets();
   const { entrar } = useSesion();
   const { avisar } = useDialogos();
+  const pal = usePaleta();
   const [usuario, setUsuario] = useState('');
   const [clave, setClave] = useState('');
   const [recordar, setRecordar] = useState(true);
@@ -70,7 +72,7 @@ export default function Login() {
   }
 
   return (
-    <KeyboardAvoidingView className="flex-1 bg-fondo-claro" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView className="flex-1 bg-fondo-claro dark:bg-noche-fondo" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="grow" bounces={false} showsVerticalScrollIndicator={false}>
         <View className="overflow-hidden max-h-[330px]">
           <ImagenAncha source={imagenes.cabeceraLogin} proporcion={proporciones.cabeceraLogin} />
@@ -125,17 +127,17 @@ export default function Login() {
                 className="flex-row items-center gap-[8px] min-h-[40px]"
               >
                 <View className={`w-[22px] h-[22px] rounded-[7px] border-[2px] items-center justify-center ${recordar ? 'bg-marca border-marca' : 'border-primario'}`}>{recordar ? <Ionicons name="checkmark" size={14} color={colores.blanco} /> : null}</View>
-                <Text className="text-tinta text-[14px] font-media">Recordarme</Text>
+                <Text className="text-tinta dark:text-noche-tinta text-[14px] font-media">Recordarme</Text>
               </Pressable>
               <Pressable accessibilityRole="button" onPress={olvide} hitSlop={8} className="min-h-[40px] justify-center">
-                <Text className="text-marca text-[14px] font-extra">¿Olvidaste tu contraseña?</Text>
+                <Text className="text-marca dark:text-noche-marca text-[14px] font-extra">¿Olvidaste tu contraseña?</Text>
               </Pressable>
             </View>
 
             <CuentasDemo cuentas={CUENTAS} onElegir={elegirCuenta} elegida={elegida} />
 
             {errores.general ? (
-              <View className="flex-row gap-[8px] items-center bg-[#FEF2F2] rounded-campo p-[12px]" accessibilityLiveRegion="polite">
+              <View className="flex-row gap-[8px] items-center bg-[#FEF2F2] dark:bg-[rgba(220,38,38,0.14)] rounded-campo p-[12px]" accessibilityLiveRegion="polite">
                 <Ionicons name="alert-circle" size={18} color={colores.peligro} />
                 <Text className="text-peligro flex-1 text-[13.5px] font-negrita">{errores.general}</Text>
               </View>
@@ -144,9 +146,9 @@ export default function Login() {
             <BotonDegradado texto="Iniciar sesión" icono="log-in-outline" onPress={enviar} cargando={enviando} />
 
             <View className="flex-row justify-center items-center gap-[6px] flex-wrap">
-              <Text className="text-gris text-[14px]">¿Organizas un pasanaku?</Text>
+              <Text className="text-gris dark:text-noche-gris text-[14px]">¿Organizas un pasanaku?</Text>
               <Pressable accessibilityRole="link" onPress={() => router.push('/registro')} hitSlop={8}>
-                <Text className="text-marca text-[14px] font-extra">Crear cuenta</Text>
+                <Text className="text-marca dark:text-noche-marca text-[14px] font-extra">Crear cuenta</Text>
               </Pressable>
             </View>
           </Hoja>
@@ -154,8 +156,8 @@ export default function Login() {
 
         <Redes />
         <View className="flex-row gap-[6px] items-center justify-center mt-[16px] px-[16px]">
-          <Ionicons name="cloud-offline-outline" size={14} color={neutros.gris} />
-          <Text className="text-gris text-[12px]">Funciona sin internet · Tus datos quedan en este teléfono</Text>
+          <Ionicons name="cloud-offline-outline" size={14} color={pal.gris} />
+          <Text className="text-gris dark:text-noche-gris text-[12px]">Funciona sin internet · Tus datos quedan en este teléfono</Text>
         </View>
         <ImagenAncha source={imagenes.pieLogin} proporcion={proporciones.pieLogin} className="mt-[12px] opacity-[0.95]" accessibilityIgnoresInvertColors />
       </ScrollView>

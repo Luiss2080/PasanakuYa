@@ -1,8 +1,10 @@
 /**
  * Tokens de diseño de PasanakuYa (fórmula CrucePass) para NativeWind.
  * Son los mismos valores de src/theme.ts y src/ui/tokens.ts: cambiar un color es tocar los dos archivos.
- * @type {import('tailwindcss').Config}
  */
+const { oscuro } = require('./src/ui/paletas');
+
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   // El tema lo elige la app (Preferencias), no el sistema: evita que NativeWind siga el modo oscuro del navegador.
   darkMode: 'class',
@@ -30,6 +32,8 @@ module.exports = {
         exito: '#16A34A',
         aviso: '#D97706',
         peligro: '#DC2626',
+        // Paleta oscura (tema «Oscuro»): se usa con las variantes dark:, por ejemplo dark:bg-noche-superficie.
+        noche: oscuro,
       },
       borderRadius: {
         tarjeta: '24px',

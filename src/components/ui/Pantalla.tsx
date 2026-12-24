@@ -2,6 +2,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { ScrollView, View, type RefreshControlProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { cercaDelFinal } from '../../lib/tramos';
 import { espacios } from '../../ui/tokens';
 import { BarraInferior, ALTO_TOTAL_BARRA } from './BarraInferior';
 import { usePantalla } from './responsive';
@@ -17,10 +18,12 @@ type Props = {
   pie?: ReactNode;
   /** Si se indica, muestra la barra inferior con esa sección activa. */
   barra?: string;
+  /** Se llama al acercarse al final del desplazamiento (listas largas por tramos). */
+  alFinal?: () => void;
 };
 
 /** Marco común: fondo claro, cabecera de marca y contenido que se monta encima con scroll. */
-export function Pantalla({ encabezado, children, solape = 30, refreshControl, pie, barra }: Props) {
+export function Pantalla({ encabezado, children, solape = 30, refreshControl, pie, barra, alFinal }: Props) {
   const { bottom } = useSafeAreaInsets();
   const { tablet } = usePantalla();
   const abajo = Math.max(bottom, 10);
@@ -38,6 +41,8 @@ export function Pantalla({ encabezado, children, solape = 30, refreshControl, pi
           refreshControl={refreshControl}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
+          onScroll={alFinal ? (e) => cercaDelFinal(e.nativeEvent) && alFinal() : undefined}
+          scrollEventThrottle={alFinal ? 250 : undefined}
         >
           {children}
         </ScrollView>

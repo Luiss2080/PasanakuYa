@@ -7,6 +7,7 @@
   <img src="https://img.shields.io/badge/React%20Native-0.88-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native 0.88" />
   <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
   <img src="https://img.shields.io/badge/NativeWind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="NativeWind 4" />
+  <img src="https://img.shields.io/badge/tests-114%20pasan-339933?style=for-the-badge&logo=jest&logoColor=white" alt="114 pruebas con Jest, todas en verde" />
   <img src="https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite local" />
   <img src="https://img.shields.io/github/actions/workflow/status/Luiss2080/PasanakuYa/ci.yml?branch=main&style=for-the-badge&label=CI" alt="Estado de CI" />
   <img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="licencia MIT" />
@@ -27,21 +28,25 @@
 
 ## 🎬 Vista rápida
 
-Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
+<p align="center">
+  <img src="docs/screenshots/app-inicio.png" width="85%" alt="Inicio de la organizadora Carmen con el total por cobrar en las rondas en curso, Bs 1.900,00, lo atrasado, los aportes pendientes y accesos a nuevo pasanaku, cobrar, puntualidad, estadísticas, historial y reclamos" />
+</p>
 
-<table>
- <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/app-bienvenida.png" width="240" alt="Bienvenida"><br><sub>Bienvenida</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-acceso.png" width="240" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-inicio.png" width="240" alt="Inicio: por cobrar en la ronda"><br><sub>Inicio: por cobrar en la ronda</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-pasanakus.png" width="240" alt="Pasanakus"><br><sub>Pasanakus</sub></td>
- </tr>
- <tr>
-  <td align="center" valign="top"><img src="docs/screenshots/app-pasanaku.png" width="240" alt="Ronda, aportes y entrega del pozo"><br><sub>Ronda, aportes y entrega del pozo</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-historial.png" width="240" alt="Historial de aportes"><br><sub>Historial de aportes</sub></td>
-  <td align="center" valign="top"><img src="docs/screenshots/app-estadisticas.png" width="240" alt="Estadísticas y puntualidad"><br><sub>Estadísticas y puntualidad</sub></td>
- </tr>
-</table>
+<sub>Capturas reales de la app en la vista web de Expo (`npx expo start --web`), a 430×932 con pantalla de alta densidad, con los datos ficticios de la semilla de desarrollo (Chromium headless). Las de abajo a 390×844.</sub>
+
+| Detalle del pasanaku | Cobrar |
+|---|---|
+| <img src="docs/screenshots/app-pasanaku.png" alt="Detalle de Feria del Sábado con pozo por ronda de Bs 1.800,00, progreso de 5 de 9 rondas, recaudado y atrasado, y accesos a personas, turnos y reglas" /> | <img src="docs/screenshots/app-cobros.png" alt="Pantalla Cobrar con lo atrasado, la ronda en curso y las personas con rondas vencidas y su monto en Bs" /> |
+| **Estadísticas y puntualidad** | **Avisos** |
+| <img src="docs/screenshots/app-estadisticas.png" alt="Estadísticas con Bs 15.600,00 cobrados, 84 % de puntualidad y gráfico de aportes a tiempo, con atraso, vencidos y por pagar" /> | <img src="docs/screenshots/app-avisos.png" alt="Avisos con rondas que vencen hoy y aportes atrasados, filtros por sin leer, por vencer y atrasos" /> |
+| **Respaldo de datos** | **Reclamos** |
+| <img src="docs/screenshots/app-respaldo.png" alt="Respaldo de datos con botones para guardar o restaurar un archivo y la lista de lo que incluye" /> | <img src="docs/screenshots/app-reclamos.png" alt="Reclamos con filtros por estado y un reclamo en revisión con su línea de seguimiento" /> |
+
+**Versión móvil (390×844)**
+
+| Bienvenida | Inicio de sesión | Mis pagos (participante) |
+|---|---|---|
+| <img src="docs/screenshots/movil-bienvenida.png" width="260" alt="Bienvenida con la ilustración de un grupo que junta el pozo, el texto Junta el pozo entre todos y el botón Siguiente" /> | <img src="docs/screenshots/movil-acceso.png" width="260" alt="Inicio de sesión con usuario, contraseña, Recordarme, acceso rápido de prueba por rol y enlace para crear cuenta" /> | <img src="docs/screenshots/movil-mis-pagos.png" width="260" alt="Mis pagos de un participante con total aportado de Bs 1.500,00, aportes a tiempo 7 de 7 y lista de comprobantes" /> |
 
 ```text
 Crear el pasanaku → aceptar las reglas → turnos (orden o sorteo) → aportes con comprobante
@@ -113,7 +118,7 @@ PasanakuYa/
    npx expo start --web
    ```
 
-Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
+Cuentas de prueba (solo en desarrollo, con el acceso rápido del inicio de sesión): [docs/CREDENCIALES.md](docs/CREDENCIALES.md). Las capturas salen de esa semilla.
 
 ## 🧪 Pruebas
 
@@ -123,7 +128,7 @@ npx tsc --noEmit
 npm run lint
 ```
 
-Las pruebas cubren la lógica y las consultas sobre una base SQLite real en memoria.
+Última ejecución: **114 pruebas en 20 suites, todas en verde** (`npm test`); `tsc --noEmit` y `npm run lint` sin errores. Cubren la lógica y las consultas sobre una base SQLite real en memoria.
 
 ## 🔒 Seguridad
 
